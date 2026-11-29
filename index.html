@@ -6127,8 +6127,383 @@
     box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25) !important;
   }
 
+  /* ---------- MENU FOX-ROBOT -> SUB MENU: FOX-ROBOT WA (SESUAI WARNA UTAMA 3D SKEUOMORPHIC BLUE/SLATE) ---------- */
+  .frw-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .frw-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .frw-title-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .frw-title-ic {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #0369a1, 0 8px 14px rgba(2, 132, 199, 0.24);
+    flex-shrink: 0;
+  }
+  .frw-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .frw-btn {
+    padding: 9px 14px;
+    min-height: 38px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .frw-btn-refresh {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    color: var(--dark);
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 3px 0 #cbd5e1, 0 6px 12px rgba(15, 23, 42, 0.08);
+  }
+  .frw-btn-refresh:hover {
+    background: var(--primary-soft);
+    color: var(--primary-hover);
+    border-color: #7dd3fc;
+  }
+  .frw-btn-robot {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    border: 1px solid #334155;
+    box-shadow: 0 3px 0 #020617, 0 6px 14px rgba(15, 23, 42, 0.25);
+  }
+  .frw-btn-jumlah {
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0369a1;
+    border: 1.5px solid #7dd3fc;
+    box-shadow: 0 3px 0 #38bdf8, 0 6px 12px rgba(2, 132, 199, 0.16);
+  }
+  .frw-btn-jumlah:hover {
+    background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+    border-color: #0284c7;
+  }
+  .frw-btn-total {
+    background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 1.5px solid #6ee7b7;
+    box-shadow: 0 3px 0 #34d399, 0 6px 12px rgba(16, 185, 129, 0.16);
+  }
+  .frw-btn-total:hover {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border-color: #059669;
+  }
+  .frw-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .frw-search-box {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 440px;
+  }
+  .frw-search-box svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #64748b;
+    pointer-events: none;
+  }
+  .frw-search-box input {
+    margin: 0 !important;
+    padding: 10px 14px 10px 38px !important;
+    font-size: 13.5px !important;
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 11px !important;
+  }
+  .frw-meta-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .frw-table-wrap {
+    max-height: 65vh;
+    overflow: auto;
+    border-radius: 14px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .frw-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+  }
+  .frw-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    border-bottom: 2px solid #7dd3fc;
+    color: #0c4a6e;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.1);
+  }
+  .frw-table th {
+    padding: 12px 14px;
+    white-space: nowrap;
+  }
+  .frw-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .frw-table tbody tr:hover {
+    background: #f0f9ff;
+  }
+  .frw-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .frw-filter-select {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 0 0 0 6px !important;
+    padding: 4px 10px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    border: 1.5px solid #38bdf8 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    cursor: pointer;
+  }
+  .frw-status-sent {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+  }
+  .frw-status-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+  }
+  .frw-robot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    padding: 8px 4px;
+  }
+  .frw-bot-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .frw-bot-circle {
+    width: 148px;
+    height: 148px;
+    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .frw-bot-circle:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+  .frw-bot-circle.active {
+    background: linear-gradient(145deg, #ffffff, #f0fdf4);
+    color: #0f172a;
+    border: 4px solid #10b981;
+    box-shadow: 0 6px 0 #059669, 0 12px 20px rgba(16, 185, 129, 0.2);
+  }
+  .frw-bot-circle.trial {
+    background: linear-gradient(145deg, #fbbf24, #f59e0b);
+    color: #0f172a;
+    border: 4px solid #fde68a;
+    box-shadow: 0 6px 0 #b45309, 0 12px 20px rgba(245, 158, 11, 0.28);
+  }
+  .frw-bot-circle.logout {
+    background: linear-gradient(145deg, #ef4444, #dc2626);
+    color: #ffffff;
+    border: 4px solid #fecaca;
+    box-shadow: 0 6px 0 #991b1b, 0 12px 20px rgba(239, 68, 68, 0.3);
+  }
+  .frw-bot-hp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    word-break: break-all;
+    line-height: 1.25;
+  }
+  .frw-bot-status {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .frw-bot-circle.active .frw-bot-status { color: #047857; }
+  .frw-bot-circle.trial .frw-bot-status { color: #0f172a; }
+  .frw-bot-circle.logout .frw-bot-status { color: #fee2e2; }
+  .frw-bot-badge-logout {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .frw-bot-name {
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+  .frw-chart-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .frw-chart-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .frw-chart-bars-scroll {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .frw-chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: max-content;
+    padding: 14px 8px 4px;
+  }
+  .frw-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+    max-width: 72px;
+    flex: 1;
+  }
+  .frw-bar-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .frw-bar-track {
+    width: 100%;
+    height: 200px;
+    background: #f1f5f9;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 4px;
+    border-bottom: 2px solid #94a3b8;
+  }
+  .frw-bar-fill-sky {
+    width: 100%;
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    border-radius: 7px 7px 0 0;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    transition: height 0.25s ease, filter 0.15s ease;
+  }
+  .frw-bar-fill-sky:hover {
+    filter: brightness(1.08);
+  }
+  .frw-bar-fill-emerald {
+    width: 100%;
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    border-radius: 7px 7px 0 0;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+    transition: height 0.25s ease, filter 0.15s ease;
+  }
+  .frw-bar-fill-emerald:hover {
+    filter: brightness(1.08);
+  }
+  .frw-bar-lbl {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+    max-width: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
 <body>
 
 <!-- ================= GLOBAL LOADING SCREEN ================= -->
@@ -6580,6 +6955,62 @@
   </div>
 </div>
 
+<!-- ================= MODAL FOX-ROBOT WA 1: STATUS BOT WHATSAPP ================= -->
+<div id="modalFoxRobotStatus" class="modal" onclick="if(event.target===this)tutupModalFoxRobotStatus()">
+  <div class="mbox" style="max-width:980px">
+    <div class="mhead" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:0">
+      <div>
+        <h3 style="color:#fff;margin:0">🤖 Status Bot WhatsApp</h3>
+        <div style="font-size:11.5px;color:#93c5fd;font-weight:600;margin-top:2px">Hijau: Aktif · Kuning: NOMOR PERCOBAAN · Merah: WA LOGOUT</div>
+      </div>
+      <button type="button" class="outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="tutupModalFoxRobotStatus()">Tutup ✕</button>
+    </div>
+    <div class="mbody" style="background:var(--surface-soft)">
+      <div id="frwRobotGrid" class="frw-robot-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL FOX-ROBOT WA 2: DIAGRAM BATANG JUMLAH KIRIM PER TANGGAL ================= -->
+<div id="modalFoxRobotJumlahKirim" class="modal" onclick="if(event.target===this)tutupModalFoxRobotJumlahKirim()">
+  <div class="mbox" style="max-width:920px">
+    <div class="mhead" style="background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;border:0;flex-wrap:wrap;gap:10px">
+      <div>
+        <h3 style="color:#fff;margin:0">📊 Statistik Jumlah Kirim per Tanggal</h3>
+        <div style="font-size:11.5px;color:#e0f2fe;font-weight:600;margin-top:2px">Sumbu X: Tanggal (Berurutan) · Sumbu Y: Jumlah Pesan Terkirim</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(15,23,42,0.22);padding:4px 10px;border-radius:10px">
+          <span style="font-size:12px;font-weight:700;color:#fff">Pilih Nama:</span>
+          <select id="frwSelectSenderFilter" onchange="renderJumlahKirimChartFoxRobotWa()" style="width:auto;margin:0;padding:4px 10px;font-size:12px;font-weight:700;border-radius:8px;border:1px solid #bae6fd;background:#fff;color:#0f172a">
+            <option value="semua">semua</option>
+          </select>
+        </div>
+        <button type="button" class="outline" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)" onclick="tutupModalFoxRobotJumlahKirim()">Tutup ✕</button>
+      </div>
+    </div>
+    <div class="mbody" style="background:var(--surface-soft)">
+      <div id="frwJumlahKirimChartContainer" class="frw-chart-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL FOX-ROBOT WA 3: DIAGRAM BATANG TOTAL KIRIM PER NAMA ================= -->
+<div id="modalFoxRobotTotalKirim" class="modal" onclick="if(event.target===this)tutupModalFoxRobotTotalKirim()">
+  <div class="mbox" style="max-width:920px">
+    <div class="mhead" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:0">
+      <div>
+        <h3 style="color:#fff;margin:0">📈 Total Kirim per Nama Pengirim</h3>
+        <div style="font-size:11.5px;color:#d1fae5;font-weight:600;margin-top:2px">Sumbu X: Nama Pengirim · Sumbu Y: Total Pesan Terkirim</div>
+      </div>
+      <button type="button" class="outline" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)" onclick="tutupModalFoxRobotTotalKirim()">Tutup ✕</button>
+    </div>
+    <div class="mbody" style="background:var(--surface-soft)">
+      <div id="frwTotalKirimChartContainer" class="frw-chart-box"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= VIRTUAL ASSISTIVE TOUCH (IPHONE STYLE) ================= -->
 <div id="assistiveTouchWrap" class="assistive-wrap hidden">
   <div id="assistiveTouchBackdrop" class="assistive-backdrop" onclick="tutupAssistiveTouchMenu()"></div>
@@ -7023,6 +7454,7 @@
     emailblast:  { judul:'Inbox Inbox Email Blast Resmi',    ikon:'✉️' },
     laporanharian: { judul:'Laporan Harian',     ikon:'📅' },
     daftarhadir: { judul:'Daftar Hadir',         ikon:'📋' },
+    foxrobotwa:  { judul:'FOX-ROBOT WA',         ikon:'🤖' },
     tambahkaryawan: { judul:'Tambahkan Karyawan', ikon:'➕' },
     spinwheels:  { judul:'SPIN WHEELS',          ikon:'🎡' },
     spinsetting: { judul:'SETTING',              ikon:'⚙️' }
@@ -7074,6 +7506,12 @@
       judul: 'PUSAT KOMUNIKASI',
       items: [
         { key: 'daftarhadir', judul: 'Daftar Hadir' }
+      ]
+    },
+    {
+      judul: 'FOX-ROBOT',
+      items: [
+        { key: 'foxrobotwa', judul: 'FOX-ROBOT WA' }
       ]
     },
     {
@@ -7137,6 +7575,9 @@
     }
     if (list.length > 0 && list.indexOf('daftarhadir') < 0) {
       list.push('daftarhadir');
+    }
+    if (list.length > 0 && list.indexOf('foxrobotwa') < 0) {
+      list.push('foxrobotwa');
     }
     if (bolehTambahKaryawan && list.length > 0 && list.indexOf('tambahkaryawan') < 0) {
       list.push('tambahkaryawan');
@@ -7244,6 +7685,34 @@
       } else {
         cats.push({ judul: 'PUSAT KOMUNIKASI', items: [{ key: 'daftarhadir', judul: 'Daftar Hadir' }] });
       }
+    }
+    // Pastikan kategori FOX-ROBOT (submenu FOX-ROBOT WA) selalu berada tepat di bawah PUSAT KOMUNIKASI
+    let foxRobotCatIdx = cats.findIndex(c => {
+      const ju = String(c.judul || '').trim().toUpperCase();
+      return ju === 'FOX-ROBOT' || ju.indexOf('FOX-ROBOT') >= 0 || ju.indexOf('FOX ROBOT') >= 0;
+    });
+    if (foxRobotCatIdx < 0) {
+      const komIdx = cats.findIndex(c => {
+        const ju = String(c.judul || '').trim().toUpperCase();
+        return ju.indexOf('PUSAT KOMUNIKASI') >= 0 || ju.indexOf('KOMUNIKASI') >= 0;
+      });
+      const foxRobotObj = {
+        judul: 'FOX-ROBOT',
+        items: [
+          { key: 'foxrobotwa', judul: 'FOX-ROBOT WA' }
+        ]
+      };
+      if (komIdx >= 0) {
+        cats.splice(komIdx + 1, 0, foxRobotObj);
+      } else {
+        cats.push(foxRobotObj);
+      }
+    } else {
+      const robItems = cats[foxRobotCatIdx].items || [];
+      if (!robItems.some(it => it && it.key === 'foxrobotwa')) {
+        robItems.push({ key: 'foxrobotwa', judul: 'FOX-ROBOT WA' });
+      }
+      cats[foxRobotCatIdx].items = robItems;
     }
     if (bolehTambahKaryawan) {
       const adaTambahKaryawanDiCats = cats.some(c => c.items.some(it => it && it.key === 'tambahkaryawan'));
@@ -8039,6 +8508,9 @@
       tutupModalOnline();
       tutupModalHistoriRotasi();
       tutupSemuaEnumDrop();
+      if (typeof tutupModalFoxRobotStatus === 'function') tutupModalFoxRobotStatus();
+      if (typeof tutupModalFoxRobotJumlahKirim === 'function') tutupModalFoxRobotJumlahKirim();
+      if (typeof tutupModalFoxRobotTotalKirim === 'function') tutupModalFoxRobotTotalKirim();
     }
   });
 
@@ -16331,6 +16803,399 @@
     });
   }
 
+  // ============================================================================
+  // MENU FOX-ROBOT -> SUB MENU: FOX-ROBOT WA
+  // ============================================================================
+  let FRW_ALL_ISI_GAMBAR = [];
+  let FRW_ALL_DATA_BOTS = [];
+
+  function extractSenderNameFoxRobotWa_(rawSender) {
+    const str = String(rawSender || '').trim();
+    if (!str || str === '-') return '';
+    const parenMatch = str.match(/\([^)]*-\s*([^)]+)\)/);
+    if (parenMatch && parenMatch[1]) {
+      return parenMatch[1].trim();
+    }
+    if (str.indexOf('-') !== -1) {
+      const parts = str.split('-');
+      return parts[parts.length - 1].replace(/[()]/g, '').trim();
+    }
+    return str;
+  }
+
+  function extractDayOnlyFoxRobotWa_(rawDate) {
+    const str = String(rawDate || '').trim();
+    if (!str || str === '-') return '';
+    const datePart = str.split(' ')[0];
+    const isoMatch = datePart.match(/^\d{4}-\d{2}-(\d{1,2})$/);
+    if (isoMatch) {
+      return String(parseInt(isoMatch[1], 10));
+    }
+    const dmyMatch = datePart.match(/^(\d{1,2})[\/-]\d{1,2}[\/-]\d{2,4}$/);
+    if (dmyMatch) {
+      return String(parseInt(dmyMatch[1], 10));
+    }
+    const parts = datePart.split(/[-\/]/);
+    if (parts.length === 3) {
+      const candidate = parts[0].length === 4 ? parts[2] : parts[0];
+      const num = parseInt(candidate, 10);
+      if (!isNaN(num)) return String(num);
+    }
+    return datePart;
+  }
+
+  function muatHalamanFoxRobotWa() {
+    $('content').innerHTML =
+      '<div class="frw-wrap">' +
+        '<div class="panel">' +
+          '<div class="frw-header-bar">' +
+            '<div class="frw-title-box">' +
+              '<div class="frw-title-ic">🤖</div>' +
+              '<div>' +
+                '<h3 class="pt" style="margin:0">Monitoring Pengiriman &amp; Bot WA</h3>' +
+                '<div style="font-size:12px;color:var(--muted);font-weight:600">FOX-ROBOT WA · Rekap Pengiriman Gambar &amp; Status Nomor Bot</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="frw-actions">' +
+              '<button type="button" id="frwBtnRefresh" class="frw-btn frw-btn-refresh" onclick="loadDataFoxRobotWa()">⟳ Refresh Data</button>' +
+              '<button type="button" id="frwBtnRobot" class="frw-btn frw-btn-robot" onclick="bukaModalFoxRobotStatus()" title="Tampilkan Status Nomor WA">🤖 Status Bot WA</button>' +
+              '<button type="button" id="frwBtnJumlahKirim" class="frw-btn frw-btn-jumlah" onclick="bukaModalFoxRobotJumlahKirim()" title="Diagram Batang Jumlah Kirim per Tanggal">📊 Jumlah Kirim</button>' +
+              '<button type="button" id="frwBtnTotalKirim" class="frw-btn frw-btn-total" onclick="bukaModalFoxRobotTotalKirim()" title="Diagram Batang Total Kirim per Nama">📈 Total Kirim</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="frw-search-row">' +
+            '<div class="frw-search-box">' +
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+              '<input type="text" id="frwSearchInput" oninput="renderTableFoxRobotWa()" placeholder="Cari berdasarkan User ID...">' +
+            '</div>' +
+            '<div class="frw-meta-info">' +
+              '<span id="frwRowCountInfo" class="pic-badge">Memuat data...</span>' +
+              '<span id="frwLastUpdatedInfo" style="color:var(--muted)">-</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="panel" style="padding:0;overflow:hidden">' +
+          '<div class="frw-table-wrap" style="border:0;border-radius:0">' +
+            '<table class="frw-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th>User ID</th>' +
+                  '<th>Nama File</th>' +
+                  '<th>Nomor Tujuan</th>' +
+                  '<th>' +
+                    '<div style="display:flex;align-items:center;gap:6px">' +
+                      '<span>Status Kirim</span>' +
+                      '<select id="frwFilterStatusKirim" class="frw-filter-select" onchange="renderTableFoxRobotWa()">' +
+                        '<option value="semua">Semua</option>' +
+                        '<option value="sudah dikirim">Sudah Dikirim</option>' +
+                        '<option value="belum dikirim">Belum Dikirim</option>' +
+                      '</select>' +
+                    '</div>' +
+                  '</th>' +
+                  '<th>Pengirim WA</th>' +
+                  '<th>Tanggal Kirim</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody id="frwTableBody">' +
+                '<tr><td colspan="6" style="padding:36px 16px;text-align:center;color:var(--muted);font-weight:700">Sedang memuat data FOX-ROBOT WA...</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    loadDataFoxRobotWa();
+  }
+
+  function loadDataFoxRobotWa() {
+    const tbody = $('frwTableBody');
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="6" style="padding:36px 16px;text-align:center;color:var(--muted);font-weight:700">Memuat data terbaru...</td></tr>';
+    }
+    api('getDataFoxRobotWa', S ? S.token : '').then(res => {
+      if (!res || res.sukses === false) {
+        const msg = (res && res.pesan) ? res.pesan : 'Gagal memuat data FOX-ROBOT WA.';
+        if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:36px 16px;text-align:center;color:var(--danger);font-weight:700">' + esc(msg) + '</td></tr>';
+        return;
+      }
+      FRW_ALL_ISI_GAMBAR = Array.isArray(res.isiGambar) ? res.isiGambar : [];
+      FRW_ALL_DATA_BOTS = Array.isArray(res.dataBots) ? res.dataBots : [];
+      if ($('frwLastUpdatedInfo')) {
+        $('frwLastUpdatedInfo').textContent = 'Update: ' + (res.updatedAt || '-');
+      }
+      populateSenderFilterOptionsFoxRobotWa_();
+      renderTableFoxRobotWa();
+      renderRobotCirclesFoxRobotWa();
+      renderJumlahKirimChartFoxRobotWa();
+      renderTotalKirimChartFoxRobotWa();
+    }).catch(err => {
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:36px 16px;text-align:center;color:var(--danger);font-weight:700">Gagal memuat: ' + esc(err.message || String(err)) + '</td></tr>';
+      }
+    });
+  }
+
+  function populateSenderFilterOptionsFoxRobotWa_() {
+    const select = $('frwSelectSenderFilter');
+    if (!select) return;
+    const currentVal = select.value || 'semua';
+    const namesSet = {};
+
+    for (let i = 0; i < FRW_ALL_ISI_GAMBAR.length; i++) {
+      const name = extractSenderNameFoxRobotWa_(FRW_ALL_ISI_GAMBAR[i].senderWa);
+      if (name) {
+        namesSet[name] = true;
+      }
+    }
+
+    const sortedNames = Object.keys(namesSet).sort((a, b) => a.localeCompare(b));
+    let html = '<option value="semua">semua</option>';
+    for (let j = 0; j < sortedNames.length; j++) {
+      const n = sortedNames[j];
+      const selected = (n === currentVal) ? ' selected' : '';
+      html += '<option value="' + esc(n) + '"' + selected + '>' + esc(n) + '</option>';
+    }
+    select.innerHTML = html;
+  }
+
+  function renderTableFoxRobotWa() {
+    const searchEl = $('frwSearchInput');
+    const filterEl = $('frwFilterStatusKirim');
+    const tbody = $('frwTableBody');
+    if (!tbody) return;
+
+    const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    const statusFilter = (filterEl ? filterEl.value : 'semua').toLowerCase();
+
+    const filtered = FRW_ALL_ISI_GAMBAR.filter(item => {
+      const matchQuery = !query || String(item.userId || '').toLowerCase().indexOf(query) !== -1;
+      if (!matchQuery) return false;
+
+      const rawStatus = String(item.statusKirim || '').trim();
+      const isSent = rawStatus !== '' && rawStatus.toLowerCase() !== 'belum dikirim';
+
+      if (statusFilter === 'sudah dikirim') return isSent;
+      if (statusFilter === 'belum dikirim') return !isSent;
+      return true;
+    });
+
+    if ($('frwRowCountInfo')) {
+      $('frwRowCountInfo').textContent = 'Menampilkan ' + filtered.length + ' dari ' + FRW_ALL_ISI_GAMBAR.length + ' data';
+    }
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="padding:36px 16px;text-align:center;color:var(--muted);font-weight:700">Tidak ada data yang cocok dengan filter.</td></tr>';
+      return;
+    }
+
+    let html = '';
+    for (let i = 0; i < filtered.length; i++) {
+      const r = filtered[i];
+      const rawStatus = String(r.statusKirim || '').trim();
+      const isSent = rawStatus !== '' && rawStatus.toLowerCase() !== 'belum dikirim';
+      const statusBadge = isSent
+        ? '<span class="frw-status-sent">✓ ' + esc(rawStatus) + '</span>'
+        : '<span class="frw-status-pending">⏳ belum dikirim</span>';
+      const cleanSender = extractSenderNameFoxRobotWa_(r.senderWa) || r.senderWa || '-';
+
+      html += '<tr>' +
+        '<td class="frw-mono" style="font-weight:800;color:var(--dark)">' + esc(r.userId) + '</td>' +
+        '<td class="frw-mono" style="color:#334155">' + esc(r.namaFile) + '</td>' +
+        '<td class="frw-mono" style="color:#0369a1;font-weight:700">' + esc(r.nomorTujuan) + '</td>' +
+        '<td>' + statusBadge + '</td>' +
+        '<td style="font-weight:700;color:var(--dark)">' + esc(cleanSender) + '</td>' +
+        '<td class="frw-mono" style="font-size:12px;color:var(--muted)">' + esc(r.tanggalKirim || '-') + '</td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function renderRobotCirclesFoxRobotWa() {
+    const grid = $('frwRobotGrid');
+    if (!grid) return;
+    if (!FRW_ALL_DATA_BOTS || FRW_ALL_DATA_BOTS.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:32px 16px;text-align:center;color:var(--muted);font-weight:700">Tidak ada data status bot.</div>';
+      return;
+    }
+
+    let html = '';
+    for (let i = 0; i < FRW_ALL_DATA_BOTS.length; i++) {
+      const bot = FRW_ALL_DATA_BOTS[i];
+      const upperStatusNomor = String(bot.statusNomor || '').toUpperCase().trim();
+      const upperStatusEksekusi = String(bot.statusEksekusi || '').toUpperCase().trim();
+
+      const isLogout = Boolean(bot.isWaLogout) || upperStatusEksekusi === 'WA LOGOUT' || upperStatusNomor === 'WA LOGOUT';
+      const isTrial = !isLogout && (Boolean(bot.isNomorPercobaan) || upperStatusNomor === 'NOMOR PERCOBAAN' || upperStatusEksekusi === 'NOMOR PERCOBAAN');
+
+      let stateClass = 'active';
+      let statusLabel = bot.statusNomor;
+      let extraBadge = '';
+
+      if (isLogout) {
+        stateClass = 'logout';
+        extraBadge = '<span class="frw-bot-badge-logout">WA LOGOUT</span>';
+      } else if (isTrial) {
+        stateClass = 'trial';
+        statusLabel = 'NOMOR PERCOBAAN';
+      }
+
+      html += '<div class="frw-bot-item">' +
+        '<div class="frw-bot-circle ' + stateClass + '">' +
+          '<span class="frw-bot-hp">' + esc(bot.nomorHp) + '</span>' +
+          '<span class="frw-bot-status">' + esc(statusLabel) + '</span>' +
+          extraBadge +
+        '</div>' +
+        '<span class="frw-bot-name">' + esc(bot.nama) + '</span>' +
+      '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderJumlahKirimChartFoxRobotWa() {
+    const container = $('frwJumlahKirimChartContainer');
+    if (!container) return;
+    const select = $('frwSelectSenderFilter');
+    const selectedSender = (select && select.value) ? select.value : 'semua';
+
+    const countsByDay = {};
+    let totalInFilter = 0;
+
+    for (let i = 0; i < FRW_ALL_ISI_GAMBAR.length; i++) {
+      const item = FRW_ALL_ISI_GAMBAR[i];
+      const senderName = extractSenderNameFoxRobotWa_(item.senderWa);
+      const dayStr = extractDayOnlyFoxRobotWa_(item.tanggalKirim);
+
+      if (!dayStr) continue;
+      if (selectedSender !== 'semua' && senderName !== selectedSender) continue;
+
+      countsByDay[dayStr] = (countsByDay[dayStr] || 0) + 1;
+      totalInFilter++;
+    }
+
+    const sortedDays = Object.keys(countsByDay).sort((a, b) => {
+      const numA = parseInt(a, 10);
+      const numB = parseInt(b, 10);
+      if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
+      return a.localeCompare(b);
+    });
+
+    if (sortedDays.length === 0) {
+      container.innerHTML = '<div style="padding:48px 16px;text-align:center;color:var(--muted);font-weight:700">Belum ada data pengiriman untuk filter <b>' + esc(selectedSender) + '</b>.</div>';
+      return;
+    }
+
+    let maxCount = 0;
+    for (let j = 0; j < sortedDays.length; j++) {
+      const c = countsByDay[sortedDays[j]];
+      if (c > maxCount) maxCount = c;
+    }
+
+    let barsHtml = '';
+    for (let k = 0; k < sortedDays.length; k++) {
+      const day = sortedDays[k];
+      const count = countsByDay[day];
+      const heightPercent = maxCount > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 8;
+
+      barsHtml += '<div class="frw-bar-col">' +
+        '<span class="frw-bar-val" style="color:var(--primary-hover)">' + count + '</span>' +
+        '<div class="frw-bar-track">' +
+          '<div class="frw-bar-fill-sky" style="height:' + heightPercent + '%" title="Tanggal ' + esc(day) + ': ' + count + ' pesan"></div>' +
+        '</div>' +
+        '<span class="frw-bar-lbl frw-mono">' + esc(day) + '</span>' +
+      '</div>';
+    }
+
+    container.innerHTML =
+      '<div class="frw-chart-top">' +
+        '<span style="font-size:12.5px;font-weight:700;color:var(--muted)">Filter Pengirim: <strong style="color:var(--dark)">' + esc(selectedSender) + '</strong></span>' +
+        '<span class="pic-badge">Total: ' + totalInFilter + ' pesan</span>' +
+      '</div>' +
+      '<div class="frw-chart-bars-scroll">' +
+        '<div class="frw-chart-bars">' + barsHtml + '</div>' +
+      '</div>' +
+      '<div style="margin-top:10px;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted)">Tanggal Kirim (Berurutan)</div>';
+  }
+
+  function renderTotalKirimChartFoxRobotWa() {
+    const container = $('frwTotalKirimChartContainer');
+    if (!container) return;
+    const countsByName = {};
+    let grandTotal = 0;
+
+    for (let i = 0; i < FRW_ALL_ISI_GAMBAR.length; i++) {
+      const item = FRW_ALL_ISI_GAMBAR[i];
+      const senderName = extractSenderNameFoxRobotWa_(item.senderWa);
+      if (!senderName) continue;
+
+      countsByName[senderName] = (countsByName[senderName] || 0) + 1;
+      grandTotal++;
+    }
+
+    const sortedNames = Object.keys(countsByName).sort((a, b) => countsByName[b] - countsByName[a]);
+
+    if (sortedNames.length === 0) {
+      container.innerHTML = '<div style="padding:48px 16px;text-align:center;color:var(--muted);font-weight:700">Belum ada data pengirim WA yang tercatat.</div>';
+      return;
+    }
+
+    let maxCount = 0;
+    for (let j = 0; j < sortedNames.length; j++) {
+      const c = countsByName[sortedNames[j]];
+      if (c > maxCount) maxCount = c;
+    }
+
+    let barsHtml = '';
+    for (let k = 0; k < sortedNames.length; k++) {
+      const name = sortedNames[k];
+      const count = countsByName[name];
+      const heightPercent = maxCount > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 8;
+
+      barsHtml += '<div class="frw-bar-col" style="min-width:60px;max-width:90px">' +
+        '<span class="frw-bar-val" style="color:var(--success-dark)">' + count + '</span>' +
+        '<div class="frw-bar-track">' +
+          '<div class="frw-bar-fill-emerald" style="height:' + heightPercent + '%" title="' + esc(name) + ': ' + count + ' pesan"></div>' +
+        '</div>' +
+        '<span class="frw-bar-lbl" title="' + esc(name) + '">' + esc(name) + '</span>' +
+      '</div>';
+    }
+
+    container.innerHTML =
+      '<div class="frw-chart-top">' +
+        '<span style="font-size:12.5px;font-weight:700;color:var(--muted)">Jumlah Pengirim Aktif: <strong style="color:var(--dark)">' + sortedNames.length + ' nama</strong></span>' +
+        '<span class="pic-badge" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7">Total Keseluruhan: ' + grandTotal + ' pesan</span>' +
+      '</div>' +
+      '<div class="frw-chart-bars-scroll">' +
+        '<div class="frw-chart-bars">' + barsHtml + '</div>' +
+      '</div>' +
+      '<div style="margin-top:10px;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted)">Nama Pengirim WhatsApp</div>';
+  }
+
+  function bukaModalFoxRobotStatus() {
+    renderRobotCirclesFoxRobotWa();
+    if ($('modalFoxRobotStatus')) $('modalFoxRobotStatus').classList.add('show');
+  }
+  function tutupModalFoxRobotStatus() {
+    if ($('modalFoxRobotStatus')) $('modalFoxRobotStatus').classList.remove('show');
+  }
+
+  function bukaModalFoxRobotJumlahKirim() {
+    renderJumlahKirimChartFoxRobotWa();
+    if ($('modalFoxRobotJumlahKirim')) $('modalFoxRobotJumlahKirim').classList.add('show');
+  }
+  function tutupModalFoxRobotJumlahKirim() {
+    if ($('modalFoxRobotJumlahKirim')) $('modalFoxRobotJumlahKirim').classList.remove('show');
+  }
+
+  function bukaModalFoxRobotTotalKirim() {
+    renderTotalKirimChartFoxRobotWa();
+    if ($('modalFoxRobotTotalKirim')) $('modalFoxRobotTotalKirim').classList.add('show');
+  }
+  function tutupModalFoxRobotTotalKirim() {
+    if ($('modalFoxRobotTotalKirim')) $('modalFoxRobotTotalKirim').classList.remove('show');
+  }
+
   // ---------- NAVIGASI ----------
   function nav(m) {
     if (typeof CUR !== 'undefined' && CUR === 'absensi' && m !== 'absensi') {
@@ -16389,6 +17254,8 @@
       muatHalamanLaporanHarian();
     } else if (m === 'daftarhadir') {
       muatHalamanDaftarHadir();
+    } else if (m === 'foxrobotwa') {
+      muatHalamanFoxRobotWa();
     } else if (m === 'tambahkaryawan') {
       muatHalamanTambahKaryawan();
     } else if (m === 'spinwheels') {
