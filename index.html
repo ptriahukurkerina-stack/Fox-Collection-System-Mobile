@@ -4215,6 +4215,33 @@
     white-space: nowrap;
     margin-bottom: 4px;
   }
+  .eb-lookup-box {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px dashed rgba(15, 23, 42, 0.22);
+    border-radius: 8px;
+    padding: 5px 8px;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--dark);
+  }
+  .eb-lookup-row {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .eb-lookup-lbl {
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .eb-lookup-val {
+    font-weight: 800;
+    color: var(--dark);
+  }
   .eb-snippet {
     font-size: 12px;
     color: var(--text);
@@ -7551,14 +7578,21 @@
     return jab === 'DIREKTUR';
   }
 
+  function bolehAksesFoxRobot_() {
+    const jab = String((S && S.jabatan) || '').trim().toUpperCase();
+    return jab === 'DIREKTUR';
+  }
+
   function terapkanMenuAkses(allowedMenus, customCategories) {
     const bolehTambahKaryawan = bolehAksesTambahKaryawan_();
     const bolehSpinWheels = bolehAksesSpinWheels_();
     const bolehSpinSetting = bolehAksesSpinSetting_();
+    const bolehFoxRobot = bolehAksesFoxRobot_();
     const list = (Array.isArray(allowedMenus) ? allowedMenus.slice() : []).filter(k => {
       if (k === 'tambahkaryawan' && !bolehTambahKaryawan) return false;
       if (k === 'spinwheels' && !bolehSpinWheels) return false;
       if (k === 'spinsetting' && !bolehSpinSetting) return false;
+      if (k === 'foxrobotwa' && !bolehFoxRobot) return false;
       return true;
     });
     if (list.length > 0 && list.indexOf('absensi') < 0) {
@@ -7576,7 +7610,7 @@
     if (list.length > 0 && list.indexOf('daftarhadir') < 0) {
       list.push('daftarhadir');
     }
-    if (list.length > 0 && list.indexOf('foxrobotwa') < 0) {
+    if (bolehFoxRobot && list.length > 0 && list.indexOf('foxrobotwa') < 0) {
       list.push('foxrobotwa');
     }
     if (bolehTambahKaryawan && list.length > 0 && list.indexOf('tambahkaryawan') < 0) {
@@ -7686,33 +7720,37 @@
         cats.push({ judul: 'PUSAT KOMUNIKASI', items: [{ key: 'daftarhadir', judul: 'Daftar Hadir' }] });
       }
     }
-    // Pastikan kategori FOX-ROBOT (submenu FOX-ROBOT WA) selalu berada tepat di bawah PUSAT KOMUNIKASI
+    // Pastikan kategori FOX-ROBOT (submenu FOX-ROBOT WA) hanya ditampilkan untuk jabatan DIREKTUR
     let foxRobotCatIdx = cats.findIndex(c => {
       const ju = String(c.judul || '').trim().toUpperCase();
       return ju === 'FOX-ROBOT' || ju.indexOf('FOX-ROBOT') >= 0 || ju.indexOf('FOX ROBOT') >= 0;
     });
-    if (foxRobotCatIdx < 0) {
-      const komIdx = cats.findIndex(c => {
-        const ju = String(c.judul || '').trim().toUpperCase();
-        return ju.indexOf('PUSAT KOMUNIKASI') >= 0 || ju.indexOf('KOMUNIKASI') >= 0;
-      });
-      const foxRobotObj = {
-        judul: 'FOX-ROBOT',
-        items: [
-          { key: 'foxrobotwa', judul: 'FOX-ROBOT WA' }
-        ]
-      };
-      if (komIdx >= 0) {
-        cats.splice(komIdx + 1, 0, foxRobotObj);
+    if (bolehFoxRobot) {
+      if (foxRobotCatIdx < 0) {
+        const komIdx = cats.findIndex(c => {
+          const ju = String(c.judul || '').trim().toUpperCase();
+          return ju.indexOf('PUSAT KOMUNIKASI') >= 0 || ju.indexOf('KOMUNIKASI') >= 0;
+        });
+        const foxRobotObj = {
+          judul: 'FOX-ROBOT',
+          items: [
+            { key: 'foxrobotwa', judul: 'FOX-ROBOT WA' }
+          ]
+        };
+        if (komIdx >= 0) {
+          cats.splice(komIdx + 1, 0, foxRobotObj);
+        } else {
+          cats.push(foxRobotObj);
+        }
       } else {
-        cats.push(foxRobotObj);
+        const robItems = cats[foxRobotCatIdx].items || [];
+        if (!robItems.some(it => it && it.key === 'foxrobotwa')) {
+          robItems.push({ key: 'foxrobotwa', judul: 'FOX-ROBOT WA' });
+        }
+        cats[foxRobotCatIdx].items = robItems;
       }
-    } else {
-      const robItems = cats[foxRobotCatIdx].items || [];
-      if (!robItems.some(it => it && it.key === 'foxrobotwa')) {
-        robItems.push({ key: 'foxrobotwa', judul: 'FOX-ROBOT WA' });
-      }
-      cats[foxRobotCatIdx].items = robItems;
+    } else if (foxRobotCatIdx >= 0) {
+      cats.splice(foxRobotCatIdx, 1);
     }
     if (bolehTambahKaryawan) {
       const adaTambahKaryawanDiCats = cats.some(c => c.items.some(it => it && it.key === 'tambahkaryawan'));
@@ -14142,9 +14180,66 @@
     el.textContent = teks;
   }
 
+  let EB_EMAIL_LOOKUP_MAP = {};
+
+  function ebExtractCleanEmail_(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (!s) return '';
+    const m = s.match(/<([^>]+)>/);
+    if (m && m[1]) return m[1].trim();
+    const m2 = s.match(/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i);
+    return m2 ? m2[0].toLowerCase().trim() : s;
+  }
+
+  function ebGetLookupInfo_(r) {
+    if (!Array.isArray(r)) return { nama: '-', pic: '-', historis: '-' };
+    let nama = String(r[5] || '').trim();
+    let pic = String(r[6] || '').trim();
+    let historis = String(r[7] || '').trim();
+    if (!nama && !pic && !historis) {
+      const emailKey = ebExtractCleanEmail_(r[2]);
+      if (emailKey && EB_EMAIL_LOOKUP_MAP && EB_EMAIL_LOOKUP_MAP[emailKey]) {
+        const hit = EB_EMAIL_LOOKUP_MAP[emailKey];
+        nama = hit.nama || '';
+        pic = hit.pic || '';
+        historis = hit.historis || '';
+      }
+    }
+    return {
+      nama: nama || '-',
+      pic: pic || '-',
+      historis: historis || '-'
+    };
+  }
+
+  function ebSyncLookupFromTagihan_(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(item => {
+      if (!item) return;
+      const em = ebExtractCleanEmail_(item.email);
+      if (em && !EB_EMAIL_LOOKUP_MAP[em]) {
+        EB_EMAIL_LOOKUP_MAP[em] = {
+          nama: String(item.nama || '').trim(),
+          pic: String(item.pic || '').trim(),
+          historis: String(item.result || '').trim()
+        };
+      }
+    });
+  }
+
   function muatDataEmailBlast() {
     const box = $('ebContentBox');
     if (box) box.innerHTML = '<div class="placeholder"><span class="spin-sm"></span> Memuat data email...</div>';
+    if (typeof TAGIHAN !== 'undefined' && Array.isArray(TAGIHAN) && TAGIHAN.length > 0) {
+      ebSyncLookupFromTagihan_(TAGIHAN);
+    } else if (S && S.token) {
+      api('getDataTagihan', S.token).then(res => {
+        if (res && res.ok && Array.isArray(res.data)) {
+          ebSyncLookupFromTagihan_(res.data);
+          if (EB_RAW_ROWS.length > 0) renderKontenEmailBlast();
+        }
+      }).catch(() => {});
+    }
     api('getData')
       .then(rows => {
         EB_RAW_ROWS = Array.isArray(rows) ? rows : [];
@@ -14251,7 +14346,8 @@
       const acc = String(r[1] || '').trim();
       if (EB_ACTIVE_ACC !== 'ALL' && acc !== EB_ACTIVE_ACC) return false;
       if (!q) return true;
-      const gabung = (String(r[0] || '') + ' ' + acc + ' ' + String(r[2] || '') + ' ' + String(r[3] || '') + ' ' + String(r[4] || '')).toLowerCase();
+      const lk = ebGetLookupInfo_(r);
+      const gabung = (String(r[0] || '') + ' ' + acc + ' ' + String(r[2] || '') + ' ' + String(r[3] || '') + ' ' + String(r[4] || '') + ' ' + lk.nama + ' ' + lk.pic + ' ' + lk.historis).toLowerCase();
       return gabung.indexOf(q) >= 0;
     });
 
@@ -14276,6 +14372,7 @@
         const info = ebParseSender_(pengirimRaw);
         const isGmail = ebIsFromGmail_(pengirimRaw);
         const cardColorClass = isGmail ? 'eb-gmail' : 'eb-non-gmail';
+        const lk = ebGetLookupInfo_(r);
         return (
           '<div class="eb-card ' + cardColorClass + '" onclick="bukaDetailEmailBlast(' + idx + ')">' +
             '<div class="eb-avatar">' + esc(info.initials) + '</div>' +
@@ -14285,6 +14382,11 @@
                 '<span class="eb-time">' + esc(tglInbox) + '</span>' +
               '</div>' +
               '<div class="eb-sender">' + esc(info.name) + '</div>' +
+              '<div class="eb-lookup-box">' +
+                '<div class="eb-lookup-row"><span class="eb-lookup-lbl">Nama : </span><span class="eb-lookup-val">' + esc(lk.nama) + '</span></div>' +
+                '<div class="eb-lookup-row"><span class="eb-lookup-lbl">PIC : </span><span class="eb-lookup-val">' + esc(lk.pic) + '</span></div>' +
+                '<div class="eb-lookup-row"><span class="eb-lookup-lbl">Historis : </span><span class="eb-lookup-val">' + esc(lk.historis) + '</span></div>' +
+              '</div>' +
               '<div class="eb-snippet">' + esc(cuplikan) + '</div>' +
               '<div class="eb-card-foot">' +
                 '<span>Tarik: ' + esc(tglTarik) + '</span>' +
@@ -14305,6 +14407,7 @@
             '<th>TANGGAL INBOX</th>' +
             '<th>AKUN GMAIL</th>' +
             '<th>DIKIRIM DARI</th>' +
+            '<th>DATA NASABAH (NAMA / PIC / HISTORIS)</th>' +
             '<th>CUPLIKAN INBOX</th>' +
             '<th>TANGGAL TARIK</th>' +
           '</tr>' +
@@ -14313,11 +14416,17 @@
           EB_FILTERED_ROWS.map((r, idx) => {
             const isGmail = ebIsFromGmail_(r[2]);
             const rowBg = isGmail ? '#dcfce7' : '#e2e8f0';
+            const lk = ebGetLookupInfo_(r);
             return (
               '<tr style="cursor:pointer;background:' + rowBg + '" onclick="bukaDetailEmailBlast(' + idx + ')">' +
                 '<td class="num">' + esc(r[0] || '-') + '</td>' +
                 '<td><span class="pic-badge">' + esc(r[1] || '-') + '</span></td>' +
                 '<td><b>' + esc(r[2] || '-') + '</b></td>' +
+                '<td style="font-size:10.5px;line-height:1.35;white-space:normal;min-width:170px">' +
+                  '<div><span style="color:var(--muted);font-weight:700">Nama : </span><b>' + esc(lk.nama) + '</b></div>' +
+                  '<div><span style="color:var(--muted);font-weight:700">PIC : </span><b>' + esc(lk.pic) + '</b></div>' +
+                  '<div><span style="color:var(--muted);font-weight:700">Historis : </span><b>' + esc(lk.historis) + '</b></div>' +
+                '</td>' +
                 '<td style="max-width:320px;white-space:normal">' + esc(r[3] || '-') + '</td>' +
                 '<td class="num" style="color:var(--muted)">' + esc(r[4] || '-') + '</td>' +
               '</tr>'
@@ -14330,12 +14439,21 @@
   function bukaDetailEmailBlast(idx) {
     const r = EB_FILTERED_ROWS[idx];
     if (!r) return;
+    const lk = ebGetLookupInfo_(r);
     const body = $('ebModalBody');
     if (body) {
       body.innerHTML =
         '<div class="eb-detail-grid">' +
           '<div class="eb-detail-item"><div class="eb-detail-lbl">Akun Gmail Penerima</div><div class="eb-detail-val" style="color:var(--primary)">' + esc(r[1] || '-') + '</div></div>' +
           '<div class="eb-detail-item"><div class="eb-detail-lbl">Dikirim Dari</div><div class="eb-detail-val">' + esc(r[2] || '-') + '</div></div>' +
+          '<div class="eb-detail-item">' +
+            '<div class="eb-detail-lbl">Data Lookup Nasabah (Kolom AW)</div>' +
+            '<div style="display:flex;flex-direction:column;gap:3px;font-size:11.5px;line-height:1.4;margin-top:3px">' +
+              '<div><span style="color:var(--muted);font-weight:700">Nama : </span><b>' + esc(lk.nama) + '</b></div>' +
+              '<div><span style="color:var(--muted);font-weight:700">PIC : </span><b>' + esc(lk.pic) + '</b></div>' +
+              '<div><span style="color:var(--muted);font-weight:700">Historis : </span><b>' + esc(lk.historis) + '</b></div>' +
+            '</div>' +
+          '</div>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
             '<div class="eb-detail-item"><div class="eb-detail-lbl">Tanggal Inbox</div><div class="eb-detail-val num">' + esc(r[0] || '-') + '</div></div>' +
             '<div class="eb-detail-item"><div class="eb-detail-lbl">Tanggal Tarik</div><div class="eb-detail-val num">' + esc(r[4] || '-') + '</div></div>' +
@@ -16845,6 +16963,10 @@
   }
 
   function muatHalamanFoxRobotWa() {
+    if (!bolehAksesFoxRobot_()) {
+      $('content').innerHTML = '<div class="panel"><div class="placeholder">Akses ditolak. Menu FOX-ROBOT hanya dapat diakses oleh jabatan DIREKTUR.</div></div>';
+      return;
+    }
     $('content').innerHTML =
       '<div class="frw-wrap">' +
         '<div class="panel">' +
