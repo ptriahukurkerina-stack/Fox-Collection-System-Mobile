@@ -2269,32 +2269,43 @@
   }
   .pc3-track-area {
     position: relative;
-    padding-top: 26px;
-    padding-bottom: 26px;
+    padding-top: 28px;
+    padding-bottom: 28px;
     width: 100%;
   }
   .pc3-track-outer {
     position: relative;
     width: 100%;
-    height: 22px;
+    height: 24px;
     border-radius: 8px;
     background: #f1f5f9;
-    display: flex;
+    display: block;
     overflow: visible;
   }
   .pc3-target-zone {
-    position: relative;
-    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
     background: rgba(239, 68, 68, 0.16);
     border: 2px solid #ef4444;
     border-radius: 8px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .pc3-target-zone.exceed-blue {
+    background: rgba(2, 132, 199, 0.10);
+    border: 2px solid #0284c7;
+  }
+  .pc3-fill-row {
+    position: relative;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: stretch;
     overflow: visible;
-  }
-  .pc3-target-zone.has-excess {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    z-index: 2;
   }
   .pc3-seg-real {
     position: relative;
@@ -2302,6 +2313,7 @@
     background: linear-gradient(90deg, #059669 0%, #10b981 100%);
     border-radius: 6px 0 0 6px;
     transition: width 0.3s ease;
+    overflow: visible;
   }
   .pc3-seg-real.full-round {
     border-radius: 6px;
@@ -2309,17 +2321,10 @@
   .pc3-seg-ptp {
     position: relative;
     height: 100%;
-    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
-    transition: width 0.3s ease;
-  }
-  .pc3-seg-excess {
-    position: relative;
-    height: 100%;
     background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
-    border: 2px solid #0284c7;
-    border-left: none;
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 6px 6px 0;
     transition: width 0.3s ease;
+    overflow: visible;
   }
   .pc3-tag {
     font-family: 'JetBrains Mono', monospace;
@@ -2336,36 +2341,20 @@
     background: #fef2f2;
     border: 1px solid #fca5a5;
   }
+  .pc3-tag-target.exceed-blue {
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #38bdf8;
+  }
   .pc3-tag-real {
     color: #065f46;
     background: #ecfdf5;
     border: 1px solid #6ee7b7;
   }
-  .pc3-tag-ptp {
-    color: #92400e;
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
-  }
-  .pc3-tag-sum {
-    color: #78350f;
-    background: #fef3c7;
-    border: 1px solid #f59e0b;
-  }
-  .pc3-tag-excess {
+  .pc3-tag-blue {
     color: #0369a1;
     background: #e0f2fe;
     border: 1px solid #7dd3fc;
-  }
-  .pc3-lines-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
-  }
-  .pc3-line-row {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
   }
 
   /* ---------- KOTAK PENCAPAIAN PER DC/FC ---------- */
@@ -4633,17 +4622,17 @@
     margin-bottom: 4px;
   }
   .eb-lookup-box {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px dashed rgba(15, 23, 42, 0.22);
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
     border-radius: 8px;
-    padding: 5px 8px;
+    padding: 6px 9px;
     margin-bottom: 6px;
     display: flex;
     flex-direction: column;
     gap: 2px;
     font-size: 10.5px;
     line-height: 1.35;
-    color: var(--dark);
+    color: #0c4a6e;
   }
   .eb-lookup-row {
     display: block;
@@ -4653,11 +4642,11 @@
   }
   .eb-lookup-lbl {
     font-weight: 700;
-    color: var(--muted);
+    color: #0369a1;
   }
   .eb-lookup-val {
     font-weight: 800;
-    color: var(--dark);
+    color: #0c4a6e;
   }
   .eb-snippet {
     font-size: 12px;
@@ -8140,7 +8129,7 @@
     // Pastikan kategori FOX-ROBOT (submenu FOX-ROBOT WA) hanya ditampilkan untuk jabatan DIREKTUR
     let foxRobotCatIdx = cats.findIndex(c => {
       const ju = String(c.judul || '').trim().toUpperCase();
-      return ju === 'FOX-ROBOT' || ju.indexOf('FOX-ROBOT') >= 0 || ju.indexOf('FOX ROBOT') >= 0;
+      return ju === 'FOX-ROBOT' || ju.indexOf('FOX-ROBOT') >= 0 || ju.indexOf('FOX ROBOT') >= 0 || ju.indexOf('ROBOT') >= 0;
     });
     if (bolehFoxRobot) {
       if (foxRobotCatIdx < 0) {
@@ -8166,8 +8155,15 @@
         }
         cats[foxRobotCatIdx].items = robItems;
       }
-    } else if (foxRobotCatIdx >= 0) {
-      cats.splice(foxRobotCatIdx, 1);
+    } else {
+      for (let i = cats.length - 1; i >= 0; i--) {
+        const ju = String(cats[i].judul || '').trim().toUpperCase();
+        if (ju === 'FOX-ROBOT' || ju.indexOf('FOX-ROBOT') >= 0 || ju.indexOf('FOX ROBOT') >= 0 || ju.indexOf('ROBOT') >= 0) {
+          cats.splice(i, 1);
+        } else if (Array.isArray(cats[i].items)) {
+          cats[i].items = cats[i].items.filter(it => it && it.key !== 'foxrobotwa');
+        }
+      }
     }
     if (bolehTambahKaryawan) {
       const adaTambahKaryawanDiCats = cats.some(c => c.items.some(it => it && it.key === 'tambahkaryawan'));
@@ -8190,12 +8186,17 @@
 
     cats.forEach((cat, idx) => {
       const judulKat = String(cat && cat.judul ? cat.judul : '').trim();
+      const judulKatUpper = judulKat.toUpperCase();
+      if (!bolehFoxRobot && (judulKatUpper.indexOf('FOX-ROBOT') >= 0 || judulKatUpper.indexOf('FOX ROBOT') >= 0 || judulKatUpper.indexOf('ROBOT') >= 0)) {
+        return;
+      }
       const rawItems = (cat && Array.isArray(cat.items)) ? cat.items : [];
       const visibleItems = [];
 
       rawItems.forEach(it => {
         const key = String(it && it.key ? it.key : '').trim();
         if (!key || !MENU[key]) return;
+        if (key === 'foxrobotwa' && !bolehFoxRobot) return;
         const boleh = list.indexOf(key) >= 0;
         if (!boleh) return;
         const rawLabelSub = String(it.judul || MENU[key].judul).trim();
@@ -8351,7 +8352,7 @@
       $('content').innerHTML = '<div class="panel placeholder"><div class="big">🔒</div><h3>Akses Belum Tersedia</h3><p>Belum ada menu aktif untuk jabatan ' + esc(S.jabatan) + '.</p></div>';
     }
     if (!Array.isArray(S.menuCategories) || S.menuCategories.length === 0) {
-      apiSilent_('getSubmenuCategories').then(r => {
+      apiSilent_('getSubmenuCategories', S.token).then(r => {
         if (r && r.sukses && Array.isArray(r.menuCategories) && r.menuCategories.length > 0) {
           S.menuCategories = r.menuCategories;
           simpanSesiLokal_(S);
@@ -8514,7 +8515,7 @@
       }
       if (r.items.length) { box.className = ''; box.innerHTML = gambarDonut(r.items, r.total); } else box.textContent = 'Belum ada data pembayaran.';
       if ($('barTitle')) {
-        $('barTitle').textContent = 'Plan Closing : ' + rp(r.totalGab || 0) + (r.totalTarget ? ' (Target 0.5% : ' + rp(r.totalTarget) + ')' : '');
+        $('barTitle').textContent = 'Plan Closing : ' + rp(r.totalGab || 0);
       }
       if (bar) {
         if (r.itemsGab.length) { bar.className = ''; bar.innerHTML = gambarBar(r.itemsGab); } else bar.textContent = 'Belum ada data plan closing.';
@@ -8912,41 +8913,25 @@
   });
 
   function gambarBar(items) {
-    const legendHtml =
-      '<div class="pc3-legend">' +
-        '<span class="pc3-leg-item"><span class="pc3-leg-swatch" style="background:#10b981"></span>Real Payment (Kolom AZ)</span>' +
-        '<span class="pc3-leg-item"><span class="pc3-leg-swatch" style="background:#f59e0b"></span>PTP (Kolom BE)</span>' +
-        '<span class="pc3-leg-item"><span class="pc3-leg-swatch" style="background:rgba(239,68,68,0.22);border:2px solid #ef4444"></span>Ruang Target (Kolom M &times; 0.5%)</span>' +
-        '<span class="pc3-leg-item"><span class="pc3-leg-swatch" style="background:#0284c7"></span>Kelebihan Target (Real + PTP &gt; Target)</span>' +
-      '</div>';
-
     const cardsHtml = (items || []).map((it, idx) => {
       const realPay = Number(it.realPayment != null ? it.realPayment : it.nilai) || 0;
       const ptpVal = Number(it.ptp) || 0;
       const totalPlan = realPay + ptpVal;
       const targetVal = Number(it.target) || 0;
       const isExceed = targetVal > 0 && totalPlan > targetVal;
-      const excessVal = isExceed ? (totalPlan - targetVal) : 0;
-      const kurangVal = (targetVal > 0 && totalPlan < targetVal) ? (targetVal - totalPlan) : 0;
       const maxScale = Math.max(targetVal, totalPlan, 1);
 
-      const targetPct = targetVal > 0 ? Math.max(12, Math.min(100, (targetVal / maxScale) * 100)) : 100;
-      const realWithinTarget = targetVal > 0 ? Math.min(realPay, targetVal) : realPay;
-      const remTargetAfterReal = targetVal > 0 ? Math.max(0, targetVal - realWithinTarget) : ptpVal;
-      const ptpWithinTarget = targetVal > 0 ? Math.min(ptpVal, remTargetAfterReal) : ptpVal;
+      // Lebar ruang target (merah, atau garis biru jika Real Payment + PTP > Target)
+      const targetPct = targetVal > 0
+        ? Math.max(24, Math.min(100, (targetVal / maxScale) * 100))
+        : 100;
 
-      const realInZonePct = targetVal > 0
-        ? Math.max(0, Math.min(100, (realWithinTarget / targetVal) * 100))
-        : Math.max(0, Math.min(100, (realPay / maxScale) * 100));
-      const ptpInZonePct = targetVal > 0
-        ? Math.max(0, Math.min(100 - realInZonePct, (ptpWithinTarget / targetVal) * 100))
-        : Math.max(0, Math.min(100 - realInZonePct, (ptpVal / maxScale) * 100));
-      const excessPct = isExceed ? Math.max(6, Math.min(100 - targetPct, (excessVal / maxScale) * 100)) : 0;
+      // Lebar segmen hijau (Real Payment) dan segmen biru (PTP) agar indeks di ujung masing-masing warna tidak bertumpuk
+      const rawRealPct = (realPay / maxScale) * 100;
+      const rawPtpPct = (ptpVal / maxScale) * 100;
+      const realPct = Math.max(10, Math.min(72, rawRealPct));
+      const ptpPct = Math.max(14, Math.min(100 - realPct, rawPtpPct));
 
-      // Posisi garis individual terhadap skala maksimal
-      const realLinePct = Math.max(4, Math.min(100, (realPay / maxScale) * 100));
-      const ptpLinePct = Math.max(4, Math.min(100, (totalPlan / maxScale) * 100));
-      const targetLinePct = Math.max(4, Math.min(100, (targetVal / maxScale) * 100));
       const wProd = getWarnaProdukDashboard_(it.nama, idx);
 
       return '<div class="pc3-card">' +
@@ -8955,92 +8940,27 @@
             '<span style="width:11px;height:11px;border-radius:3px;background:' + wProd + ';display:inline-block"></span>' +
             '<span>' + esc(it.nama) + '</span>' +
           '</div>' +
-          '<div style="font-size:11.5px;font-weight:800;color:' + (isExceed ? '#0284c7' : '#dc2626') + '">' +
-            (isExceed
-              ? ('Melebihi Target +' + rp(excessVal))
-              : ('Kurang ke Target: ' + rp(kurangVal))) +
-          '</div>' +
         '</div>' +
-
-        /* Visualisasi Ruang Target (Merah) yang diisi Real Payment (Hijau) + PTP (Kuning) + Kelebihan (Biru) */
-        '<div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px">' +
-          '<div style="font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">' +
-            '<span>Ruang Target (Merah) Diisi Real Payment (Hijau) &amp; PTP (Kuning)</span>' +
-            '<span style="color:#b91c1c;font-family:\'JetBrains Mono\',monospace">Target (0.5%): ' + rp(targetVal) + '</span>' +
-          '</div>' +
-          '<div class="pc3-track-area">' +
-            '<div class="pc3-track-outer">' +
-              '<div class="pc3-target-zone' + (isExceed ? ' has-excess' : '') + '" style="width:' + targetPct.toFixed(2) + '%" title="Ruang Target: ' + esc(rp(targetVal)) + '">' +
-                (realInZonePct > 0
-                  ? '<div class="pc3-seg-real' + (ptpInZonePct <= 0 && !isExceed && realInZonePct >= 99.5 ? ' full-round' : '') + '" style="width:' + realInZonePct.toFixed(2) + '%" title="Real Payment: ' + esc(rp(realPay)) + '"></div>'
-                  : '') +
-                (ptpInZonePct > 0
-                  ? '<div class="pc3-seg-ptp" style="width:' + ptpInZonePct.toFixed(2) + '%" title="PTP: ' + esc(rp(ptpVal)) + '"></div>'
-                  : '') +
-                '<div class="pc3-tag pc3-tag-target" style="position:absolute;right:0;top:-24px">Target: ' + rp(targetVal) + '</div>' +
+        '<div class="pc3-track-area">' +
+          '<div class="pc3-track-outer">' +
+            '<div class="pc3-fill-row">' +
+              '<div class="pc3-seg-real" style="width:' + realPct.toFixed(2) + '%">' +
+                '<div class="pc3-tag pc3-tag-real" style="position:absolute;right:0;top:-25px;z-index:4">' + rp(realPay) + '</div>' +
               '</div>' +
-              (isExceed
-                ? '<div class="pc3-seg-excess" style="width:' + excessPct.toFixed(2) + '%" title="Kelebihan Target: +' + esc(rp(excessVal)) + '">' +
-                    '<div class="pc3-tag pc3-tag-excess" style="position:absolute;right:0;bottom:-24px">+' + rp(excessVal) + '</div>' +
-                  '</div>'
-                : '') +
-            '</div>' +
-          '</div>' +
-
-          /* 3 Garis Indikator: a. Real Payment (Hijau), b. PTP (Kuning: atas sum PTP, bawah Real+PTP), c. Target (Merah: ujung atas total target) */
-          '<div class="pc3-lines-grid">' +
-            /* a. Garis Hijau: Real Payment */
-            '<div class="pc3-line-row">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#065f46">' +
-                '<span>a. Real Payment (Hijau)</span>' +
-              '</div>' +
-              '<div style="display:flex;align-items:center;gap:8px">' +
-                '<div style="flex:1;background:#e2e8f0;height:8px;border-radius:999px;overflow:hidden">' +
-                  '<div style="width:' + realLinePct.toFixed(2) + '%;height:100%;background:#10b981;border-radius:999px"></div>' +
-                '</div>' +
-                '<span class="pc3-tag pc3-tag-real">' + rp(realPay) + '</span>' +
+              '<div class="pc3-seg-ptp" style="width:' + ptpPct.toFixed(2) + '%">' +
+                '<div class="pc3-tag pc3-tag-blue" style="position:absolute;right:0;top:-25px;z-index:5">' + rp(totalPlan) + '</div>' +
+                '<div class="pc3-tag pc3-tag-blue" style="position:absolute;right:0;bottom:-25px;z-index:5">' + rp(ptpVal) + '</div>' +
               '</div>' +
             '</div>' +
-
-            /* b. Garis Kuning: PTP (di atas garis sum PTP, di bawah garis total Real Payment + PTP) */
-            '<div class="pc3-line-row" style="margin-top:4px">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#b45309">' +
-                '<span>b. PTP (Kuning)</span>' +
-                '<span class="pc3-tag pc3-tag-ptp" title="Di atas garis kuning: Sum PTP">PTP: ' + rp(ptpVal) + '</span>' +
-              '</div>' +
-              '<div style="width:100%;background:#e2e8f0;height:8px;border-radius:999px;overflow:hidden;display:flex">' +
-                '<div style="width:' + Math.max(0, Math.min(100, (realPay / maxScale) * 100)).toFixed(2) + '%;height:100%;background:#10b981"></div>' +
-                '<div style="width:' + Math.max(2, Math.min(100, (ptpVal / maxScale) * 100)).toFixed(2) + '%;height:100%;background:#f59e0b"></div>' +
-              '</div>' +
-              '<div style="display:flex;align-items:center;justify-content:flex-end;margin-top:2px">' +
-                '<span class="pc3-tag pc3-tag-sum" title="Di bawah garis kuning: Total Real Payment + PTP">Real Payment + PTP: ' + rp(totalPlan) + '</span>' +
-              '</div>' +
-            '</div>' +
-
-            /* c. Garis Merah: Target (di ujung garis sebelah atas total target) + Kelebihan Biru jika melebihi */
-            '<div class="pc3-line-row" style="margin-top:4px">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#b91c1c">' +
-                '<span>c. Target 0.5% (Merah)' + (isExceed ? ' &amp; Kelebihan (Biru)' : '') + '</span>' +
-                '<span class="pc3-tag pc3-tag-target" title="Di ujung atas garis merah: Total Target">Target: ' + rp(targetVal) + '</span>' +
-              '</div>' +
-              '<div style="display:flex;align-items:center;gap:8px">' +
-                '<div style="flex:1;background:#e2e8f0;height:8px;border-radius:999px;overflow:hidden;display:flex">' +
-                  '<div style="width:' + targetLinePct.toFixed(2) + '%;height:100%;background:#ef4444"></div>' +
-                  (isExceed
-                    ? '<div style="width:' + Math.max(2, 100 - targetLinePct).toFixed(2) + '%;height:100%;background:#0284c7"></div>'
-                    : '') +
-                '</div>' +
-                (isExceed
-                  ? '<span class="pc3-tag pc3-tag-excess" title="Ujung garis biru: Kelebihan Target">+' + rp(excessVal) + '</span>'
-                  : '') +
-              '</div>' +
+            '<div class="pc3-target-zone' + (isExceed ? ' exceed-blue' : '') + '" style="width:' + targetPct.toFixed(2) + '%">' +
+              '<div class="pc3-tag pc3-tag-target' + (isExceed ? ' exceed-blue' : '') + '" style="position:absolute;right:0;bottom:-25px;z-index:6">' + rp(targetVal) + '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
     }).join('');
 
-    return '<div class="pc3-wrap">' + legendHtml + cardsHtml + '</div>';
+    return '<div class="pc3-wrap">' + cardsHtml + '</div>';
   }
 
   function gambarDonut(items, total) {
@@ -9064,9 +8984,15 @@
   }
 
   // ---------- KOTAK PENCAPAIAN PER DC/FC (BERANDA) ----------
-  function filterAreaDcFc_(areaName) {
-    DCFC_AREA_FILTER = String(areaName || 'SEMUA');
+  let DCFC_PROD_FILTER = 'SEMUA';
+
+  function filterProdukDcFc_(prodName) {
+    DCFC_PROD_FILTER = String(prodName || 'SEMUA').trim().toUpperCase();
     renderKotakPencapaianDcFc_();
+  }
+
+  function filterAreaDcFc_(prodName) {
+    filterProdukDcFc_(prodName);
   }
 
   function cariNamaDcFc_(val) {
@@ -9083,133 +9009,71 @@
     const box = $('dcFcBox');
     if (!box || !DCFC_DATA_RAW) return;
     const periodes = Array.isArray(DCFC_DATA_RAW.periodes) ? DCFC_DATA_RAW.periodes : [];
-    const areas = Array.isArray(DCFC_DATA_RAW.areas) ? DCFC_DATA_RAW.areas : [];
+    const usersAll = Array.isArray(DCFC_DATA_RAW.users) ? DCFC_DATA_RAW.users : [];
 
-    if (!areas.length) {
+    if (!usersAll.length) {
       box.innerHTML = '<div class="tg-empty">Belum ada data DC/FC.</div>';
       return;
     }
 
-    const areaTabsHtml =
+    // Ambil daftar produk dari Kolom BH
+    const prioritasProd = ['ALLO BANK', 'KREDIVO', 'KREDIVO OR', 'AKULAKU'];
+    const rawProdSet = {};
+    if (Array.isArray(DCFC_DATA_RAW.produkList)) {
+      DCFC_DATA_RAW.produkList.forEach(p => {
+        const k = String(p || '').trim().toUpperCase();
+        if (k && k !== '(TANPA KATEGORI)') rawProdSet[k] = true;
+      });
+    }
+    Object.keys(VALID_BH_KATEGORI_SET || {}).forEach(p => {
+      const k = String(p || '').trim().toUpperCase();
+      if (k && k !== '(TANPA KATEGORI)') rawProdSet[k] = true;
+    });
+    const allProdKeys = Object.keys(rawProdSet);
+    const prodList = prioritasProd.filter(p => rawProdSet[p]).concat(
+      allProdKeys.filter(p => prioritasProd.indexOf(p) < 0).sort()
+    );
+
+    if (DCFC_PROD_FILTER !== 'SEMUA' && prodList.indexOf(DCFC_PROD_FILTER) < 0) {
+      DCFC_PROD_FILTER = 'SEMUA';
+    }
+
+    const prodTabsHtml =
       '<div class="dcfc-area-tabs">' +
-        '<button type="button" class="dcfc-tab-btn' + (DCFC_AREA_FILTER === 'SEMUA' ? ' active' : '') + '" onclick="filterAreaDcFc_(\'SEMUA\')">Semua Area (' + (DCFC_DATA_RAW.users ? DCFC_DATA_RAW.users.length : 0) + ')</button>' +
-        areas.map(a => {
-          const isAct = DCFC_AREA_FILTER === a.area;
-          return '<button type="button" class="dcfc-tab-btn' + (isAct ? ' active' : '') + '" onclick="filterAreaDcFc_(\'' + esc(a.area) + '\')">' +
-            esc(a.area) + ' (' + (a.users ? a.users.length : 0) + ')' +
+        '<button type="button" class="dcfc-tab-btn' + (DCFC_PROD_FILTER === 'SEMUA' ? ' active' : '') + '" onclick="filterProdukDcFc_(\'SEMUA\')">Semua</button>' +
+        prodList.map(prod => {
+          const isAct = DCFC_PROD_FILTER === prod;
+          return '<button type="button" class="dcfc-tab-btn' + (isAct ? ' active' : '') + '" onclick="filterProdukDcFc_(\'' + esc(prod) + '\')">' +
+            esc(prod) +
           '</button>';
         }).join('') +
       '</div>';
 
-    const filteredAreas = areas
-      .filter(a => DCFC_AREA_FILTER === 'SEMUA' || a.area === DCFC_AREA_FILTER)
-      .map(a => {
-        const listU = (a.users || []).filter(u => {
-          if (!DCFC_SEARCH_QUERY) return true;
-          return String(u.nama || '').toLowerCase().indexOf(DCFC_SEARCH_QUERY) >= 0 ||
-                 String(u.jabatan || '').toLowerCase().indexOf(DCFC_SEARCH_QUERY) >= 0 ||
-                 String(u.area || '').toLowerCase().indexOf(DCFC_SEARCH_QUERY) >= 0;
-        });
-        return {
-          area: a.area,
-          users: listU,
-          subtotals: a.subtotals || {},
-          total: a.total || 0
-        };
-      })
-      .filter(a => a.users.length > 0);
+    const getUserPayForPeriode_ = (u, perKey) => {
+      if (DCFC_PROD_FILTER === 'SEMUA') {
+        return Number(u.payments && u.payments[perKey]) || 0;
+      }
+      if (u.paymentsByProd && u.paymentsByProd[DCFC_PROD_FILTER]) {
+        return Number(u.paymentsByProd[DCFC_PROD_FILTER][perKey]) || 0;
+      }
+      return 0;
+    };
 
-    // Hitung nilai maksimum payment bulanan untuk skala visualisasi bar
+    const filteredUsers = usersAll.filter(u => {
+      if (!DCFC_SEARCH_QUERY) return true;
+      return String(u.nama || '').toLowerCase().indexOf(DCFC_SEARCH_QUERY) >= 0 ||
+             String(u.jabatan || '').toLowerCase().indexOf(DCFC_SEARCH_QUERY) >= 0 ||
+             String(u.area || '').toLowerCase().indexOf(DCFC_SEARCH_QUERY) >= 0;
+    });
+
     let maxMonthPay = 1;
-    filteredAreas.forEach(a => {
-      a.users.forEach(u => {
-        periodes.forEach(p => {
-          const v = Number(u.payments && u.payments[p.key]) || 0;
-          if (v > maxMonthPay) maxMonthPay = v;
-        });
-      });
-    });
-
-    // Panel Kiri: Daftar DC & FC dikategorikan per Area (Kolom F) dari USER LOGIN
-    const leftListHtml = filteredAreas.length
-      ? filteredAreas.map(a => {
-          return '<div class="dcfc-area-head"><span>AREA: ' + esc(a.area) + '</span><span>' + a.users.length + ' Personil</span></div>' +
-            a.users.map(u => {
-              const isSel = DCFC_SELECTED_USER === u.nama;
-              const jabCls = String(u.jabatan || '').toUpperCase() === 'FC' ? 'fc' : 'dc';
-              return '<div class="dcfc-user-chip' + (isSel ? ' active' : '') + '" onclick="pilihUserDcFc_(\'' + esc(u.nama) + '\')" title="Klik untuk fokus grafik progres ' + esc(u.nama) + '">' +
-                '<div style="min-width:0;flex:1">' +
-                  '<div style="font-weight:800;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(u.nama) + '</div>' +
-                  '<div style="font-size:10.5px;color:var(--muted)">Total: ' + rp(u.total || 0) + '</div>' +
-                '</div>' +
-                '<span class="dcfc-jab-pill ' + jabCls + '">' + esc(u.jabatan) + '</span>' +
-              '</div>';
-            }).join('');
-        }).join('')
-      : '<div class="tg-empty">Tidak ada DC/FC yang cocok dengan pencarian.</div>';
-
-    // Grafik Interaktif Progres Bulanan (untuk DC/FC yang dipilih atau Agregat Area)
-    let chartTargetTitle = 'Progres Pencapaian Bulanan (Semua DC & FC Terfilter)';
-    const chartMonthTotals = {};
-    periodes.forEach(p => { chartMonthTotals[p.key] = 0; });
-
-    let selectedUserObj = null;
-    if (DCFC_SELECTED_USER) {
-      filteredAreas.forEach(a => {
-        a.users.forEach(u => {
-          if (u.nama === DCFC_SELECTED_USER) selectedUserObj = u;
-        });
-      });
-    }
-
-    if (selectedUserObj) {
-      chartTargetTitle = 'Progres Bulanan: ' + selectedUserObj.nama + ' (' + selectedUserObj.jabatan + ' - ' + selectedUserObj.area + ')';
+    filteredUsers.forEach(u => {
       periodes.forEach(p => {
-        chartMonthTotals[p.key] = Number(selectedUserObj.payments && selectedUserObj.payments[p.key]) || 0;
+        const v = getUserPayForPeriode_(u, p.key);
+        if (v > maxMonthPay) maxMonthPay = v;
       });
-    } else {
-      filteredAreas.forEach(a => {
-        a.users.forEach(u => {
-          periodes.forEach(p => {
-            chartMonthTotals[p.key] += (Number(u.payments && u.payments[p.key]) || 0);
-          });
-        });
-      });
-    }
-
-    let maxChartVal = 1;
-    periodes.forEach(p => {
-      if (chartMonthTotals[p.key] > maxChartVal) maxChartVal = chartMonthTotals[p.key];
     });
 
-    const interactiveChartHtml =
-      '<div class="dcfc-chart-panel">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
-          '<div style="font-size:12.5px;font-weight:800;color:var(--dark)">' + esc(chartTargetTitle) + '</div>' +
-          (selectedUserObj
-            ? '<button type="button" class="dcfc-tab-btn" style="padding:3px 9px;min-height:26px;font-size:11px" onclick="pilihUserDcFc_(\'\')">Tampilkan Semua</button>'
-            : '<span style="font-size:11px;color:var(--muted);font-weight:700">Klik nama DC/FC untuk melihat grafik individu</span>') +
-        '</div>' +
-        '<div style="display:flex;align-items:flex-end;gap:14px;overflow-x:auto;padding:18px 6px 4px;min-height:145px">' +
-          periodes.map(p => {
-            const val = chartMonthTotals[p.key] || 0;
-            const hPx = val > 0 ? Math.max(10, Math.round((val / maxChartVal) * 86)) : 4;
-            const barBg = p.isBerjalan
-              ? 'linear-gradient(180deg, #0284c7 0%, #38bdf8 100%)'
-              : 'linear-gradient(180deg, #059669 0%, #10b981 100%)';
-            return '<div style="display:flex;flex-direction:column;align-items:center;min-width:110px;flex:1">' +
-              '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10.5px;font-weight:800;color:var(--dark);margin-bottom:5px;white-space:nowrap">' + rp(val) + '</div>' +
-              '<div style="width:38px;height:' + hPx + 'px;background:' + barBg + ';border-radius:6px 6px 0 0;box-shadow:0 2px 6px rgba(15,23,42,0.1)"></div>' +
-              '<div style="margin-top:6px;font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:800;color:' + (p.isBerjalan ? '#0369a1' : 'var(--dark)') + ';display:flex;align-items:center;gap:4px">' +
-                '<span>' + esc(p.periode) + '</span>' +
-                (p.isBerjalan ? '<span class="per-badge-berjalan" style="font-size:8.5px;padding:1px 5px">Berjalan</span>' : '') +
-              '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-      '</div>';
-
-    // Panel Kanan: Tabel Pencapaian Payment per Periode (Kolom BJ berurut + Bulan Berjalan paling kanan)
     const theadHtml =
       '<thead><tr>' +
         '<th>Nama DC / FC</th>' +
@@ -9218,7 +9082,6 @@
         periodes.map(p => {
           return '<th class="num' + (p.isBerjalan ? ' col-run' : '') + '">' +
             '<div>' + esc(p.periode) + '</div>' +
-            (p.isBerjalan ? '<div style="font-size:9px;color:#0284c7;font-weight:800">BERJALAN</div>' : '<div style="font-size:9px;color:var(--muted)">CLOSING</div>') +
           '</th>';
         }).join('') +
         '<th class="num">Tren / Progres</th>' +
@@ -9227,54 +9090,37 @@
     const grandTotals = {};
     periodes.forEach(p => { grandTotals[p.key] = 0; });
 
-    const tbodyRowsHtml = filteredAreas.map(a => {
-      const areaHeaderRow =
-        '<tr class="area-row">' +
-          '<td colspan="' + (4 + periodes.length) + '">AREA: ' + esc(a.area) + ' (' + a.users.length + ' Personil)</td>' +
-        '</tr>';
+    const lastPerKey = periodes.length > 0 ? periodes[periodes.length - 1].key : '';
+    const prevPerKey = periodes.length > 1 ? periodes[periodes.length - 2].key : '';
 
-      const areaSub = {};
-      periodes.forEach(p => { areaSub[p.key] = 0; });
-
-      const userRows = a.users.map(u => {
-        const isSel = DCFC_SELECTED_USER === u.nama;
-        const jabCls = String(u.jabatan || '').toUpperCase() === 'FC' ? 'fc' : 'dc';
-        const cellsHtml = periodes.map(p => {
-          const val = Number(u.payments && u.payments[p.key]) || 0;
-          areaSub[p.key] += val;
-          grandTotals[p.key] += val;
-          const pctBar = val > 0 ? Math.max(4, Math.min(100, Math.round((val / maxMonthPay) * 100))) : 0;
-          return '<td class="num' + (p.isBerjalan ? ' col-run' : '') + '">' +
-            '<div style="font-weight:' + (val > 0 ? '800' : '600') + ';color:' + (val > 0 ? 'var(--dark)' : '#94a3b8') + '">' + rp(val) + '</div>' +
-            '<div class="dcfc-mini-bar-wrap"><div class="dcfc-mini-bar" style="width:' + pctBar + '%"></div></div>' +
-          '</td>';
-        }).join('');
-
-        // Indikator pertumbuhan bulan berjalan terhadap bulan sebelumnya
-        const diff = (Number(u.latest) || 0) - (Number(u.prev) || 0);
-        const trendHtml = periodes.length >= 2
-          ? ('<span style="font-size:11px;font-weight:800;color:' + (diff >= 0 ? '#059669' : '#dc2626') + '">' +
-              (diff >= 0 ? '▲ +' : '▼ -') + rp(Math.abs(diff)) +
-            '</span>')
-          : '<span style="color:var(--muted)">-</span>';
-
-        return '<tr class="user-row' + (isSel ? ' active' : '') + '" onclick="pilihUserDcFc_(\'' + esc(u.nama) + '\')">' +
-          '<td style="font-weight:800;color:var(--dark)">' + esc(u.nama) + '</td>' +
-          '<td><span class="dcfc-jab-pill ' + jabCls + '">' + esc(u.jabatan) + '</span></td>' +
-          '<td style="font-size:11.5px;color:var(--muted);font-weight:700">' + esc(u.area) + '</td>' +
-          cellsHtml +
-          '<td class="num">' + trendHtml + '</td>' +
-        '</tr>';
+    const tbodyRowsHtml = filteredUsers.map(u => {
+      const jabCls = String(u.jabatan || '').toUpperCase() === 'FC' ? 'fc' : 'dc';
+      const cellsHtml = periodes.map(p => {
+        const val = getUserPayForPeriode_(u, p.key);
+        grandTotals[p.key] += val;
+        const pctBar = val > 0 ? Math.max(4, Math.min(100, Math.round((val / maxMonthPay) * 100))) : 0;
+        return '<td class="num' + (p.isBerjalan ? ' col-run' : '') + '">' +
+          '<div style="font-weight:' + (val > 0 ? '800' : '600') + ';color:' + (val > 0 ? 'var(--dark)' : '#94a3b8') + '">' + rp(val) + '</div>' +
+          '<div class="dcfc-mini-bar-wrap"><div class="dcfc-mini-bar" style="width:' + pctBar + '%"></div></div>' +
+        '</td>';
       }).join('');
 
-      const subtotalRow =
-        '<tr class="subtotal-row">' +
-          '<td colspan="3">Subtotal Area ' + esc(a.area) + '</td>' +
-          periodes.map(p => '<td class="num' + (p.isBerjalan ? ' col-run' : '') + '">' + rp(areaSub[p.key] || 0) + '</td>').join('') +
-          '<td class="num">' + rp(Object.keys(areaSub).reduce((s, k) => s + (areaSub[k] || 0), 0)) + '</td>' +
-        '</tr>';
+      const latestVal = lastPerKey ? getUserPayForPeriode_(u, lastPerKey) : 0;
+      const prevVal = prevPerKey ? getUserPayForPeriode_(u, prevPerKey) : 0;
+      const diff = latestVal - prevVal;
+      const trendHtml = periodes.length >= 2
+        ? ('<span style="font-size:11px;font-weight:800;color:' + (diff >= 0 ? '#059669' : '#dc2626') + '">' +
+            (diff >= 0 ? '▲ +' : '▼ -') + rp(Math.abs(diff)) +
+          '</span>')
+        : '<span style="color:var(--muted)">-</span>';
 
-      return areaHeaderRow + userRows + subtotalRow;
+      return '<tr class="user-row">' +
+        '<td style="font-weight:800;color:var(--dark)">' + esc(u.nama) + '</td>' +
+        '<td><span class="dcfc-jab-pill ' + jabCls + '">' + esc(u.jabatan) + '</span></td>' +
+        '<td style="font-size:11.5px;color:var(--muted);font-weight:700">' + esc(u.area) + '</td>' +
+        cellsHtml +
+        '<td class="num">' + trendHtml + '</td>' +
+      '</tr>';
     }).join('');
 
     const grandTotalRow =
@@ -9287,21 +9133,17 @@
     box.innerHTML =
       '<div class="dcfc-wrap">' +
         '<div class="dcfc-toolbar">' +
-          areaTabsHtml +
+          prodTabsHtml +
           '<div style="min-width:210px;flex:0 1 260px">' +
-            '<input type="text" placeholder="Cari nama DC/FC atau area..." value="' + esc(DCFC_SEARCH_QUERY) + '" oninput="cariNamaDcFc_(this.value)" style="margin:0;min-height:34px;padding:6px 11px;font-size:12px" />' +
+            '<input type="text" placeholder="Cari nama DC/FC..." value="' + esc(DCFC_SEARCH_QUERY) + '" oninput="cariNamaDcFc_(this.value)" style="margin:0;min-height:34px;padding:6px 11px;font-size:12px" />' +
           '</div>' +
         '</div>' +
-        '<div class="dcfc-layout">' +
-          '<div class="dcfc-left-card">' + leftListHtml + '</div>' +
-          '<div class="dcfc-right-card">' +
-            interactiveChartHtml +
-            '<div class="dcfc-table-scroll">' +
-              '<table class="dcfc-table">' +
-                theadHtml +
-                '<tbody>' + tbodyRowsHtml + grandTotalRow + '</tbody>' +
-              '</table>' +
-            '</div>' +
+        '<div class="dcfc-right-card">' +
+          '<div class="dcfc-table-scroll">' +
+            '<table class="dcfc-table">' +
+              theadHtml +
+              '<tbody>' + (tbodyRowsHtml || '<tr><td colspan="' + (4 + periodes.length) + '" style="text-align:center;color:var(--muted);padding:18px">Tidak ada data.</td></tr>') + grandTotalRow + '</tbody>' +
+            '</table>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -14965,23 +14807,18 @@
       '<div class="panel">' +
         '<div class="eb-head-bar">' +
           '<div class="eb-title-wrap">' +
-            '<h3 class="pt" style="margin:0">✉️ Inbox Inbox Email Blast Resmi</h3>' +
+            '<h3 class="pt" style="margin:0">Inbox Inbox Email Blast Resmi</h3>' +
             '<span class="pic-badge" id="ebCountBadge">0 Email</span>' +
           '</div>' +
           '<div class="eb-actions">' +
-            '<div class="pf-view-switch">' +
-              '<button type="button" id="ebBtnViewCard" class="pf-view-btn active" onclick="setEbViewMode(\'card\')">📱 Kartu</button>' +
-              '<button type="button" id="ebBtnViewTable" class="pf-view-btn" onclick="setEbViewMode(\'table\')">📋 Tabel</button>' +
-            '</div>' +
-            '<button type="button" class="btn-refresh" onclick="muatDataEmailBlast()">⟳ Muat Ulang</button>' +
-            '<button type="button" id="ebBtnTarik" class="eb-btn-tarik" onclick="jalankanTarikAllEmailBlast()">⚡ Tarik All Email</button>' +
+            '<button type="button" class="btn-refresh" onclick="muatDataEmailBlast()">Muat Ulang</button>' +
+            '<button type="button" id="ebBtnTarik" class="eb-btn-tarik" onclick="jalankanTarikAllEmailBlast()">Tarik All Email</button>' +
           '</div>' +
         '</div>' +
         '<div id="ebStatusMsg" class="msg"></div>' +
         '<div class="eb-filter-row">' +
           '<div class="eb-search-wrap">' +
-            '<span class="eb-search-ic">🔍</span>' +
-            '<input type="search" id="ebSearchInput" placeholder="Cari akun Gmail, pengirim, atau isi email..." oninput="renderKontenEmailBlast()">' +
+            '<input type="search" id="ebSearchInput" style="padding-left:14px" placeholder="Cari akun Gmail, pengirim, atau isi email..." oninput="renderKontenEmailBlast()">' +
           '</div>' +
         '</div>' +
         '<div id="ebAccBar" class="eb-acc-bar"></div>' +
@@ -15013,6 +14850,12 @@
     if (m && m[1]) return m[1].trim();
     const m2 = s.match(/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i);
     return m2 ? m2[0].toLowerCase().trim() : s;
+  }
+
+  function ebIsAllowedDomain_(raw) {
+    const email = ebExtractCleanEmail_(raw);
+    if (!email) return false;
+    return /@(gmail\.com|yahoo\.com|yahoo\.co\.id)$/i.test(email);
   }
 
   function ebGetLookupInfo_(r) {
@@ -15066,7 +14909,7 @@
     }
     api('getData')
       .then(rows => {
-        EB_RAW_ROWS = Array.isArray(rows) ? rows : [];
+        EB_RAW_ROWS = (Array.isArray(rows) ? rows : []).filter(r => Array.isArray(r) && ebIsAllowedDomain_(r[2]));
         renderAccBarEmailBlast_();
         renderKontenEmailBlast();
       })
@@ -15083,14 +14926,14 @@
       btn.disabled = true;
       btn.innerHTML = '<span class="spin-sm"></span> Menarik...';
     }
-    tampilPesanEmailBlast_('Menarik data email...', 'ok');
+    tampilPesanEmailBlast_('Menarik data email (2 bulan terakhir)...', 'ok');
 
     api('tarikAllEmail')
       .then(resMsg => {
         EB_IS_PULLING = false;
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '⚡ Tarik All Email';
+          btn.textContent = 'Tarik All Email';
         }
         tampilPesanEmailBlast_(resMsg || 'Berhasil menarik data email.', 'ok');
         muatDataEmailBlast();
@@ -15099,16 +14942,14 @@
         EB_IS_PULLING = false;
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '⚡ Tarik All Email';
+          btn.textContent = 'Tarik All Email';
         }
         tampilPesanEmailBlast_(err && err.message ? err.message : String(err), 'err');
       });
   }
 
-  function setEbViewMode(mode) {
-    EB_VIEW_MODE = mode === 'table' ? 'table' : 'card';
-    if ($('ebBtnViewCard')) $('ebBtnViewCard').classList.toggle('active', EB_VIEW_MODE === 'card');
-    if ($('ebBtnViewTable')) $('ebBtnViewTable').classList.toggle('active', EB_VIEW_MODE === 'table');
+  function setEbViewMode() {
+    EB_VIEW_MODE = 'card';
     renderKontenEmailBlast();
   }
 
@@ -15122,7 +14963,8 @@
     const bar = $('ebAccBar');
     if (!bar) return;
     const counts = {};
-    EB_RAW_ROWS.forEach(r => {
+    const validRows = EB_RAW_ROWS.filter(r => Array.isArray(r) && ebIsAllowedDomain_(r[2]));
+    validRows.forEach(r => {
       const acc = String((r && r[1]) || '').trim();
       if (acc) counts[acc] = (counts[acc] || 0) + 1;
     });
@@ -15131,7 +14973,7 @@
       bar.innerHTML = '';
       return;
     }
-    let html = '<button type="button" class="eb-acc-chip ' + (EB_ACTIVE_ACC === 'ALL' ? 'active' : '') + '" onclick="setEbAccountFilter(\'ALL\')">Semua (' + EB_RAW_ROWS.length + ')</button>';
+    let html = '<button type="button" class="eb-acc-chip ' + (EB_ACTIVE_ACC === 'ALL' ? 'active' : '') + '" onclick="setEbAccountFilter(\'ALL\')">Semua (' + validRows.length + ')</button>';
     listAcc.forEach(acc => {
       const safeAcc = esc(acc).replace(/'/g, "\\'");
       const shortAcc = acc.replace(/@gmail\.com$/i, '');
@@ -15153,11 +14995,8 @@
   }
 
   function ebIsFromGmail_(raw) {
-    const s = String(raw || '').trim().toLowerCase();
-    if (!s) return false;
-    const m = s.match(/<([^>]+)>/);
-    const email = (m ? m[1] : s).trim();
-    return /@gmail\.com$/i.test(email) || /@gmail\.com\b/i.test(s);
+    const email = ebExtractCleanEmail_(raw);
+    return /@gmail\.com$/i.test(email);
   }
 
   function renderKontenEmailBlast() {
@@ -15167,6 +15006,7 @@
 
     EB_FILTERED_ROWS = EB_RAW_ROWS.filter(r => {
       if (!Array.isArray(r)) return false;
+      if (!ebIsAllowedDomain_(r[2])) return false;
       const acc = String(r[1] || '').trim();
       if (EB_ACTIVE_ACC !== 'ALL' && acc !== EB_ACTIVE_ACC) return false;
       if (!q) return true;
@@ -15185,79 +15025,38 @@
       return;
     }
 
-    if (EB_VIEW_MODE === 'card') {
-      box.className = 'eb-card-list';
-      box.innerHTML = EB_FILTERED_ROWS.map((r, idx) => {
-        const tglInbox = String(r[0] || '-');
-        const akun = String(r[1] || '-');
-        const pengirimRaw = String(r[2] || '-');
-        const cuplikan = String(r[3] || '-');
-        const tglTarik = String(r[4] || '-');
-        const info = ebParseSender_(pengirimRaw);
-        const isGmail = ebIsFromGmail_(pengirimRaw);
-        const cardColorClass = isGmail ? 'eb-gmail' : 'eb-non-gmail';
-        const lk = ebGetLookupInfo_(r);
-        return (
-          '<div class="eb-card ' + cardColorClass + '" onclick="bukaDetailEmailBlast(' + idx + ')">' +
-            '<div class="eb-avatar">' + esc(info.initials) + '</div>' +
-            '<div class="eb-card-body">' +
-              '<div class="eb-card-top">' +
-                '<span class="eb-acc-tag">' + esc(akun) + '</span>' +
-                '<span class="eb-time">' + esc(tglInbox) + '</span>' +
-              '</div>' +
-              '<div class="eb-sender">' + esc(info.name) + '</div>' +
-              '<div class="eb-lookup-box">' +
-                '<div class="eb-lookup-row"><span class="eb-lookup-lbl">Nama : </span><span class="eb-lookup-val">' + esc(lk.nama) + '</span></div>' +
-                '<div class="eb-lookup-row"><span class="eb-lookup-lbl">PIC : </span><span class="eb-lookup-val">' + esc(lk.pic) + '</span></div>' +
-                '<div class="eb-lookup-row"><span class="eb-lookup-lbl">Historis : </span><span class="eb-lookup-val">' + esc(lk.historis) + '</span></div>' +
-              '</div>' +
-              '<div class="eb-snippet">' + esc(cuplikan) + '</div>' +
-              '<div class="eb-card-foot">' +
-                '<span>Tarik: ' + esc(tglTarik) + '</span>' +
-                '<span style="color:' + (isGmail ? '#15803d' : '#475569') + ';font-weight:800">Detail ➔</span>' +
-              '</div>' +
+    box.className = 'eb-card-list';
+    box.innerHTML = EB_FILTERED_ROWS.map((r, idx) => {
+      const tglInbox = String(r[0] || '-');
+      const akun = String(r[1] || '-');
+      const pengirimRaw = String(r[2] || '-');
+      const cuplikan = String(r[3] || '-');
+      const tglTarik = String(r[4] || '-');
+      const isGmail = ebIsFromGmail_(pengirimRaw);
+      const cardColorClass = isGmail ? 'eb-gmail' : 'eb-non-gmail';
+      const lk = ebGetLookupInfo_(r);
+      return (
+        '<div class="eb-card ' + cardColorClass + '" onclick="bukaDetailEmailBlast(' + idx + ')">' +
+          '<div class="eb-card-body">' +
+            '<div class="eb-card-top">' +
+              '<span class="eb-acc-tag">' + esc(akun) + '</span>' +
+              '<span class="eb-time">' + esc(tglInbox) + '</span>' +
             '</div>' +
-          '</div>'
-        );
-      }).join('');
-      return;
-    }
-
-    box.className = 'tbl-wrap';
-    box.innerHTML =
-      '<table class="tbl">' +
-        '<thead>' +
-          '<tr>' +
-            '<th>TANGGAL INBOX</th>' +
-            '<th>AKUN GMAIL</th>' +
-            '<th>DIKIRIM DARI</th>' +
-            '<th>DATA NASABAH (NAMA / PIC / HISTORIS)</th>' +
-            '<th>CUPLIKAN INBOX</th>' +
-            '<th>TANGGAL TARIK</th>' +
-          '</tr>' +
-        '</thead>' +
-        '<tbody>' +
-          EB_FILTERED_ROWS.map((r, idx) => {
-            const isGmail = ebIsFromGmail_(r[2]);
-            const rowBg = isGmail ? '#dcfce7' : '#e2e8f0';
-            const lk = ebGetLookupInfo_(r);
-            return (
-              '<tr style="cursor:pointer;background:' + rowBg + '" onclick="bukaDetailEmailBlast(' + idx + ')">' +
-                '<td class="num">' + esc(r[0] || '-') + '</td>' +
-                '<td><span class="pic-badge">' + esc(r[1] || '-') + '</span></td>' +
-                '<td><b>' + esc(r[2] || '-') + '</b></td>' +
-                '<td style="font-size:10.5px;line-height:1.35;white-space:normal;min-width:170px">' +
-                  '<div><span style="color:var(--muted);font-weight:700">Nama : </span><b>' + esc(lk.nama) + '</b></div>' +
-                  '<div><span style="color:var(--muted);font-weight:700">PIC : </span><b>' + esc(lk.pic) + '</b></div>' +
-                  '<div><span style="color:var(--muted);font-weight:700">Historis : </span><b>' + esc(lk.historis) + '</b></div>' +
-                '</td>' +
-                '<td style="max-width:320px;white-space:normal">' + esc(r[3] || '-') + '</td>' +
-                '<td class="num" style="color:var(--muted)">' + esc(r[4] || '-') + '</td>' +
-              '</tr>'
-            );
-          }).join('') +
-        '</tbody>' +
-      '</table>';
+            '<div class="eb-sender">' + esc(pengirimRaw) + '</div>' +
+            '<div class="eb-lookup-box">' +
+              '<div class="eb-lookup-row"><span class="eb-lookup-lbl">Nama : </span><span class="eb-lookup-val">' + esc(lk.nama) + '</span></div>' +
+              '<div class="eb-lookup-row"><span class="eb-lookup-lbl">PIC : </span><span class="eb-lookup-val">' + esc(lk.pic) + '</span></div>' +
+              '<div class="eb-lookup-row"><span class="eb-lookup-lbl">Historis : </span><span class="eb-lookup-val">' + esc(lk.historis) + '</span></div>' +
+            '</div>' +
+            '<div class="eb-snippet">' + esc(cuplikan) + '</div>' +
+            '<div class="eb-card-foot">' +
+              '<span>Tarik: ' + esc(tglTarik) + '</span>' +
+              '<span style="color:' + (isGmail ? '#15803d' : '#475569') + ';font-weight:800">Detail</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
   }
 
   function bukaDetailEmailBlast(idx) {
@@ -18144,6 +17943,9 @@
 
   // ---------- NAVIGASI ----------
   function nav(m) {
+    if (m === 'foxrobotwa' && !bolehAksesFoxRobot_()) {
+      return;
+    }
     if (typeof CUR !== 'undefined' && CUR === 'absensi' && m !== 'absensi') {
       hentikanKameraAbsensi_();
       hentikanJamAbsensi_();
@@ -18169,7 +17971,7 @@
         '<div class="panel clickable" onclick="bukaProd()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" style="margin:0">Produktivitas Penanganan</h3><span class="pic-badge">Detail ➔</span></div>' +
         '<div id="prodBox" class="placeholder">Memuat produktivitas...</div></div>' +
         '<div class="panel"><h3 class="pt">Diagram Pencapaian per Periode &amp; Produk</h3><div id="periodeChartBox" class="placeholder">Memuat diagram periode...</div></div>' +
-        '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" style="margin:0">Pencapaian per DC/FC</h3><span class="pic-badge">Progres Bulanan per Area</span></div><div id="dcFcBox" class="placeholder">Memuat pencapaian per DC/FC...</div></div>';
+        '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" style="margin:0">Pencapaian per DC/FC</h3></div><div id="dcFcBox" class="placeholder">Memuat pencapaian per DC/FC...</div></div>';
       muatDashboard();
       muatProd().catch(e => { const b = $('prodBox'); if (b) b.textContent = e.message; });
     } else if (m === 'laporan') {
