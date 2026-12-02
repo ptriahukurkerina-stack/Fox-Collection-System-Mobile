@@ -15,45 +15,61 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
   :root {
-    --box: #f0f7ff;
+    --box: #fdf8fb;
     --page: #0f172a;
-    --bg: #f4f7fb;
+    --bg: #f8fafd;
     --surface: #ffffff;
-    --surface-soft: #f8fafc;
+    --surface-soft: #fff9fc;
     --primary: #0284c7;
     --primary-hover: #0369a1;
     --primary-soft: #e0f2fe;
-    --accent: #0ea5e9;
+    --accent: #38bdf8;
     --dark: #0f172a;
     --line: #e2e8f0;
     --line-strong: #cbd5e1;
     --text: #1e293b;
     --muted: #64748b;
     --success: #10b981;
-    --success-dark: #059669;
-    --success-soft: #d1fae5;
-    --warning: #f59e0b;
-    --warning-dark: #b45309;
-    --warning-soft: #fef3c7;
-    --danger: #ef4444;
-    --danger-dark: #dc2626;
-    --danger-soft: #fee2e2;
+    --success-dark: #047857;
+    --success-soft: #dcfce7;
+    --warning: #f97316;
+    --warning-dark: #c2410c;
+    --warning-soft: #ffedd5;
+    --danger: #ec4899;
+    --danger-dark: #be185d;
+    --danger-soft: #fce7f3;
+    --pastel-pink: #fce7f3;
+    --pastel-pink-soft: #fdf2f8;
+    --pastel-pink-border: #f472b6;
+    --pastel-pink-ink: #9d174d;
+    --pastel-orange: #ffedd5;
+    --pastel-orange-soft: #fff7ed;
+    --pastel-orange-border: #fb923c;
+    --pastel-orange-ink: #9a3412;
+    --pastel-blue: #e0f2fe;
+    --pastel-blue-soft: #f0f9ff;
+    --pastel-blue-border: #38bdf8;
+    --pastel-blue-ink: #075985;
+    --pastel-green: #dcfce7;
+    --pastel-green-soft: #f0fdf4;
+    --pastel-green-border: #34d399;
+    --pastel-green-ink: #065f46;
     --radius-sm: 10px;
     --radius-md: 14px;
     --radius-lg: 18px;
     --radius-xl: 24px;
     --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 20px 40px -12px rgba(2, 132, 199, 0.16);
-    --blue-900: #0f172a;
+    --shadow-lg: 0 20px 40px -12px rgba(2, 132, 199, 0.14);
+    --blue-900: #0c4a6e;
     --blue-700: #0369a1;
     --blue-600: #0284c7;
     --blue-100: #e0f2fe;
     --blue-50:  #f0f9ff;
-    --pink-600: #0d9488;
-    --pink-500: #14b8a6;
-    --pink-100: #ccfbf1;
-    --pink-50:  #f0fdfa;
+    --pink-600: #db2777;
+    --pink-500: #ec4899;
+    --pink-100: #fce7f3;
+    --pink-50:  #fdf2f8;
     --white:    #ffffff;
     --border:   #e2e8f0;
   }
@@ -5512,132 +5528,115 @@
   }
 
   /* ==========================================================================
-     3D SKEUOMORPHISM TACTILE DESIGN SYSTEM (FULL VISUAL OVERHAUL)
-     Elemen Desain 3D, Tekstur Nyata (Brushed Metal, Molded Chassis, Recessed LCD),
-     Bevel Specular, Tombol Fisik 3D Push-Key, dan Bayangan Mendalam.
+     PASTEL HARMONY PROFESSIONAL DESIGN SYSTEM (FULL COLOR OVERHAUL)
+     Skema Warna Pastel Konsisten & Kontras Tinggi:
+     Merah Muda (Pastel Pink), Orange (Pastel Peach), Biru (Pastel Sky),
+     Hijau (Pastel Mint), dan Putih Bersih (Clean White).
      ========================================================================== */
   :root {
-    --box: #d8e0ea;
-    --bg: #d9e2ec;
-    --surface: #edf2f8;
-    --surface-soft: #e2eaf3;
+    --box: #fdf8fb;
+    --bg: #f8fafd;
+    --surface: #ffffff;
+    --surface-soft: #fff9fc;
     --primary: #0284c7;
     --primary-hover: #0369a1;
-    --primary-soft: #d5ecfb;
-    --accent: #0ea5e9;
+    --primary-soft: #e0f2fe;
+    --accent: #38bdf8;
     --dark: #0f172a;
-    --line: #bcccdc;
-    --line-strong: #9fb3c8;
-    --text: #102a43;
-    --muted: #486581;
-    --skeuo-chassis: linear-gradient(145deg, #e3eaf2 0%, #cfd9e6 50%, #c3d0e0 100%);
-    --skeuo-panel: linear-gradient(180deg, #f8fafd 0%, #eaeff6 55%, #dfe7f1 100%);
-    --skeuo-panel-soft: linear-gradient(180deg, #f2f6fb 0%, #e3ebf4 100%);
-    --skeuo-metal-dark: linear-gradient(180deg, #243b53 0%, #102a43 52%, #0a1c2e 100%);
-    --skeuo-well-bg: linear-gradient(180deg, #d7e1ec 0%, #e8eff7 45%, #f3f7fb 100%);
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --skeuo-chassis: linear-gradient(145deg, #ffffff 0%, #fdf2f8 35%, #f0f9ff 70%, #f0fdf4 100%);
+    --skeuo-panel: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    --skeuo-panel-soft: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    --skeuo-metal-dark: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #ffedd5 100%);
+    --skeuo-well-bg: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
     --skeuo-well-shadow:
-      inset 0 3px 6px rgba(15, 23, 42, 0.24),
-      inset 0 1px 2px rgba(15, 23, 42, 0.28),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 2px 4px rgba(15, 23, 42, 0.05),
       0 1px 0 rgba(255, 255, 255, 0.95);
     --skeuo-card-shadow:
-      0 12px 26px -6px rgba(15, 23, 42, 0.26),
-      0 4px 10px -2px rgba(15, 23, 42, 0.16),
-      inset 0 2px 1px rgba(255, 255, 255, 0.96),
-      inset 0 -2px 3px rgba(15, 23, 42, 0.12);
+      0 10px 24px -6px rgba(15, 23, 42, 0.07),
+      0 3px 8px -2px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 #ffffff;
     --skeuo-subcard-shadow:
-      0 6px 14px -3px rgba(15, 23, 42, 0.18),
-      0 2px 5px -1px rgba(15, 23, 42, 0.12),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1.5px 2px rgba(15, 23, 42, 0.09);
+      0 4px 12px -2px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 #ffffff;
   }
 
-  /* Tekstur Chassis Brushed Aluminum & Tactile Grain */
+  /* Kanvas Utama Putih Bersih dengan Sentuhan Mesh Pastel Lembut (Pink, Biru, Orange, Hijau) */
   body,
   body.dash,
   #app {
-    background-color: #d5dfe9;
+    background-color: #f8fafc;
     background-image:
-      repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.14) 0px,
-        rgba(255, 255, 255, 0.14) 1px,
-        transparent 1px,
-        transparent 3px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgba(15, 23, 42, 0.025) 0px,
-        rgba(15, 23, 42, 0.025) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      radial-gradient(circle at 20% 10%, #eef4fa 0%, #d8e2ed 48%, #c5d2e1 100%);
+      radial-gradient(at 0% 0%, rgba(252, 231, 243, 0.72) 0px, transparent 48%),
+      radial-gradient(at 100% 0%, rgba(224, 242, 254, 0.78) 0px, transparent 48%),
+      radial-gradient(at 100% 100%, rgba(255, 237, 213, 0.68) 0px, transparent 48%),
+      radial-gradient(at 0% 100%, rgba(220, 252, 231, 0.68) 0px, transparent 48%),
+      linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     color: var(--text);
   }
 
   #auth {
-    background-color: #cbd6e3;
+    background-color: #fdf8fb;
     background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.12) 0px,
-        rgba(255, 255, 255, 0.12) 1px,
-        transparent 1px,
-        transparent 6px
-      ),
-      radial-gradient(circle at 25% 20%, #e9f2fb 0%, #cfdbe8 52%, #b6c6d9 100%);
+      radial-gradient(circle at 18% 20%, #fce7f3 0%, transparent 45%),
+      radial-gradient(circle at 82% 22%, #e0f2fe 0%, transparent 46%),
+      radial-gradient(circle at 80% 82%, #ffedd5 0%, transparent 46%),
+      radial-gradient(circle at 20% 82%, #dcfce7 0%, transparent 46%),
+      linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
   }
 
-  /* ---------- TOMBOL FISIK 3D (TACTILE PUSH BUTTONS) ---------- */
+  /* ---------- TOMBOL INTERAKTIF PASTEL KONTRAS TINGGI ---------- */
+  /* Tombol Utama: Biru Pastel Kontras */
   button,
   .btn-primary-gradient,
   .btn-kartu-tagihan,
   .btn-abs-cam {
     position: relative;
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 48%, #0369a1 100%);
-    color: #ffffff;
-    border: 1px solid #075985;
-    border-top-color: #7dd3fc;
-    text-shadow: 0 -1px 1px rgba(7, 42, 68, 0.65);
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #075985;
+    border: 1.5px solid #38bdf8;
+    border-top-color: #f0f9ff;
+    text-shadow: none;
     box-shadow:
-      0 4px 0 #064c73,
-      0 8px 16px rgba(15, 23, 42, 0.34),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.68),
-      inset 0 -1px 2px rgba(7, 89, 133, 0.5);
-    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.14s ease;
+      0 3px 0 #38bdf8,
+      0 6px 14px rgba(2, 132, 199, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease;
   }
   button:hover:not(:disabled),
   .btn-primary-gradient:hover:not(:disabled),
   .btn-kartu-tagihan:hover:not(:disabled) {
-    filter: brightness(1.06);
+    background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+    color: #0c4a6e;
+    border-color: #0284c7;
+    filter: none;
     box-shadow:
-      0 4px 0 #064c73,
-      0 10px 20px rgba(2, 132, 199, 0.42),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
-      inset 0 -1px 2px rgba(7, 89, 133, 0.5);
+      0 3px 0 #0284c7,
+      0 8px 18px rgba(2, 132, 199, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
   button:active:not(:disabled),
   .btn-primary-gradient:active:not(:disabled),
   .btn-kartu-tagihan:active:not(:disabled),
   .btn-abs-cam:active:not(:disabled) {
-    transform: translateY(3px) !important;
+    transform: translateY(2px) !important;
     box-shadow:
-      0 1px 0 #064c73,
-      0 3px 6px rgba(15, 23, 42, 0.28),
-      inset 0 2px 5px rgba(7, 42, 68, 0.55) !important;
+      0 1px 0 #0284c7,
+      0 3px 6px rgba(2, 132, 199, 0.18),
+      inset 0 2px 4px rgba(2, 132, 199, 0.2) !important;
   }
   button:disabled {
-    background: linear-gradient(180deg, #d5dee8 0%, #BCC9D8 100%) !important;
-    color: #627d98 !important;
-    border: 1px solid #9fb3c8 !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-    box-shadow:
-      0 2px 0 #829ab1,
-      inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+    color: #94a3b8 !important;
+    border: 1px solid #cbd5e1 !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 0 #cbd5e1 !important;
   }
 
-  /* Tombol Silver / Ivory Keycap (Outline, Refresh, Enum, Filter Chip) */
+  /* Tombol Putih & Merah Muda Pastel (Outline, Refresh, Enum, Filter Chip) */
   button.outline,
   .btn-refresh,
   .enum-btn,
@@ -5646,16 +5645,15 @@
   .eb-acc-chip,
   .ns-tab,
   .mclose {
-    background: linear-gradient(180deg, #ffffff 0%, #edf2f8 55%, #d9e3ee 100%);
-    color: #102a43;
-    border: 1px solid #9fb3c8;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+    color: #334155;
+    border: 1.5px solid #f9a8d4;
     border-top-color: #ffffff;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
+    text-shadow: none;
     box-shadow:
-      0 3px 0 #8da2b8,
-      0 6px 12px rgba(15, 23, 42, 0.16),
-      inset 0 1.5px 0 #ffffff,
-      inset 0 -1px 1px rgba(15, 23, 42, 0.08);
+      0 2px 0 #f472b6,
+      0 4px 10px rgba(236, 72, 153, 0.08),
+      inset 0 1px 0 #ffffff;
   }
   button.outline:hover:not(:disabled),
   .btn-refresh:hover:not(:disabled),
@@ -5664,13 +5662,13 @@
   .pf-cat-btn:hover:not(:disabled),
   .eb-acc-chip:hover:not(:disabled),
   .ns-tab:hover:not(:disabled) {
-    background: linear-gradient(180deg, #ffffff 0%, #e3f2fd 55%, #cce5f8 100%);
-    color: #0369a1;
-    border-color: #62b0e8;
+    background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+    color: #9d174d;
+    border-color: #ec4899;
     box-shadow:
-      0 3px 0 #5294c4,
-      0 7px 14px rgba(2, 132, 199, 0.2),
-      inset 0 1.5px 0 #ffffff;
+      0 2px 0 #db2777,
+      0 6px 14px rgba(219, 39, 119, 0.16),
+      inset 0 1px 0 #ffffff;
   }
   button.outline:active:not(:disabled),
   .btn-refresh:active:not(:disabled),
@@ -5682,31 +5680,30 @@
   .mclose:active:not(:disabled) {
     transform: translateY(2px) !important;
     box-shadow:
-      0 1px 0 #8da2b8,
-      0 2px 4px rgba(15, 23, 42, 0.16),
-      inset 0 2px 4px rgba(15, 23, 42, 0.22) !important;
+      0 1px 0 #db2777,
+      0 2px 4px rgba(219, 39, 119, 0.14),
+      inset 0 1px 3px rgba(219, 39, 119, 0.15) !important;
   }
 
-  /* Tombol Aktif / Tertekan dengan Lampu Indikator LED (Chip / Tab On) */
+  /* Tombol Chip / Filter Kategori Aktif: Kombinasi Pastel Pink & Biru Kontras */
   .chip.on,
   .pf-cat-btn.active,
   .pf-cat-btn.active:hover,
   .eb-acc-chip.active,
   .eb-acc-chip.active:hover,
   .ns-tab.on {
-    background: linear-gradient(180deg, #0284c7 0%, #0369a1 60%, #075985 100%);
-    color: #ffffff;
-    border: 1px solid #044e78;
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 100%);
+    color: #9d174d;
+    border: 1.5px solid #ec4899;
+    text-shadow: none;
     box-shadow:
-      inset 0 2px 5px rgba(7, 25, 43, 0.55),
-      inset 0 -1px 1px rgba(125, 211, 252, 0.4),
-      0 1px 0 rgba(255, 255, 255, 0.85),
-      0 0 10px rgba(14, 165, 233, 0.35);
-    transform: translateY(1px);
+      0 2px 0 #db2777,
+      0 5px 12px rgba(219, 39, 119, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transform: translateY(0);
   }
 
-  /* Tombol Hijau Emerald 3D (OK, Refresh Performance, Download, Approve, Maps) */
+  /* Tombol Hijau Pastel Kontras (OK, Refresh Performance, Download, Approve, Maps) */
   button.btn-ok,
   .pf-btn-act.refresh,
   .pf-btn-download,
@@ -5716,16 +5713,27 @@
   .btn-abs-submit,
   .btn-gmaps-ujung,
   .lk-close button {
-    background: linear-gradient(180deg, #34d399 0%, #10b981 48%, #059669 100%) !important;
-    color: #ffffff !important;
-    border: 1px solid #065f46 !important;
-    border-top-color: #6ee7b7 !important;
-    text-shadow: 0 -1px 1px rgba(6, 78, 59, 0.7) !important;
+    background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important;
+    color: #065f46 !important;
+    border: 1.5px solid #34d399 !important;
+    border-top-color: #f0fdf4 !important;
+    text-shadow: none !important;
     box-shadow:
-      0 4px 0 #065f46,
-      0 8px 15px rgba(5, 150, 105, 0.34),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-      inset 0 -1px 2px rgba(6, 78, 59, 0.45) !important;
+      0 3px 0 #10b981,
+      0 6px 14px rgba(16, 185, 129, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  button.btn-ok:hover:not(:disabled),
+  .pf-btn-act.refresh:hover:not(:disabled),
+  .pf-btn-download:hover:not(:disabled),
+  .btn-plus-hist:hover:not(:disabled),
+  .eb-btn-tarik:hover:not(:disabled),
+  .btn-approve:hover:not(:disabled),
+  .btn-abs-submit:hover:not(:disabled),
+  .btn-gmaps-ujung:hover:not(:disabled) {
+    background: linear-gradient(180deg, #bbf7d0 0%, #86efac 100%) !important;
+    color: #064e3b !important;
+    border-color: #059669 !important;
   }
   button.btn-ok:active:not(:disabled),
   .pf-btn-act.refresh:active:not(:disabled),
@@ -5735,68 +5743,94 @@
   .btn-approve:active:not(:disabled),
   .btn-abs-submit:active:not(:disabled),
   .btn-gmaps-ujung:active:not(:disabled) {
-    transform: translateY(3px) !important;
+    transform: translateY(2px) !important;
     box-shadow:
-      0 1px 0 #065f46,
-      0 3px 6px rgba(5, 150, 105, 0.25),
-      inset 0 2px 5px rgba(6, 78, 59, 0.6) !important;
+      0 1px 0 #059669,
+      0 3px 6px rgba(5, 150, 105, 0.18),
+      inset 0 2px 4px rgba(5, 150, 105, 0.2) !important;
   }
 
-  /* Tombol Merah / Amber 3D */
+  /* Tombol Merah Muda Pastel (Rose Pink) & Orange Pastel (Peach) & Biru Pastel */
   button.btn-no,
   .btn-hapus {
-    background: linear-gradient(180deg, #fb7185 0%, #e11d48 52%, #be123c 100%) !important;
-    color: #ffffff !important;
-    border: 1px solid #881337 !important;
-    border-top-color: #fda4af !important;
-    text-shadow: 0 -1px 1px rgba(136, 19, 55, 0.7) !important;
+    background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%) !important;
+    color: #9d174d !important;
+    border: 1.5px solid #f472b6 !important;
+    border-top-color: #fdf2f8 !important;
+    text-shadow: none !important;
     box-shadow:
-      0 4px 0 #881337,
-      0 8px 15px rgba(225, 29, 72, 0.32),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.6) !important;
+      0 3px 0 #ec4899,
+      0 6px 14px rgba(236, 72, 153, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  button.btn-no:hover:not(:disabled),
+  .btn-hapus:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 100%) !important;
+    color: #831843 !important;
   }
   .pf-btn-act.rank {
-    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%) !important;
-    border: 1px solid #92400e !important;
-    border-top-color: #fde68a !important;
-    text-shadow: 0 -1px 1px rgba(120, 53, 15, 0.7) !important;
+    background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%) !important;
+    color: #9a3412 !important;
+    border: 1.5px solid #fb923c !important;
+    border-top-color: #fff7ed !important;
+    text-shadow: none !important;
     box-shadow:
-      0 4px 0 #92400e,
-      0 8px 15px rgba(217, 119, 6, 0.34),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.68) !important;
+      0 3px 0 #f97316,
+      0 6px 14px rgba(249, 115, 22, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .pf-btn-act.rank:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fed7aa 0%, #fdba74 100%) !important;
+    color: #7c2d12 !important;
   }
   .pf-btn-act.acctype {
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%) !important;
-    border: 1px solid #075985 !important;
-    border-top-color: #bae6fd !important;
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%) !important;
+    color: #075985 !important;
+    border: 1.5px solid #38bdf8 !important;
+    border-top-color: #f0f9ff !important;
+    text-shadow: none !important;
     box-shadow:
-      0 4px 0 #075985,
-      0 8px 15px rgba(2, 132, 199, 0.34),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.68) !important;
+      0 3px 0 #0284c7,
+      0 6px 14px rgba(2, 132, 199, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .pf-btn-act.acctype:hover:not(:disabled) {
+    background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%) !important;
+    color: #0c4a6e !important;
   }
   .pf-btn-act.listpay {
-    background: linear-gradient(180deg, #475569 0%, #334155 55%, #1e293b 100%) !important;
-    color: #f8fafc !important;
-    border: 1px solid #0f172a !important;
-    border-top-color: #94a3b8 !important;
+    background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%) !important;
+    color: #9d174d !important;
+    border: 1.5px solid #f472b6 !important;
+    border-top-color: #fdf2f8 !important;
+    text-shadow: none !important;
     box-shadow:
-      0 4px 0 #0f172a,
-      0 7px 14px rgba(15, 23, 42, 0.4),
-      inset 0 1px 1px rgba(255, 255, 255, 0.32) !important;
+      0 3px 0 #ec4899,
+      0 6px 14px rgba(236, 72, 153, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .pf-btn-act.listpay:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 100%) !important;
+    color: #831843 !important;
   }
 
   button.ghost {
-    background: linear-gradient(180deg, #edf2f8 0%, #dce5f0 100%);
-    color: #334e68;
-    border: 1px solid #b0c2d4;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+    color: #9a3412;
+    border: 1.5px solid #fed7aa;
+    text-shadow: none;
     box-shadow:
-      0 2px 0 #93a8be,
-      0 4px 8px rgba(15, 23, 42, 0.1),
+      0 2px 0 #fdba74,
+      0 4px 8px rgba(249, 115, 22, 0.08),
       inset 0 1px 0 #ffffff;
   }
+  button.ghost:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+    color: #7c2d12;
+    border-color: #fb923c;
+  }
 
-  /* ---------- INPUT, SELECT & TEXTAREA (RECESSED / CARVED 3D WELLS) ---------- */
+  /* ---------- INPUT, SELECT & TEXTAREA (CLEAN WHITE & PASTEL FOCUS) ---------- */
   input:not([type="checkbox"]):not([type="radio"]),
   select,
   textarea,
@@ -5804,42 +5838,37 @@
   .dh-filter-box select,
   .dh-filter-box input,
   .eb-search-wrap input {
-    background: var(--skeuo-well-bg);
-    border: 1.5px solid #9fb3c8;
-    border-top-color: #7b93ab;
-    border-bottom-color: #ffffff;
-    color: #102a43;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0f172a;
     font-weight: 600;
-    box-shadow: var(--skeuo-well-shadow);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    text-shadow: none;
   }
   input:not([type="checkbox"]):not([type="radio"]):focus,
   select:focus,
   textarea:focus {
-    background: linear-gradient(180deg, #e8f2fc 0%, #ffffff 100%);
-    border-color: #0284c7;
+    background: #ffffff;
+    border-color: #38bdf8;
     box-shadow:
-      inset 0 3px 6px rgba(2, 132, 199, 0.18),
-      0 0 0 3px rgba(14, 165, 233, 0.28),
-      0 1px 0 #ffffff;
+      0 0 0 3.5px rgba(224, 242, 254, 0.9),
+      inset 0 1px 2px rgba(2, 132, 199, 0.06);
   }
   label {
-    color: #243b53;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #1e293b;
+    text-shadow: none;
     font-weight: 800;
   }
 
-  /* ---------- PANEL, CARD & MODAL 3D MOLDED CASING ---------- */
+  /* ---------- PANEL, CARD & MODAL (CLEAN WHITE & PASTEL ACCENTS) ---------- */
   .card,
   .panel,
   .card-panel,
   .mbox,
   .loader-box,
   .lh-section-box {
-    background: var(--skeuo-panel);
-    border: 1.5px solid #b6c6d8;
-    border-top-color: #ffffff;
-    border-bottom-color: #8da2b8;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
     box-shadow: var(--skeuo-card-shadow);
   }
 
@@ -5847,11 +5876,11 @@
   .card h2,
   .mhead h3,
   .lk-title h3 {
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
-    color: #102a43;
+    text-shadow: none;
+    color: #0f172a;
   }
 
-  /* Sub-panels & Recessed Group Containers */
+  /* Sub-panels & Group Containers */
   .fbox,
   .dh-filter-box,
   .by-box,
@@ -5861,270 +5890,326 @@
   .eb-detail-item,
   .per-legend,
   .foto-kunjungan-box {
-    background: var(--skeuo-panel-soft);
-    border: 1.5px solid #b8c8da;
-    border-top-color: #ffffff;
-    border-bottom-color: #93a8be;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8fb 100%);
+    border: 1.5px solid #e2e8f0;
     box-shadow: var(--skeuo-subcard-shadow);
   }
 
-  /* ---------- SIDEBAR & TOPBAR (3D CONTROL DECK) ---------- */
+  /* ---------- SIDEBAR & TOPBAR (PASTEL HARMONY NAVIGATION) ---------- */
   .sidebar {
-    background:
-      repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.15) 0px,
-        rgba(255, 255, 255, 0.15) 1px,
-        transparent 1px,
-        transparent 3px
-      ),
-      linear-gradient(90deg, #e7eef6 0%, #dce6f1 88%, #cdd9e7 100%);
-    border-right: 2px solid #8da2b8;
-    box-shadow:
-      6px 0 20px rgba(15, 23, 42, 0.18),
-      inset -1px 0 0 rgba(255, 255, 255, 0.85);
+    background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 36%, #f0f9ff 72%, #f0fdf4 100%);
+    border-right: 1.5px solid #e2e8f0;
+    box-shadow: 6px 0 24px rgba(15, 23, 42, 0.06);
   }
   .side-logo {
-    background: linear-gradient(180deg, #f5f9fd 0%, #dfe9f3 100%);
-    border-bottom: 2px solid #aebfd2;
-    box-shadow:
-      0 2px 6px rgba(15, 23, 42, 0.08),
-      inset 0 1px 0 #ffffff,
-      inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 45%, #e0f2fe 100%);
+    border-bottom: 1.5px solid #fbcfe8;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.9);
   }
   .side-logo .foto {
-    border: 4px solid #eef3f8;
+    border: 3.5px solid #ffffff;
     box-shadow:
-      0 6px 14px rgba(15, 23, 42, 0.3),
-      0 0 0 1.5px #8da2b8,
-      inset 0 2px 4px rgba(15, 23, 42, 0.25);
+      0 6px 14px rgba(219, 39, 119, 0.16),
+      0 0 0 2px #f472b6;
   }
   .side-logo .fnama {
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+    text-shadow: none;
+  }
+  .side-logo .fsub {
+    color: #be185d;
+    font-weight: 700;
   }
   .side-foot {
-    background: linear-gradient(180deg, #e3ebf4 0%, #d2deeb 100%);
-    border-top: 2px solid #aebfd2;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, #fff7ed 100%);
+    border-top: 1.5px solid #fed7aa;
+  }
+  .side-foot button.outline {
+    background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%);
+    color: #9d174d;
+    border-color: #f472b6;
+    box-shadow: 0 2px 0 #ec4899, 0 4px 10px rgba(236, 72, 153, 0.15);
   }
 
-  /* Kategori Menu & Item Navigasi 3D */
+  /* Kategori Menu & Item Navigasi dengan Kombinasi 4 Warna Pastel (Biru, Hijau, Pink, Orange) */
   .menu-cat-group {
-    background: linear-gradient(180deg, #eff4fa 0%, #e1eaf3 100%);
-    border: 1.5px solid #aebfd2;
-    border-top-color: #ffffff;
-    box-shadow:
-      0 4px 9px rgba(15, 23, 42, 0.12),
-      inset 0 1px 0 #ffffff;
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .menu-cat-group:nth-child(4n+1) {
+    background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    border-color: #bae6fd;
+  }
+  .menu-cat-group:nth-child(4n+2) {
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    border-color: #bbf7d0;
+  }
+  .menu-cat-group:nth-child(4n+3) {
+    background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%);
+    border-color: #fbcfe8;
+  }
+  .menu-cat-group:nth-child(4n+4) {
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    border-color: #fed7aa;
   }
   .menu-cat-group.has-active {
-    border-color: #5294c4;
-    background: linear-gradient(180deg, #f3f9ff 0%, #e1effa 100%);
-    box-shadow:
-      0 5px 12px rgba(2, 132, 199, 0.16),
-      inset 0 1px 0 #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 5px 14px rgba(2, 132, 199, 0.12);
   }
   .menu-cat-head {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-    color: #102a43 !important;
+    text-shadow: none !important;
+    color: #0f172a !important;
   }
+  .menu-cat-group:nth-child(4n+1) .menu-cat-head { color: #075985 !important; }
+  .menu-cat-group:nth-child(4n+2) .menu-cat-head { color: #065f46 !important; }
+  .menu-cat-group:nth-child(4n+3) .menu-cat-head { color: #9d174d !important; }
+  .menu-cat-group:nth-child(4n+4) .menu-cat-head { color: #9a3412 !important; }
   .menu-cat-head:active {
     transform: none !important;
   }
   .menu-cat-dot {
     width: 9px;
     height: 9px;
-    background: radial-gradient(circle at 35% 35%, #7dd3fc 0%, #0284c7 65%, #075985 100%);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.35), 0 0 6px rgba(14, 165, 233, 0.45);
+    background: #0284c7;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
   }
+  .menu-cat-group:nth-child(4n+1) .menu-cat-dot { background: #0284c7; box-shadow: 0 0 0 3px #bae6fd; }
+  .menu-cat-group:nth-child(4n+2) .menu-cat-dot { background: #10b981; box-shadow: 0 0 0 3px #bbf7d0; }
+  .menu-cat-group:nth-child(4n+3) .menu-cat-dot { background: #ec4899; box-shadow: 0 0 0 3px #fbcfe8; }
+  .menu-cat-group:nth-child(4n+4) .menu-cat-dot { background: #f97316; box-shadow: 0 0 0 3px #fed7aa; }
+
   .menu-cat-items {
-    background: linear-gradient(180deg, #d3deeb 0%, #dde6f1 100%);
-    border-top: 1.5px solid #9fb3c8;
-    box-shadow: inset 0 3px 6px rgba(15, 23, 42, 0.16);
+    background: rgba(255, 255, 255, 0.85);
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: none;
     padding: 8px;
   }
   .menu a {
-    background: linear-gradient(180deg, #f8fafd 0%, #e6eef7 100%);
-    border: 1px solid #b0c2d4;
-    border-top-color: #ffffff;
-    color: #243b53;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-    box-shadow:
-      0 2px 0 #97acc1,
-      0 4px 7px rgba(15, 23, 42, 0.1),
-      inset 0 1px 0 #ffffff;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #1e293b;
+    text-shadow: none;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
     margin-bottom: 6px;
+    font-weight: 700;
   }
   .menu a:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #e1f0fc 100%);
-    color: #0369a1;
-    border-color: #7cc4fa;
+    background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%);
+    color: #9d174d;
+    border-color: #f472b6;
   }
   .menu a.active {
-    background: linear-gradient(180deg, #0284c7 0%, #0369a1 55%, #075985 100%);
-    color: #ffffff;
-    border: 1px solid #054468;
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 52%, #ffedd5 100%);
+    color: #0f172a;
+    border: 1.5px solid #0284c7;
+    text-shadow: none;
+    font-weight: 800;
     box-shadow:
-      inset 0 2px 5px rgba(6, 24, 44, 0.55),
-      inset 0 -1px 1px rgba(125, 211, 252, 0.4),
-      0 1px 0 rgba(255, 255, 255, 0.8);
-    transform: translateY(1px);
+      0 3px 0 #0284c7,
+      0 6px 14px rgba(2, 132, 199, 0.16);
+    transform: none;
+  }
+  .menu a.active .ic {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
   }
 
   .topbar {
-    background: linear-gradient(180deg, #f7fafd 0%, #e4ecf5 55%, #d6e1ee 100%);
-    border-bottom: 2px solid #8da2b8;
-    box-shadow:
-      0 6px 16px rgba(15, 23, 42, 0.16),
-      inset 0 1.5px 0 #ffffff,
-      inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    background: linear-gradient(90deg, #ffffff 0%, #fdf2f8 35%, #f0f9ff 70%, #f0fdf4 100%);
+    border-bottom: 1.5px solid #fbcfe8;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   }
   .topbar h1 {
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
-    color: #102a43;
+    text-shadow: none;
+    color: #0f172a;
   }
   .burger {
-    background: linear-gradient(180deg, #ffffff 0%, #e2ebf5 100%);
-    color: #0369a1;
-    border: 1px solid #9fb3c8;
-    box-shadow:
-      0 3px 0 #8da2b8,
-      0 5px 10px rgba(15, 23, 42, 0.16),
-      inset 0 1px 0 #ffffff;
+    background: linear-gradient(180deg, #fce7f3 0%, #e0f2fe 100%);
+    color: #9d174d;
+    border: 1.5px solid #f472b6;
+    box-shadow: 0 2px 0 #ec4899, 0 4px 10px rgba(236, 72, 153, 0.14);
   }
 
-  /* ---------- RECESSED SEGMENTED SWITCHES & PROGRESS TRACKS ---------- */
+  /* ---------- SEGMENTED SWITCHES & PROGRESS TRACKS ---------- */
   .lk-tabs,
   .pf-view-switch,
   .ns-tabs,
   .mfilter {
-    background: linear-gradient(180deg, #c6d3e1 0%, #d8e2ee 100%);
-    border: 1.5px solid #97acc1;
-    box-shadow:
-      inset 0 3px 6px rgba(15, 23, 42, 0.24),
-      inset 0 1px 2px rgba(15, 23, 42, 0.2),
-      0 1px 0 rgba(255, 255, 255, 0.9);
+    background: linear-gradient(90deg, #f0f9ff 0%, #fdf2f8 50%, #fff7ed 100%);
+    border: 1.5px solid #bae6fd;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
   }
   .lk-tab,
   .pf-view-btn {
     background: transparent;
     border: 1px solid transparent;
     box-shadow: none;
-    color: #334e68;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    color: #334155;
+    text-shadow: none;
   }
   .lk-tab.on,
   .lk-tab.on:hover,
   .pf-view-btn.active,
   .pf-view-btn.active:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #eaf1f8 100%);
+    background: #ffffff;
     color: #0369a1;
-    border: 1px solid #8da2b8;
-    border-top-color: #ffffff;
-    text-shadow: 0 1px 0 #ffffff;
-    box-shadow:
-      0 2px 0 #7b93ab,
-      0 4px 8px rgba(15, 23, 42, 0.18),
-      inset 0 1px 0 #ffffff;
+    border: 1.5px solid #38bdf8;
+    text-shadow: none;
+    box-shadow: 0 2px 0 #38bdf8, 0 4px 10px rgba(2, 132, 199, 0.12);
   }
 
   .ht {
     height: 16px;
-    background: linear-gradient(180deg, #bdcad9 0%, #d5e0ec 100%);
-    border: 1px solid #8da2b8;
-    box-shadow:
-      inset 0 2px 5px rgba(15, 23, 42, 0.3),
-      0 1px 0 rgba(255, 255, 255, 0.9);
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
     padding: 2px;
   }
   .hf,
   .hf-seg {
-    box-shadow:
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-      inset 0 -1px 2px rgba(0, 0, 0, 0.25),
-      0 1px 2px rgba(15, 23, 42, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
-  .hf-plan { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%); }
-  .hf-kurang { background: linear-gradient(180deg, #f87171 0%, #ef4444 60%, #b91c1c 100%); }
-  .hf-lebih { background: linear-gradient(180deg, #34d399 0%, #10b981 60%, #047857 100%); }
+  .hf-plan { background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); }
+  .hf-kurang { background: linear-gradient(90deg, #f472b6 0%, #db2777 100%); }
+  .hf-lebih { background: linear-gradient(90deg, #34d399 0%, #10b981 100%); }
 
   /* ---------- KPI CARDS, PERFORMANCE & INSTRUMENT READOUTS ---------- */
   .pf-hero {
-    background:
-      repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.03) 0px,
-        rgba(255, 255, 255, 0.03) 1px,
-        transparent 1px,
-        transparent 3px
-      ),
-      linear-gradient(180deg, #1e3a5f 0%, #0f2744 52%, #09192e 100%);
-    border: 1.5px solid #061221;
-    border-top-color: #486581;
-    box-shadow:
-      0 10px 22px rgba(15, 23, 42, 0.34),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 28%, #fdf2f8 64%, #fff7ed 100%);
+    border: 1.5px solid #bae6fd;
+    box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.12), inset 0 1px 0 #ffffff;
+    color: #0f172a;
+  }
+  .pf-hero-title {
+    color: #0f172a !important;
+  }
+  .pf-hero-sub {
+    color: #0369a1 !important;
   }
   .pf-clock-badge {
-    background: linear-gradient(180deg, #061423 0%, #0c2138 100%);
-    border: 1px solid #1e4976;
-    color: #38bdf8;
-    text-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
-    box-shadow:
-      inset 0 2px 5px rgba(0, 0, 0, 0.75),
-      0 1px 0 rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+    border: 1.5px solid #7dd3fc;
+    color: #075985;
+    text-shadow: none;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.1);
   }
 
   .kpi,
   .pf-kpi-card,
   .dh-stat-pill,
   .kr-stat {
-    background: linear-gradient(180deg, #ffffff 0%, #edf2f8 58%, #dde6f0 100%);
-    border: 1.5px solid #aebfd2;
-    border-top-color: #ffffff;
-    border-bottom-color: #829ab1;
-    box-shadow:
-      0 8px 16px -4px rgba(15, 23, 42, 0.2),
-      0 2px 5px rgba(15, 23, 42, 0.12),
-      inset 0 1.5px 0 #ffffff,
-      inset 0 -1.5px 2px rgba(15, 23, 42, 0.1);
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
   }
+  .pf-kpi-card.c-target {
+    background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+    border-color: #fbcfe8;
+  }
+  .pf-kpi-card.c-target::before { background: #ec4899; }
+  .pf-kpi-card.c-target .pf-kpi-ic { background: #fce7f3; color: #be185d; }
+  .pf-kpi-card.c-target .pf-kpi-val {
+    background: #fce7f3;
+    border-color: #f9a8d4;
+    color: #9d174d;
+  }
+  .pf-kpi-card.c-ptp {
+    background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+    border-color: #fed7aa;
+  }
+  .pf-kpi-card.c-ptp::before { background: #f97316; }
+  .pf-kpi-card.c-ptp .pf-kpi-ic { background: #ffedd5; color: #c2410c; }
+  .pf-kpi-card.c-ptp .pf-kpi-val {
+    background: #ffedd5;
+    border-color: #fdba74;
+    color: #9a3412;
+  }
+  .pf-kpi-card.c-plan {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border-color: #bae6fd;
+  }
+  .pf-kpi-card.c-plan::before { background: #0284c7; }
+  .pf-kpi-card.c-plan .pf-kpi-ic { background: #e0f2fe; color: #0369a1; }
+  .pf-kpi-card.c-plan .pf-kpi-val {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #075985;
+  }
+  .pf-kpi-card.c-ach {
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    border-color: #bbf7d0;
+  }
+  .pf-kpi-card.c-ach::before { background: #10b981; }
+  .pf-kpi-card.c-ach .pf-kpi-ic { background: #dcfce7; color: #047857; }
+  .pf-kpi-card.c-ach .pf-kpi-val {
+    background: #dcfce7;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+
   .kpi .v,
   .pf-kpi-val,
   .dh-stat-pill .num {
-    background: linear-gradient(180deg, #d7e2ee 0%, #e9f0f8 100%);
-    border: 1px solid #9fb3c8;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
     border-radius: 7px;
     padding: 4px 8px;
     margin-top: 5px;
-    box-shadow:
-      inset 0 2px 4px rgba(15, 23, 42, 0.2),
-      0 1px 0 rgba(255, 255, 255, 0.95);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    box-shadow: none;
+    text-shadow: none;
   }
 
   .pf-team-block {
-    background: linear-gradient(180deg, #e5edf6 0%, #d6e1ee 100%);
-    border: 1.5px solid #9fb3c8;
-    box-shadow:
-      inset 0 2px 5px rgba(15, 23, 42, 0.14),
-      0 1px 0 rgba(255, 255, 255, 0.9);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
-  .pf-team-banner,
+  .pf-team-banner {
+    background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 55%, #ffedd5 100%);
+    color: #0f172a;
+    border: 1.5px solid #7dd3fc;
+    border-left: 4px solid #0284c7;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
+    text-shadow: none;
+  }
+  .pf-team-block:nth-child(4n+2) .pf-team-banner {
+    background: linear-gradient(135deg, #fce7f3 0%, #fff7ed 100%);
+    border-color: #f9a8d4;
+    border-left: 4px solid #db2777;
+  }
+  .pf-team-block:nth-child(4n+3) .pf-team-banner {
+    background: linear-gradient(135deg, #dcfce7 0%, #f0f9ff 100%);
+    border-color: #86efac;
+    border-left: 4px solid #059669;
+  }
+  .pf-team-block:nth-child(4n+4) .pf-team-banner {
+    background: linear-gradient(135deg, #ffedd5 0%, #fdf2f8 100%);
+    border-color: #fdba74;
+    border-left: 4px solid #ea580c;
+  }
+  .pf-team-count {
+    background: #ffffff;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+  }
   .ns-desk-head,
   .pf-acctype-head,
   .lh-sec-head {
-    box-shadow:
-      0 4px 8px rgba(15, 23, 42, 0.24),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1.5px 2px rgba(0, 0, 0, 0.35);
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    text-shadow: none;
   }
+  .lh-sec-head.amber { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); color: #9a3412; border-bottom: 1.5px solid #fb923c; }
+  .lh-sec-head.blue { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #075985; border-bottom: 1.5px solid #38bdf8; }
+  .lh-sec-head.indigo { background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%); color: #0c4a6e; border-bottom: 1.5px solid #7dd3fc; }
+  .lh-sec-head.rose { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); color: #9d174d; border-bottom: 1.5px solid #f472b6; }
+  .lh-sec-head.green { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #065f46; border-bottom: 1.5px solid #34d399; }
+  .lh-sec-head.slate { background: linear-gradient(135deg, #f0f9ff 0%, #dcfce7 100%); color: #0f172a; border-bottom: 1.5px solid #7dd3fc; }
+
   .pf-dc-card,
   .pf-acctype-card,
   .dh-card,
@@ -6134,94 +6219,88 @@
   .kr-item,
   .ps-group,
   .ns-desk-col {
-    background: linear-gradient(180deg, #ffffff 0%, #eef3f9 60%, #e1eaf4 100%);
-    border: 1.5px solid #aebfd2;
-    border-top-color: #ffffff;
-    border-bottom-color: #8da2b8;
-    box-shadow:
-      0 6px 14px -3px rgba(15, 23, 42, 0.18),
-      0 2px 4px rgba(15, 23, 42, 0.1),
-      inset 0 1.5px 0 #ffffff,
-      inset 0 -1px 2px rgba(15, 23, 42, 0.08);
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.05);
   }
   .pf-dc-card.is-tl {
-    background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 65%, #fde68a 100%);
-    border-color: #f59e0b;
-    border-left: 4px solid #d97706;
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    border-color: #fdba74;
+    border-left: 4px solid #f97316;
   }
   .pf-dc-metric {
-    background: linear-gradient(180deg, #dce5f0 0%, #edf2f8 100%);
-    border: 1px solid #9fb3c8;
-    box-shadow:
-      inset 0 2px 4px rgba(15, 23, 42, 0.18),
-      0 1px 0 rgba(255, 255, 255, 0.95);
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    box-shadow: none;
+  }
+  .pf-dc-metric.m-ptp {
+    background: #fff7ed;
+    border-color: #fed7aa;
   }
   .pf-dc-metric.m-plan {
-    background: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%);
-    border-color: #6ee7b7;
+    background: #f0fdf4;
+    border-color: #86efac;
   }
   .pf-team-subtotal-card,
-  .pp-summary-bar,
-  .diskon-box {
-    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-    border: 1.5px solid #38bdf8;
-    border-top-color: #f0f9ff;
-    box-shadow:
-      0 5px 12px rgba(2, 132, 199, 0.18),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+  .pp-summary-bar {
+    background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f8 100%);
+    border: 1.5px solid #7dd3fc;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
   }
   .diskon-box {
-    background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%);
-    border-color: #10b981;
+    background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 1.5px solid #34d399;
   }
 
-  /* ---------- TABEL DATA 3D LEDGER & RECESSED SCROLL CONTAINERS ---------- */
+  /* ---------- TABEL DATA PASTEL PROFESIONAL & MUDAH DIBACA ---------- */
   .twrap,
   .tbl-wrap,
   .table-container,
   .lh-act-table-wrap {
-    background: #eef3f9;
-    border: 1.5px solid #8da2b8;
-    box-shadow:
-      inset 0 3px 7px rgba(15, 23, 42, 0.2),
-      0 1px 0 rgba(255, 255, 255, 0.95);
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
   }
   table.pc th,
-  .data-table thead th {
-    background: linear-gradient(180deg, #f0f5fa 0%, #dce5f0 100%);
-    color: #102a43;
-    border-bottom: 2px solid #9fb3c8;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-    box-shadow: inset 0 1px 0 #ffffff;
-  }
+  .data-table thead th,
   table.tbl thead th,
   .lh-act-table thead th {
-    background: linear-gradient(180deg, #243b53 0%, #102a43 100%);
-    color: #f0f4f8;
-    border-bottom: 2px solid #061423;
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.7);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0c4a6e;
+    border-bottom: 2px solid #7dd3fc;
+    text-shadow: none;
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  .lh-act-table thead .sticky-col-1 {
+    background: #bae6fd;
+    color: #0c4a6e;
+  }
+  tr.pf-group-row td {
+    background: linear-gradient(90deg, #fce7f3 0%, #e0f2fe 100%) !important;
+    color: #9d174d !important;
+    border-top: 1.5px solid #f9a8d4 !important;
+    border-bottom: 1.5px solid #bae6fd !important;
   }
   table.pc td,
   table.tbl tbody td,
   .data-table tbody td,
   .lh-act-table td {
-    background: rgba(255, 255, 255, 0.72);
-    border-top: 1px solid #d9e2ec;
-    border-bottom: 1px solid #c8d5e3;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
   }
   table.pc tbody tr:nth-child(even) td,
   table.tbl tbody tr:nth-child(even) td,
   .data-table tbody tr:nth-child(even) td {
-    background: rgba(235, 242, 250, 0.85);
+    background: #f8fafc;
   }
   table.pc tbody tr:hover td,
   table.tbl tbody tr:hover td,
   .data-table tbody tr:hover td {
-    background: #d5ecfb !important;
+    background: #fdf2f8 !important;
   }
 
-  /* ---------- BADGES, PILLS & LED INDICATORS ---------- */
+  /* ---------- BADGES & PILLS PASTEL ---------- */
   .tg-pill,
   .wa-badge,
   .status-badge,
@@ -6232,76 +6311,63 @@
   .pf-ach-badge,
   .lk-st,
   .pic-badge {
-    border: 1px solid rgba(15, 23, 42, 0.16);
-    box-shadow:
-      0 2px 4px rgba(15, 23, 42, 0.12),
-      inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    text-shadow: none;
+  }
+  .pic-badge {
+    background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 100%);
+    color: #9d174d;
+    border-color: #f9a8d4;
   }
 
-  /* ---------- MODAL HEADER & DROPDOWN 3D ---------- */
+  /* ---------- MODAL HEADER & DROPDOWN PASTEL ---------- */
   .mhead,
   .card-panel .panel-head {
-    background: linear-gradient(180deg, #f8fafd 0%, #e1eaf4 100%);
-    border-bottom: 2px solid #9fb3c8;
-    box-shadow:
-      0 3px 8px rgba(15, 23, 42, 0.1),
-      inset 0 1.5px 0 #ffffff;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f8 55%, #fff7ed 100%);
+    border-bottom: 1.5px solid #fbcfe8;
+    box-shadow: inset 0 1px 0 #ffffff;
   }
   .enum-drop,
   .lh-dc-dropdown,
   #searchResults {
-    background: linear-gradient(180deg, #f8fafd 0%, #e8eff7 100%);
-    border: 1.5px solid #829ab1;
-    box-shadow:
-      0 18px 36px rgba(15, 23, 42, 0.34),
-      0 4px 10px rgba(15, 23, 42, 0.2),
-      inset 0 1.5px 0 #ffffff;
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
   }
 
-  /* ---------- SLIP GAJI EMBOSSED PAPER & CHAT BUBBLES 3D ---------- */
+  /* ---------- SLIP GAJI & CHAT BUBBLES PASTEL ---------- */
   .sg-paper {
-    background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%);
-    border: 1.5px solid #aebfd2;
-    box-shadow:
-      0 10px 24px rgba(15, 23, 42, 0.18),
-      inset 0 1px 0 #ffffff,
-      inset 0 0 0 4px #e6eef7;
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
   .sg-total-box,
   .lk-row.tot,
   .lk-cta {
-    box-shadow:
-      0 8px 18px rgba(15, 23, 42, 0.28),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-      inset 0 -2px 3px rgba(0, 0, 0, 0.35);
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
+    text-shadow: none;
   }
   .ps-bubble-row.in .ps-bubble {
-    background: linear-gradient(180deg, #ffffff 0%, #eaf1f8 100%);
-    border: 1px solid #aebfd2;
-    box-shadow:
-      0 4px 8px rgba(15, 23, 42, 0.12),
-      inset 0 1px 0 #ffffff;
+    background: #ffffff;
+    border: 1.5px solid #fbcfe8;
+    box-shadow: 0 3px 8px rgba(236, 72, 153, 0.08);
   }
   .ps-bubble-row.out .ps-bubble {
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
-    border: 1px solid #075985;
-    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.35);
-    box-shadow:
-      0 4px 10px rgba(2, 132, 199, 0.28),
-      inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0c4a6e;
+    border: 1.5px solid #7dd3fc;
+    text-shadow: none;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.12);
   }
 
-  /* ---------- ASSISTIVE TOUCH ORB 3D ---------- */
+  /* ---------- ASSISTIVE TOUCH ORB PASTEL ---------- */
   .assistive-touch-btn {
-    background: radial-gradient(circle at 32% 28%, #475569 0%, #1e293b 58%, #0f172a 100%);
-    border: 2px solid #94a3b8;
+    background: radial-gradient(circle at 32% 28%, #fce7f3 0%, #38bdf8 55%, #0284c7 100%);
+    border: 2px solid #ffffff;
     box-shadow:
-      0 10px 24px rgba(15, 23, 42, 0.48),
-      0 3px 6px rgba(15, 23, 42, 0.35),
-      inset 0 2px 3px rgba(255, 255, 255, 0.45),
-      inset 0 -3px 5px rgba(0, 0, 0, 0.6);
+      0 8px 20px rgba(2, 132, 199, 0.32),
+      0 0 0 2px #f472b6;
   }
 
   /* ---------- MENU HIBURAN: SPIN WHEELS & SETTING ---------- */
@@ -7128,7 +7194,7 @@
   }
 
 </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script><script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+</head>
 <body>
 
 <!-- ================= GLOBAL LOADING SCREEN ================= -->
@@ -7207,7 +7273,7 @@
   <div class="main">
     <div class="topbar">
       <button class="burger" onclick="toggleMenu()" aria-label="Menu">☰</button>
-      <h1 id="judul">Dashboard</h1>
+      <h1 id="judul">Performance</h1>
       <div class="userbox">
         <div class="un" id="uNama"></div>
         <div class="uj" id="uJabatan"></div>
@@ -7289,9 +7355,9 @@
 <!-- ================= MODAL POP-UP GAMBAR BUKTI TRANSFER ================= -->
 <div class="modal" id="imageModal" onclick="if(event.target===this)tutupModalBuktiBayar()">
   <div class="mbox" style="max-width:760px">
-    <div class="mhead" style="background:linear-gradient(135deg, var(--accent), var(--primary));color:#fff;border:0">
-      <h3 style="color:#fff"><i class="bi bi-image"></i> Bukti Pembayaran</h3>
-      <button class="outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="tutupModalBuktiBayar()">Tutup ✕</button>
+    <div class="mhead" style="background:linear-gradient(135deg, #e0f2fe, #fce7f3);color:#0f172a;border-bottom:1.5px solid #bae6fd">
+      <h3 style="color:#075985"><i class="bi bi-image"></i> Bukti Pembayaran</h3>
+      <button class="outline" onclick="tutupModalBuktiBayar()">Tutup ✕</button>
     </div>
     <div class="mbody" style="background:#0f172a;min-height:180px;text-align:center">
       <div id="modalLoading" style="color:#fff;padding:36px 0;display:none;">
@@ -7481,9 +7547,9 @@
 <!-- ================= MODAL LAPORAN HARIAN: REPORT ALL PER DAY ================= -->
 <div id="lhReportModal" class="modal" onclick="if(event.target===this)closeLhReportAllModal()">
   <div class="mbox" style="max-width:1180px">
-    <div class="mhead" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:0">
-      <h3 style="color:#fff">📊 REPORT ACTIVITY PER DAY (ALL DESKCOLL)</h3>
-      <button type="button" class="outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="closeLhReportAllModal()">Tutup ✕</button>
+    <div class="mhead" style="background:linear-gradient(135deg,#e0f2fe,#dcfce7);color:#0f172a;border-bottom:1.5px solid #7dd3fc">
+      <h3 style="color:#075985">📊 REPORT ACTIVITY PER DAY (ALL DESKCOLL)</h3>
+      <button type="button" class="outline" onclick="closeLhReportAllModal()">Tutup ✕</button>
     </div>
     <div class="mbody" style="padding:0">
       <div class="lh-act-table-wrap" style="max-height:78vh;border:0;border-radius:0">
@@ -7500,9 +7566,9 @@
 <!-- ================= MODAL LAPORAN HARIAN: DETAIL CIKA / REPORT ================= -->
 <div id="lhDetailModal" class="modal" onclick="if(event.target===this)closeLhDetailModal()">
   <div class="mbox" style="max-width:1020px">
-    <div class="mhead" style="background:linear-gradient(135deg,#4f46e5,#3730a3);color:#fff;border:0">
-      <h3 id="lhDetailTitle" style="color:#fff">📋 DETAIL DATA</h3>
-      <button type="button" class="outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="closeLhDetailModal()">Tutup ✕</button>
+    <div class="mhead" style="background:linear-gradient(135deg,#e0f2fe,#fce7f3);color:#0f172a;border-bottom:1.5px solid #7dd3fc">
+      <h3 id="lhDetailTitle" style="color:#075985">📋 DETAIL DATA</h3>
+      <button type="button" class="outline" onclick="closeLhDetailModal()">Tutup ✕</button>
     </div>
     <div class="mbody">
       <div class="twrap">
@@ -7529,9 +7595,9 @@
 <!-- ================= MODAL LAPORAN HARIAN: DETAIL KOMPOSISI AKUN ================= -->
 <div id="lhKomposisiModal" class="modal" onclick="if(event.target===this)closeLhKomposisiModal()">
   <div class="mbox" style="max-width:860px">
-    <div class="mhead" style="background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:0">
-      <h3 id="lhKomposisiTitle" style="color:#fff">📦 DETAIL KOMPOSISI AKUN</h3>
-      <button type="button" class="outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="closeLhKomposisiModal()">Tutup ✕</button>
+    <div class="mhead" style="background:linear-gradient(135deg,#ffedd5,#fed7aa);color:#9a3412;border-bottom:1.5px solid #fb923c">
+      <h3 id="lhKomposisiTitle" style="color:#9a3412">📦 DETAIL KOMPOSISI AKUN</h3>
+      <button type="button" class="outline" onclick="closeLhKomposisiModal()">Tutup ✕</button>
     </div>
     <div class="mbody">
       <div class="twrap">
@@ -7555,9 +7621,9 @@
 <!-- ================= MODAL LAPORAN HARIAN: DETAIL AMOUNT ALL ================= -->
 <div id="lhAmountModal" class="modal" onclick="if(event.target===this)closeLhAmountModal()">
   <div class="mbox" style="max-width:960px">
-    <div class="mhead" style="background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border:0">
-      <h3 id="lhAmountTitle" style="color:#fff">💰 DETAIL AMOUNT</h3>
-      <button type="button" class="outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="closeLhAmountModal()">Tutup ✕</button>
+    <div class="mhead" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#9d174d;border-bottom:1.5px solid #f472b6">
+      <h3 id="lhAmountTitle" style="color:#9d174d">💰 DETAIL AMOUNT</h3>
+      <button type="button" class="outline" onclick="closeLhAmountModal()">Tutup ✕</button>
     </div>
     <div class="mbody">
       <div class="twrap">
@@ -7583,12 +7649,12 @@
 <!-- ================= MODAL FOX-ROBOT WA 1: STATUS BOT WHATSAPP ================= -->
 <div id="modalFoxRobotStatus" class="modal" onclick="if(event.target===this)tutupModalFoxRobotStatus()">
   <div class="mbox" style="max-width:980px">
-    <div class="mhead" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:0">
+    <div class="mhead" style="background:linear-gradient(135deg,#e0f2fe,#fce7f3);color:#0f172a;border-bottom:1.5px solid #7dd3fc">
       <div>
-        <h3 style="color:#fff;margin:0">🤖 Status Bot WhatsApp</h3>
-        <div style="font-size:11.5px;color:#93c5fd;font-weight:600;margin-top:2px">Hijau: Aktif · Kuning: NOMOR PERCOBAAN · Merah: WA LOGOUT</div>
+        <h3 style="color:#075985;margin:0">🤖 Status Bot WhatsApp</h3>
+        <div style="font-size:11.5px;color:#0369a1;font-weight:600;margin-top:2px">Hijau: Aktif · Kuning: NOMOR PERCOBAAN · Merah: WA LOGOUT</div>
       </div>
-      <button type="button" class="outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="tutupModalFoxRobotStatus()">Tutup ✕</button>
+      <button type="button" class="outline" onclick="tutupModalFoxRobotStatus()">Tutup ✕</button>
     </div>
     <div class="mbody" style="background:var(--surface-soft)">
       <div id="frwRobotGrid" class="frw-robot-grid"></div>
@@ -7599,19 +7665,19 @@
 <!-- ================= MODAL FOX-ROBOT WA 2: DIAGRAM BATANG JUMLAH KIRIM PER TANGGAL ================= -->
 <div id="modalFoxRobotJumlahKirim" class="modal" onclick="if(event.target===this)tutupModalFoxRobotJumlahKirim()">
   <div class="mbox" style="max-width:920px">
-    <div class="mhead" style="background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;border:0;flex-wrap:wrap;gap:10px">
+    <div class="mhead" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#075985;border-bottom:1.5px solid #38bdf8;flex-wrap:wrap;gap:10px">
       <div>
-        <h3 style="color:#fff;margin:0">📊 Statistik Jumlah Kirim per Tanggal</h3>
-        <div style="font-size:11.5px;color:#e0f2fe;font-weight:600;margin-top:2px">Sumbu X: Tanggal (Berurutan) · Sumbu Y: Jumlah Pesan Terkirim</div>
+        <h3 style="color:#075985;margin:0">📊 Statistik Jumlah Kirim per Tanggal</h3>
+        <div style="font-size:11.5px;color:#0369a1;font-weight:600;margin-top:2px">Sumbu X: Tanggal (Berurutan) · Sumbu Y: Jumlah Pesan Terkirim</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <div style="display:flex;align-items:center;gap:6px;background:rgba(15,23,42,0.22);padding:4px 10px;border-radius:10px">
-          <span style="font-size:12px;font-weight:700;color:#fff">Pilih Nama:</span>
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.75);padding:4px 10px;border-radius:10px;border:1px solid #7dd3fc">
+          <span style="font-size:12px;font-weight:700;color:#075985">Pilih Nama:</span>
           <select id="frwSelectSenderFilter" onchange="renderJumlahKirimChartFoxRobotWa()" style="width:auto;margin:0;padding:4px 10px;font-size:12px;font-weight:700;border-radius:8px;border:1px solid #bae6fd;background:#fff;color:#0f172a">
             <option value="semua">semua</option>
           </select>
         </div>
-        <button type="button" class="outline" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)" onclick="tutupModalFoxRobotJumlahKirim()">Tutup ✕</button>
+        <button type="button" class="outline" onclick="tutupModalFoxRobotJumlahKirim()">Tutup ✕</button>
       </div>
     </div>
     <div class="mbody" style="background:var(--surface-soft)">
@@ -7623,12 +7689,12 @@
 <!-- ================= MODAL FOX-ROBOT WA 3: DIAGRAM BATANG TOTAL KIRIM PER NAMA ================= -->
 <div id="modalFoxRobotTotalKirim" class="modal" onclick="if(event.target===this)tutupModalFoxRobotTotalKirim()">
   <div class="mbox" style="max-width:920px">
-    <div class="mhead" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:0">
+    <div class="mhead" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#065f46;border-bottom:1.5px solid #34d399">
       <div>
-        <h3 style="color:#fff;margin:0">📈 Total Kirim per Nama Pengirim</h3>
-        <div style="font-size:11.5px;color:#d1fae5;font-weight:600;margin-top:2px">Sumbu X: Nama Pengirim · Sumbu Y: Total Pesan Terkirim</div>
+        <h3 style="color:#065f46;margin:0">📈 Total Kirim per Nama Pengirim</h3>
+        <div style="font-size:11.5px;color:#047857;font-weight:600;margin-top:2px">Sumbu X: Nama Pengirim · Sumbu Y: Total Pesan Terkirim</div>
       </div>
-      <button type="button" class="outline" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)" onclick="tutupModalFoxRobotTotalKirim()">Tutup ✕</button>
+      <button type="button" class="outline" onclick="tutupModalFoxRobotTotalKirim()">Tutup ✕</button>
     </div>
     <div class="mbody" style="background:var(--surface-soft)">
       <div id="frwTotalKirimChartContainer" class="frw-chart-box"></div>
@@ -8089,8 +8155,8 @@
     {
       judul: 'AREA COLLECTION',
       items: [
-        { key: 'home', judul: 'Dashboard' },
         { key: 'performance', judul: 'Performance' },
+        { key: 'home', judul: 'Dashboard' },
         { key: 'tagihan', judul: 'Data Tagihan' },
         { key: 'buktibayar', judul: 'Approval Bukti Bayar' },
         { key: 'uploadbukti', judul: 'Upload Bukti Bayar' },
@@ -8181,28 +8247,41 @@
     return jab === 'DIREKTUR';
   }
 
+  function bolehAksesDashboardDanLaporanHarian_() {
+    const jab = String((S && S.jabatan) || '').trim().toUpperCase();
+    return jab === 'ADMIN' || jab === 'DIREKTUR' || jab === 'TL' || jab === 'TEAM LEADER';
+  }
+
   function terapkanMenuAkses(allowedMenus, customCategories) {
     const bolehTambahKaryawan = bolehAksesTambahKaryawan_();
     const bolehSpinWheels = bolehAksesSpinWheels_();
     const bolehSpinSetting = bolehAksesSpinSetting_();
     const bolehFoxRobot = bolehAksesFoxRobot_();
+    const bolehDashLap = bolehAksesDashboardDanLaporanHarian_();
     const list = (Array.isArray(allowedMenus) ? allowedMenus.slice() : []).filter(k => {
+      if ((k === 'home' || k === 'laporanharian') && !bolehDashLap) return false;
       if (k === 'tambahkaryawan' && !bolehTambahKaryawan) return false;
       if (k === 'spinwheels' && !bolehSpinWheels) return false;
       if (k === 'spinsetting' && !bolehSpinSetting) return false;
       if (k === 'foxrobotwa' && !bolehFoxRobot) return false;
       return true;
     });
+    if (list.length > 0 && list.indexOf('performance') < 0) {
+      list.unshift('performance');
+    } else if (list.indexOf('performance') > 0) {
+      list.splice(list.indexOf('performance'), 1);
+      list.unshift('performance');
+    }
+    if (bolehDashLap && list.length > 0 && list.indexOf('home') < 0) {
+      list.push('home');
+    }
     if (list.length > 0 && list.indexOf('absensi') < 0) {
       list.push('absensi');
-    }
-    if (list.length > 0 && list.indexOf('performance') < 0) {
-      list.push('performance');
     }
     if (list.length > 0 && list.indexOf('emailblast') < 0) {
       list.push('emailblast');
     }
-    if (list.length > 0 && list.indexOf('laporanharian') < 0) {
+    if (bolehDashLap && list.length > 0 && list.indexOf('laporanharian') < 0) {
       list.push('laporanharian');
     }
     if (list.length > 0 && list.indexOf('daftarhadir') < 0) {
@@ -8241,17 +8320,37 @@
         cats.push({ judul: 'HR & KARYAWAN', items: [{ key: 'absensi', judul: 'Absensi' }] });
       }
     }
-    const adaLapHarianDiCats = cats.some(c => c.items.some(it => it && it.key === 'laporanharian'));
-    if (!adaLapHarianDiCats) {
-      const colCatLH = cats.find(c => {
-        const ju = String(c.judul || '').toUpperCase();
-        return ju.indexOf('COLLECTION') >= 0 || ju.indexOf('AREA') >= 0;
-      });
-      if (colCatLH) {
-        colCatLH.items.push({ key: 'laporanharian', judul: 'Laporan Harian' });
-      } else if (cats.length > 0) {
-        cats[0].items.push({ key: 'laporanharian', judul: 'Laporan Harian' });
+    if (bolehDashLap) {
+      const adaHomeDiCats = cats.some(c => c.items.some(it => it && it.key === 'home'));
+      if (!adaHomeDiCats) {
+        const colCatHome = cats.find(c => {
+          const ju = String(c.judul || '').toUpperCase();
+          return ju.indexOf('COLLECTION') >= 0 || ju.indexOf('AREA') >= 0;
+        });
+        if (colCatHome) {
+          colCatHome.items.splice(1, 0, { key: 'home', judul: 'Dashboard' });
+        } else if (cats.length > 0) {
+          cats[0].items.splice(1, 0, { key: 'home', judul: 'Dashboard' });
+        }
       }
+      const adaLapHarianDiCats = cats.some(c => c.items.some(it => it && it.key === 'laporanharian'));
+      if (!adaLapHarianDiCats) {
+        const colCatLH = cats.find(c => {
+          const ju = String(c.judul || '').toUpperCase();
+          return ju.indexOf('COLLECTION') >= 0 || ju.indexOf('AREA') >= 0;
+        });
+        if (colCatLH) {
+          colCatLH.items.push({ key: 'laporanharian', judul: 'Laporan Harian' });
+        } else if (cats.length > 0) {
+          cats[0].items.push({ key: 'laporanharian', judul: 'Laporan Harian' });
+        }
+      }
+    } else {
+      cats.forEach(c => {
+        if (Array.isArray(c.items)) {
+          c.items = c.items.filter(it => it && it.key !== 'home' && it.key !== 'laporanharian');
+        }
+      });
     }
     const adaPerfDiCats = cats.some(c => c.items.some(it => it && it.key === 'performance'));
     if (!adaPerfDiCats) {
@@ -8260,10 +8359,19 @@
         return ju.indexOf('COLLECTION') >= 0 || ju.indexOf('AREA') >= 0;
       });
       if (colCat) {
-        colCat.items.splice(1, 0, { key: 'performance', judul: 'Performance' });
+        colCat.items.unshift({ key: 'performance', judul: 'Performance' });
       } else if (cats.length > 0) {
-        cats[0].items.push({ key: 'performance', judul: 'Performance' });
+        cats[0].items.unshift({ key: 'performance', judul: 'Performance' });
       }
+    } else {
+      cats.forEach(c => {
+        if (!Array.isArray(c.items)) return;
+        const pIdx = c.items.findIndex(it => it && it.key === 'performance');
+        if (pIdx > 0) {
+          const pItem = c.items.splice(pIdx, 1)[0];
+          c.items.unshift(pItem);
+        }
+      });
     }
     const adaEmailDiCats = cats.some(c => c.items.some(it => it && it.key === 'emailblast'));
     if (!adaEmailDiCats) {
@@ -8389,6 +8497,7 @@
         const key = String(it && it.key ? it.key : '').trim();
         if (!key || !MENU[key]) return;
         if (key === 'foxrobotwa' && !bolehFoxRobot) return;
+        if ((key === 'home' || key === 'laporanharian') && !bolehDashLap) return;
         const boleh = list.indexOf(key) >= 0;
         if (!boleh) return;
         const rawLabelSub = String(it.judul || MENU[key].judul).trim();
@@ -8425,6 +8534,13 @@
 
     if (container) {
       container.innerHTML = html;
+    }
+    // Sembunyikan/tampilkan pintasan AssistiveTouch Dashboard untuk jabatan DC/FC
+    document.querySelectorAll('#assistiveTouchMenu .assistive-item[data-assist-m="home"], #assistiveTouchMenu .assistive-item[data-assist-m="laporanharian"]').forEach(btn => {
+      btn.style.display = bolehDashLap ? '' : 'none';
+    });
+    if (list.indexOf('performance') >= 0) {
+      firstMenu = 'performance';
     }
     if (typeof CUR !== 'undefined' && CUR) {
       document.querySelectorAll('.menu a[data-m]').forEach(a => a.classList.toggle('active', a.dataset.m === CUR));
@@ -8537,8 +8653,9 @@
     if (typeof sinkronTombolDownloadPerformance_ === 'function') sinkronTombolDownloadPerformance_();
     resetFoto();
     const menuPertama = terapkanMenuAkses(S.menus, S.menuCategories);
-    if (menuPertama) {
-      nav(menuPertama);
+    const menuAwal = document.querySelector('.menu a[data-m="performance"]') ? 'performance' : menuPertama;
+    if (menuAwal) {
+      nav(menuAwal);
     } else {
       $('judul').textContent = 'Akses Menu';
       $('content').innerHTML = '<div class="panel placeholder"><div class="big">🔒</div><h3>Akses Belum Tersedia</h3><p>Belum ada menu aktif untuk jabatan ' + esc(S.jabatan) + '.</p></div>';
@@ -9755,7 +9872,7 @@
   }
 
   // ---------- LAPORAN KEUANGAN ----------
-  let CUR = 'home', LK = null, LK_TAB = 'dashboard', FILE_KWITANSI = null;
+  let CUR = 'performance', LK = null, LK_TAB = 'dashboard', FILE_KWITANSI = null;
   const LK_TABS = [
     ['dashboard','📊','Ringkasan'],
     ['jurnal','📒','Jurnal'],
@@ -18393,6 +18510,9 @@
   function nav(m) {
     if (m === 'foxrobotwa' && !bolehAksesFoxRobot_()) {
       return;
+    }
+    if ((m === 'home' || m === 'laporanharian') && !bolehAksesDashboardDanLaporanHarian_()) {
+      m = 'performance';
     }
     if (typeof CUR !== 'undefined' && CUR === 'absensi' && m !== 'absensi') {
       hentikanKameraAbsensi_();
