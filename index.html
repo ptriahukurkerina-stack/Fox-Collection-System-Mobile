@@ -327,6 +327,13 @@
     bottom: 0;
     left: 0;
     z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
+  }
+  .sidebar.open {
+    transform: none;
+    box-shadow: 0 0 40px rgba(15, 23, 42, 0.35);
   }
   .side-logo {
     padding: max(20px, env(safe-area-inset-top)) 18px 18px;
@@ -499,7 +506,7 @@
   .overlay.show { display: block; }
 
   .main {
-    margin-left: 268px;
+    margin-left: 0;
     flex: 1;
     min-width: 0;
     width: 100%;
@@ -534,7 +541,9 @@
     white-space: nowrap;
   }
   .burger {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 42px;
     height: 42px;
     min-height: 42px;
@@ -2227,10 +2236,21 @@
   }
 
   /* ---------- FILTER UTAMA DASHBOARD: GAYA FOLDER BERTUMPUK ELEGAN & RESPONSIF ---------- */
+  .dash-sticky-freeze {
+    position: sticky;
+    top: 66px;
+    z-index: 18;
+    background: rgba(248, 250, 253, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 8px 0 12px;
+    margin: -8px 0 16px;
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: 0 10px 20px -12px rgba(15, 23, 42, 0.14);
+  }
   .dash-folder-shell {
     position: relative;
-    margin-bottom: 18px;
-    padding-top: 4px;
+    margin-bottom: 12px;
+    padding-top: 2px;
     width: 100%;
   }
   .dash-folder-tabs {
@@ -2295,23 +2315,37 @@
     display: inline-block;
   }
 
-  /* ---------- BAGIAN ATAS (PAYMENT - HIJAU TUA) & BAGIAN BAWAH (PRODUCTIVITY - BIRU MUDA) ---------- */
+  /* ---------- TAB SWITCHER PAYMENT (HIJAU) & PRODUCTIVITY (BIRU - ALIGN RIGHT) ---------- */
   .dash-section-block {
     margin-bottom: 24px;
     width: 100%;
   }
+  .dash-section-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+  }
   .dash-section-header {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     text-align: left;
     gap: 10px;
     padding: 12px 18px;
-    margin-bottom: 14px;
+    margin-bottom: 0;
+    min-height: 48px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.18);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #34d399;
+    color: #065f46;
+    box-shadow: 0 2px 8px rgba(6, 78, 59, 0.08);
+    opacity: 0.85;
   }
   .dash-section-header h2 {
     margin: 0;
@@ -2319,20 +2353,56 @@
     font-weight: 900;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #ffffff;
+    color: inherit;
   }
   .dash-section-header .sec-icon {
     font-size: 17px;
     line-height: 1;
   }
-  .dash-section-header.productivity {
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    border: 1.5px solid #7dd3fc;
-    color: #0c4a6e;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.10);
+  .dash-section-header.payment-tab:hover {
+    opacity: 1;
+    border-color: #059669;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.18);
   }
-  .dash-section-header.productivity h2 {
-    color: #0c4a6e;
+  .dash-section-header.payment-tab.active {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    border-color: #047857;
+    color: #ffffff;
+    opacity: 1;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+  }
+  .dash-section-header.payment-tab.active h2 {
+    color: #ffffff;
+  }
+  .dash-section-header.productivity,
+  .dash-section-header.productivity-tab {
+    justify-content: flex-end;
+    text-align: right;
+    margin-left: auto;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 2px solid #38bdf8;
+    color: #0369a1;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.10);
+    opacity: 0.85;
+  }
+  .dash-section-header.productivity h2,
+  .dash-section-header.productivity-tab h2 {
+    color: inherit;
+  }
+  .dash-section-header.productivity-tab:hover {
+    opacity: 1;
+    border-color: #0284c7;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+  }
+  .dash-section-header.productivity-tab.active {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+    border-color: #0369a1;
+    color: #ffffff;
+    opacity: 1;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  }
+  .dash-section-header.productivity-tab.active h2 {
+    color: #ffffff;
   }
 
   /* ---------- BATTERY BULLET CHART (VERTIKAL DI PLAN PAYMENT & HORIZONTAL PER PIC) ---------- */
@@ -3694,6 +3764,9 @@
     .sidebar.open { transform: none; box-shadow: 0 0 40px rgba(15, 23, 42, 0.35); }
     .main { margin-left: 0; width: 100%; }
     .burger { display: inline-flex; }
+    .dash-sticky-freeze { top: 62px; }
+    .dash-section-header { padding: 10px 14px; min-height: 44px; }
+    .dash-section-header h2 { font-size: 13.5px; }
     .topbar { padding: max(10px, env(safe-area-inset-top)) 14px 10px; gap: 10px; }
     .topbar h1 { font-size: 16px; }
     .userbox { max-width: 46%; }
@@ -7586,7 +7659,7 @@
   }
 
 </style>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body>
 
 <!-- ================= GLOBAL LOADING SCREEN ================= -->
@@ -9190,6 +9263,30 @@
 
   const DASH_FOLDER_PRODUCTS = ['SEMUA', 'ALLO BANK', 'KREDIVO', 'AKULAKU'];
   let DASH_GLOBAL_PROD_FILTER = 'SEMUA';
+  let DASH_ACTIVE_SECTION = 'PAYMENT';
+
+  function pilihSectionDashboard_(secKey) {
+    const norm = String(secKey || 'PAYMENT').trim().toUpperCase();
+    DASH_ACTIVE_SECTION = norm === 'PRODUCTIVITY' ? 'PRODUCTIVITY' : 'PAYMENT';
+    const paySec = $('dashSectionPayment');
+    const prodSec = $('dashSectionProductivity');
+    const btnPay = $('btnTabPayment');
+    const btnProd = $('btnTabProductivity');
+    if (paySec) paySec.classList.toggle('hidden', DASH_ACTIVE_SECTION !== 'PAYMENT');
+    if (prodSec) prodSec.classList.toggle('hidden', DASH_ACTIVE_SECTION !== 'PRODUCTIVITY');
+    if (btnPay) btnPay.classList.toggle('active', DASH_ACTIVE_SECTION === 'PAYMENT');
+    if (btnProd) btnProd.classList.toggle('active', DASH_ACTIVE_SECTION === 'PRODUCTIVITY');
+    if (DASH_ACTIVE_SECTION === 'PAYMENT') {
+      requestAnimationFrame(() => {
+        if (typeof sinkronGarisProgressPayment_ === 'function') sinkronGarisProgressPayment_();
+        if (typeof sinkronGarisTrenPeriode_ === 'function') sinkronGarisTrenPeriode_();
+        setTimeout(() => {
+          if (typeof sinkronGarisProgressPayment_ === 'function') sinkronGarisProgressPayment_();
+          if (typeof sinkronGarisTrenPeriode_ === 'function') sinkronGarisTrenPeriode_();
+        }, 80);
+      });
+    }
+  }
   let DASH_PAYMENT_ITEMS_RAW = [];
   let DASH_PAYMENT_TOTAL_RAW = 0;
   let DASH_PERIODE_CHART_RAW = null;
@@ -9493,8 +9590,28 @@
       ((ppRoot && ppRoot.tahun && ppRoot.bulan) ? (ppRoot.tahun + '-' + (ppRoot.bulan < 10 ? '0' + ppRoot.bulan : ppRoot.bulan)) : 'Bulan Ini');
     const lastPeriode = String((lastRoot && lastRoot.periode) || '').trim() || 'Bulan Lalu';
 
+    let lastCurActiveDay = 0;
+    curDays.forEach(d => {
+      if (d.hasPayment && d.day > lastCurActiveDay) lastCurActiveDay = d.day;
+    });
+    let lastPrevActiveDay = 0;
+    lastDays.forEach(d => {
+      if (d.hasPayment && d.day > lastPrevActiveDay) lastPrevActiveDay = d.day;
+    });
+
+    const nowJkt = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+    const todayJkt = nowJkt.getDate();
+    const rawCompareDay = Number(ppRoot && ppRoot.curDay) || todayJkt || lastCurActiveDay || 1;
+    const compareDay = Math.max(1, Math.min(rawCompareDay, lastDays.length || 31));
+    const compareDayStr = compareDay < 10 ? '0' + compareDay : String(compareDay);
+
     const curTotal = Number(pp && pp.totalAkumulasi) || 0;
-    const lastTotal = Number(lastActive && lastActive.totalAkumulasi) || 0;
+    const lastSameDayObj = lastDays.length > 0
+      ? (lastDays.find(d => Number(d.day) === compareDay) || lastDays[Math.min(compareDay, lastDays.length) - 1] || null)
+      : null;
+    const lastTotal = lastSameDayObj
+      ? (Number(lastSameDayObj.cumulative) || 0)
+      : (Number(lastActive && lastActive.totalAkumulasi) || 0);
 
     const maxCur = curDays.reduce((m, d) => Math.max(m, Number(d.cumulative) || 0), 0);
     const maxLast = lastDays.reduce((m, d) => Math.max(m, Number(d.cumulative) || 0), 0);
@@ -9512,15 +9629,6 @@
     const yAxisHtml = '<div class="pp-yaxis">' +
       yTicks.map(v => '<span>' + rp(v) + '</span>').join('') +
     '</div>';
-
-    let lastCurActiveDay = 0;
-    curDays.forEach(d => {
-      if (d.hasPayment && d.day > lastCurActiveDay) lastCurActiveDay = d.day;
-    });
-    let lastPrevActiveDay = 0;
-    lastDays.forEach(d => {
-      if (d.hasPayment && d.day > lastPrevActiveDay) lastPrevActiveDay = d.day;
-    });
 
     const maxDayCount = Math.max(curDays.length, lastDays.length, 31);
     const colsHtml = [];
@@ -9573,14 +9681,14 @@
         '<div class="pp-period-card" style="border-color:#bae6fd;background:#f0f9ff">' +
           '<span class="pp-line-swatch" style="background:#0284c7;color:#0284c7"></span>' +
           '<div>' +
-            '<div class="pp-period-label" style="color:#0369a1">Bulan Berjalan • Periode ' + esc(curPeriode) + '</div>' +
+            '<div class="pp-period-label" style="color:#0369a1">Bulan Berjalan • Periode ' + esc(curPeriode) + ' (Tgl 01–' + esc(compareDayStr) + ')</div>' +
             '<div class="pp-period-val">' + rp(curTotal) + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="pp-period-card" style="border-color:#fde68a;background:#fffbeb">' +
           '<span class="pp-line-swatch" style="background:#d97706;color:#d97706"></span>' +
           '<div>' +
-            '<div class="pp-period-label" style="color:#b45309">Bulan Lalu • Periode ' + esc(lastPeriode) + '</div>' +
+            '<div class="pp-period-label" style="color:#b45309">Bulan Lalu • Periode ' + esc(lastPeriode) + ' (Tgl 01–' + esc(compareDayStr) + ')</div>' +
             '<div class="pp-period-val">' + rp(lastTotal) + '</div>' +
           '</div>' +
         '</div>' +
@@ -19315,24 +19423,29 @@
     toggleMenu(false);
     window.scrollTo(0, 0);
     if (m === 'home') {
+      const isPayActive = DASH_ACTIVE_SECTION !== 'PRODUCTIVITY';
       $('content').innerHTML =
-        '<div id="dashFolderFilterBox"></div>' +
-        '<div class="dash-section-block">' +
-          '<div class="dash-section-header">' +
-            '<span class="sec-icon">💳</span>' +
-            '<h2>PAYMENT</h2>' +
+        '<div class="dash-sticky-freeze" id="dashStickyHeader">' +
+          '<div id="dashFolderFilterBox"></div>' +
+          '<div class="dash-section-switcher">' +
+            '<button type="button" id="btnTabPayment" class="dash-section-header payment-tab' + (isPayActive ? ' active' : '') + '" onclick="pilihSectionDashboard_(\'PAYMENT\')">' +
+              '<span class="sec-icon">💳</span>' +
+              '<h2>PAYMENT</h2>' +
+            '</button>' +
+            '<button type="button" id="btnTabProductivity" class="dash-section-header productivity-tab' + (!isPayActive ? ' active' : '') + '" onclick="pilihSectionDashboard_(\'PRODUCTIVITY\')">' +
+              '<span class="sec-icon">⚡</span>' +
+              '<h2>PRODUCTIVITY</h2>' +
+            '</button>' +
           '</div>' +
+        '</div>' +
+        '<div id="dashSectionPayment" class="dash-section-block' + (isPayActive ? '' : ' hidden') + '">' +
           '<div class="panel"><h3 class="pt">Payment per Produk</h3><div id="chartBox" class="placeholder">Memuat grafik pembayaran...</div></div>' +
           '<div class="panel clickable" onclick="bukaPlan()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" id="barTitle" style="margin:0">Plan Payment : Rp ...</h3><span class="pic-badge">Detail ➔</span></div><div id="barBox" class="placeholder">Memuat plan payment...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="progPayTitle" style="margin:0">Progress Payment :</h3><span class="pic-badge" id="progPayBadge">Bulan Berjalan</span></div><div id="progressPaymentBox" class="placeholder">Memuat grafik progress payment...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" style="margin:0">Pencapaian per DC/FC</h3></div><div id="dcFcBox" class="placeholder">Memuat pencapaian per DC/FC...</div></div>' +
           '<div class="panel"><h3 class="pt">Diagram Pencapaian per Periode &amp; Produk</h3><div id="periodeChartBox" class="placeholder">Memuat diagram periode...</div></div>' +
         '</div>' +
-        '<div class="dash-section-block">' +
-          '<div class="dash-section-header productivity">' +
-            '<span class="sec-icon">⚡</span>' +
-            '<h2>PRODUCTIVITY</h2>' +
-          '</div>' +
+        '<div id="dashSectionProductivity" class="dash-section-block' + (!isPayActive ? '' : ' hidden') + '">' +
           '<div class="panel clickable" onclick="bukaProd()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" style="margin:0">Produktivitas Penanganan</h3><span class="pic-badge">Detail ➔</span></div><div id="prodBox" class="placeholder">Memuat produktivitas...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="penangananHariTitle" style="margin:0">Penanganan per Hari per DC</h3><span class="pic-badge" id="penangananHariBadge">Bulan Ini</span></div><div id="penangananHariBox" class="placeholder">Memuat grafik penanganan harian...</div></div>' +
         '</div>';
