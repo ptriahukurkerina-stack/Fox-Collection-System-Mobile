@@ -9285,6 +9285,16 @@
           if (typeof sinkronGarisTrenPeriode_ === 'function') sinkronGarisTrenPeriode_();
         }, 80);
       });
+    } else if (DASH_ACTIVE_SECTION === 'PRODUCTIVITY') {
+      if (PROD) {
+        renderProdPanel();
+        if (PENANGANAN_HARIAN_RAW) terapkanPenangananHarianKeDom_(PENANGANAN_HARIAN_RAW);
+      } else {
+        muatProd().catch(e => {
+          const b = $('prodBox');
+          if (b && !PROD) b.textContent = e.message;
+        });
+      }
     }
   }
   let DASH_PAYMENT_ITEMS_RAW = [];
@@ -9426,19 +9436,60 @@
     }
   }
 
-  function muatDashboard() {
+  let DASH_MEM_LOADED = false;
+  let PROD_LOADING_PROMISE = null;
+
+  function renderDashboardDariMemori_() {
+    if (!DASH_MEM_LOADED) return false;
+    const box = $('chartBox'), bar = $('barBox'), perBox = $('periodeChartBox'), ppBox = $('progressPaymentBox'), dcFcBox = $('dcFcBox'), phBox = $('penangananHariBox');
+    if (!box) return false;
+    renderKotakPaymentPerProduk_();
+    if (bar) {
+      if (PLAN_PAY_ITEMS_RAW.length) {
+        bar.className = '';
+        renderKotakPlanPayment_();
+      } else {
+        if ($('barTitle')) $('barTitle').textContent = 'Plan Payment : Rp 0';
+        bar.textContent = 'Belum ada data plan payment.';
+      }
+    }
+    if (ppBox && PROGRESS_PAY_RAW && Array.isArray(PROGRESS_PAY_RAW.days) && PROGRESS_PAY_RAW.days.length > 0) {
+      terapkanProgressPaymentKeDom_(PROGRESS_PAY_RAW);
+    }
+    if (perBox && DASH_PERIODE_CHART_RAW) {
+      renderKotakDiagramPeriode_();
+    }
+    if (dcFcBox) {
+      if (DCFC_DATA_RAW && Array.isArray(DCFC_DATA_RAW.users) && DCFC_DATA_RAW.users.length > 0) {
+        dcFcBox.className = '';
+        renderKotakPencapaianDcFc_();
+      } else {
+        dcFcBox.textContent = 'Belum ada data pencapaian DC/FC.';
+      }
+    }
+    if (PROD) renderProdPanel();
+    if (phBox && PENANGANAN_HARIAN_RAW && Array.isArray(PENANGANAN_HARIAN_RAW.days) && PENANGANAN_HARIAN_RAW.days.length > 0) {
+      terapkanPenangananHarianKeDom_(PENANGANAN_HARIAN_RAW);
+    }
+    return true;
+  }
+
+  function muatDashboard(forceRefresh) {
     renderFilterFolderDashboard_();
-    api('getDataDashboard', S.token).then(r => {
+    const hasWarmCache = !forceRefresh && renderDashboardDariMemori_();
+    api('getDataDashboard', S.token, Boolean(forceRefresh)).then(r => {
       const box = $('chartBox'), bar = $('barBox'), perBox = $('periodeChartBox'), ppBox = $('progressPaymentBox'), dcFcBox = $('dcFcBox'), phBox = $('penangananHariBox'); if (!box) return;
       if (!r.sukses) {
+        if (hasWarmCache) return;
         const t = r.pesan || 'Gagal memuat data.';
         box.textContent = t;
         if (bar) bar.textContent = t;
         if (perBox) perBox.textContent = t;
         if (dcFcBox) dcFcBox.textContent = t;
-        if (phBox) phBox.textContent = t;
+        if (phBox && !PENANGANAN_HARIAN_RAW) phBox.textContent = t;
         return;
       }
+      DASH_MEM_LOADED = true;
       const bhSetNow = {};
       (r.itemsGab || []).concat(r.items || []).forEach(it => {
         const nm = String(it && it.nama ? it.nama : '').trim().toUpperCase();
@@ -9470,12 +9521,8 @@
       if (ppBox && r.progressPayment && Array.isArray(r.progressPayment.days) && r.progressPayment.days.length > 0) {
         terapkanProgressPaymentKeDom_(r.progressPayment);
       }
-      if (phBox) {
-        if (r.penangananHarian && Array.isArray(r.penangananHarian.days) && r.penangananHarian.days.length > 0) {
-          terapkanPenangananHarianKeDom_(r.penangananHarian);
-        } else {
-          phBox.textContent = 'Belum ada data penanganan bulan ini.';
-        }
+      if (phBox && r.penangananHarian && Array.isArray(r.penangananHarian.days) && r.penangananHarian.days.length > 0) {
+        terapkanPenangananHarianKeDom_(r.penangananHarian);
       }
       if (perBox) {
         DASH_PERIODE_CHART_RAW = r.periodeChart || null;
@@ -9490,7 +9537,15 @@
           dcFcBox.textContent = 'Belum ada data pencapaian DC/FC.';
         }
       }
-    }).catch(e => { ['chartBox','barBox','periodeChartBox','dcFcBox','penangananHariBox'].forEach(i => { const b=$(i); if (b) b.textContent = 'Gagal memuat: ' + e.message; }); });
+      setTimeout(() => {
+        if (!PROD) {
+          muatProd().catch(() => {});
+        }
+      }, 450);
+    }).catch(e => {
+      if (hasWarmCache) return;
+      ['chartBox','barBox','periodeChartBox','dcFcBox'].forEach(i => { const b=$(i); if (b) b.textContent = 'Gagal memuat: ' + e.message; });
+    });
   }
 
   function pilihProdukProgressPayment_(prodKey) {
@@ -10675,13 +10730,33 @@
   const WARNA_BD = { 'BELUM DIKERJAKAN':'#ef4444', 'NO RESPON':'#f59e0b', 'VALID':'#10b981', 'PTP':'#0284c7' };
   const nf = n => Math.round(n).toLocaleString('id-ID');
 
-  function muatProd() {
-    return api('getDataProductivity', S.token).then(r => {
+  function muatProd(forceRefresh) {
+    if (!forceRefresh && PROD) {
+      renderProdPanel();
+      if (PENANGANAN_HARIAN_RAW) terapkanPenangananHarianKeDom_(PENANGANAN_HARIAN_RAW);
+    }
+    if (PROD_LOADING_PROMISE && !forceRefresh) return PROD_LOADING_PROMISE;
+    PROD_LOADING_PROMISE = api('getDataProductivity', S.token, Boolean(forceRefresh)).then(r => {
+      PROD_LOADING_PROMISE = null;
       if (!r.sukses) throw new Error(r.pesan || 'Gagal memuat data.');
-      PROD = r; PROD_P = ['SEMUA'].concat(r.produk);
+      PROD = r;
+      PROD_P = ['SEMUA'].concat(r.produk || []);
       if (PROD_F >= PROD_P.length) PROD_F = 0;
       renderProdPanel();
+      const phBox = $('penangananHariBox');
+      if (phBox) {
+        if (r.penangananHarian && Array.isArray(r.penangananHarian.days) && r.penangananHarian.days.length > 0) {
+          terapkanPenangananHarianKeDom_(r.penangananHarian);
+        } else if (!PENANGANAN_HARIAN_RAW) {
+          phBox.textContent = 'Belum ada data penanganan bulan ini.';
+        }
+      }
+      return r;
+    }).catch(err => {
+      PROD_LOADING_PROMISE = null;
+      throw err;
     });
+    return PROD_LOADING_PROMISE;
   }
   function pilihProd(i) {
     const chosen = PROD_P[i] || 'SEMUA';
@@ -19450,7 +19525,9 @@
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="penangananHariTitle" style="margin:0">Penanganan per Hari per DC</h3><span class="pic-badge" id="penangananHariBadge">Bulan Ini</span></div><div id="penangananHariBox" class="placeholder">Memuat grafik penanganan harian...</div></div>' +
         '</div>';
       muatDashboard();
-      muatProd().catch(e => { const b = $('prodBox'); if (b) b.textContent = e.message; });
+      if (DASH_ACTIVE_SECTION === 'PRODUCTIVITY') {
+        muatProd().catch(e => { const b = $('prodBox'); if (b && !PROD) b.textContent = e.message; });
+      }
     } else if (m === 'laporan') {
       $('content').innerHTML = '<div id="lkBox" class="panel placeholder">Memuat laporan keuangan...</div>';
       muatLaporan().catch(e => { const b = $('lkBox'); if (b) b.textContent = e.message; });
