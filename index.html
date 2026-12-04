@@ -2229,8 +2229,8 @@
   /* ---------- FILTER UTAMA DASHBOARD: GAYA FOLDER BERTUMPUK ELEGAN & RESPONSIF ---------- */
   .dash-folder-shell {
     position: relative;
-    margin-bottom: 20px;
-    padding-top: 6px;
+    margin-bottom: 18px;
+    padding-top: 4px;
     width: 100%;
   }
   .dash-folder-tabs {
@@ -2238,9 +2238,10 @@
     align-items: flex-end;
     gap: 0;
     overflow-x: auto;
-    padding: 6px 10px 0 6px;
+    padding: 6px 10px 0 4px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    border-bottom: 2px solid #cbd5e1;
   }
   .dash-folder-tabs::-webkit-scrollbar {
     display: none;
@@ -2271,81 +2272,30 @@
   .dash-folder-tab:first-child {
     margin-left: 0;
   }
-  .dash-folder-tab::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 12px;
-    right: 14px;
-    height: 3.5px;
-    border-radius: 0 0 4px 4px;
-    background: var(--tab-accent, #0284c7);
-    opacity: 0.55;
-    transition: opacity 0.18s ease, height 0.18s ease;
-  }
   .dash-folder-tab:hover {
     background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
     color: #0f172a;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
   .dash-folder-tab.active {
     background: #ffffff;
     color: #0f172a;
     border-color: #94a3b8;
     z-index: 10 !important;
-    transform: translateY(1px);
+    margin-bottom: -2px;
     padding-top: 13px;
-    padding-bottom: 13px;
-    box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.10);
+    padding-bottom: 14px;
+    box-shadow: 0 -6px 16px rgba(15, 23, 42, 0.10);
   }
-  .dash-folder-tab.active::before {
-    opacity: 1;
-    height: 4px;
-  }
-  .dash-folder-icon {
-    width: 11px;
-    height: 11px;
+  .folder-dot {
+    width: 10px;
+    height: 10px;
     border-radius: 3px;
-    background: var(--tab-accent, #0284c7);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
     flex-shrink: 0;
-  }
-  .dash-folder-base {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-    border: 1.5px solid #cbd5e1;
-    border-radius: 0 14px 14px 14px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    position: relative;
-    z-index: 5;
-  }
-  .dash-folder-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #334155;
-  }
-  .dash-folder-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 800;
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
+    display: inline-block;
   }
 
-  /* ---------- BAGIAN ATAS (PAYMENT) & BAGIAN BAWAH (PRODUCTIVITY) ---------- */
+  /* ---------- BAGIAN ATAS (PAYMENT - HIJAU TUA) & BAGIAN BAWAH (PRODUCTIVITY - BIRU MUDA) ---------- */
   .dash-section-block {
     margin-bottom: 24px;
     width: 100%;
@@ -2353,47 +2303,36 @@
   .dash-section-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px;
     padding: 12px 18px;
     margin-bottom: 14px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.18);
   }
-  .dash-section-header.productivity {
-    background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
-  }
-  .dash-section-title {
+  .dash-section-header h2 {
     margin: 0;
     font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
+    font-weight: 900;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 10px;
     color: #ffffff;
   }
-  .dash-section-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  .dash-section-header .sec-icon {
+    font-size: 17px;
+    line-height: 1;
   }
-  .dash-section-header.productivity .dash-section-dot {
-    background: #34d399;
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  .dash-section-header.productivity {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 1.5px solid #7dd3fc;
+    color: #0c4a6e;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.10);
   }
-  .dash-section-sub {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #cbd5e1;
-  }
-  .dash-section-header.productivity .dash-section-sub {
-    color: #e0f2fe;
+  .dash-section-header.productivity h2 {
+    color: #0c4a6e;
   }
 
   /* ---------- BATTERY BULLET CHART (VERTIKAL DI PLAN PAYMENT & HORIZONTAL PER PIC) ---------- */
@@ -2405,7 +2344,7 @@
     --real-green: #10b981;
     --real-green-dark: #059669;
     --ptp-bg: #dbeafe;
-    --ptp-stripe: rgba(59, 130, 246, 0.34);
+    --ptp-stripe: rgba(59, 130, 246, 0.35);
     --ptp-border: #3b82f6;
     --ptp-text: #1d4ed8;
   }
@@ -2441,27 +2380,54 @@
     background-size: 28px 28px;
     animation: ptpChargeVertical 1.2s linear infinite;
   }
-  .bat-plan-layout {
-    display: grid;
-    grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
-    gap: 20px;
-    align-items: center;
-    width: 100%;
-  }
-  @media (max-width: 720px) {
-    .bat-plan-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   .battery-stage-v {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 28px;
     align-items: center;
-    padding: 14px 16px 14px 44px;
-    min-height: 276px;
+    padding: 20px 24px;
     background: #f8fafc;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    width: 100%;
+  }
+  @media (max-width: 760px) {
+    .battery-stage-v {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 16px;
+    }
+  }
+  .battery-chart-center {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+  }
+  .battery-yaxis-v {
+    height: 264px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    padding: 2px 0;
+    user-select: none;
+  }
+  .battery-yaxis-v > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+  }
+  .y-pct {
+    font-size: 11px;
+    font-weight: 800;
+    color: #334155;
+  }
+  .y-val {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748b;
   }
   .battery-wrapper-v {
     display: flex;
@@ -2470,75 +2436,45 @@
     position: relative;
   }
   .battery-nub-v {
-    width: 46px;
-    height: 13px;
-    background: #334155;
+    width: 48px;
+    height: 12px;
+    background: #64748b;
     border-radius: 6px 6px 0 0;
     margin-bottom: 2px;
     transition: background-color 0.25s ease, box-shadow 0.25s ease;
   }
-  .battery-nub-v.over-target {
-    background: var(--real-green);
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.75);
-  }
   .battery-casing-v {
     position: relative;
-    width: 124px;
-    height: 245px;
-    background: #f8fafc;
-    border: 3px solid #334155;
-    border-radius: 14px;
+    width: 138px;
+    height: 264px;
+    background: #ffffff;
+    border: 3.5px solid #334155;
+    border-radius: 18px;
     padding: 5px;
     box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .battery-casing-v.over-target {
-    border-color: var(--real-green-dark);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
   }
   .battery-track-v {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 8px;
+    border-radius: 11px;
     overflow: hidden;
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     background: #f1f5f9;
   }
-  .grid-tick-v {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    border-top: 1px dashed rgba(100, 116, 139, 0.35);
-    pointer-events: none;
-    z-index: 4;
-  }
-  .tick-label-v {
-    position: absolute;
-    left: -40px;
-    transform: translateY(50%);
-    font-size: 11px;
-    font-weight: 700;
-    color: #64748b;
-    width: 34px;
-    text-align: right;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .seg-real-v {
+  .seg-gap-v {
     width: 100%;
-    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 12px;
-    overflow: hidden;
-    z-index: 2;
     text-align: center;
-    padding: 0 4px;
+    color: #64748b;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 0 6px;
+    line-height: 1.25;
+    overflow: hidden;
   }
   .seg-ptp-v {
     width: 100%;
@@ -2550,104 +2486,78 @@
     font-weight: 800;
     font-size: 11px;
     overflow: hidden;
-    border-top: 2px dashed var(--ptp-border);
-    z-index: 2;
+    border-top: 1.5px dashed var(--ptp-border);
     text-align: center;
     padding: 0 4px;
   }
-  .seg-gap-v {
-    flex: 1;
+  .seg-real-v {
     width: 100%;
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    color: #64748b;
-    font-weight: 700;
-    font-size: 11px;
-    padding: 4px;
-    line-height: 1.25;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 12px;
     overflow: hidden;
-    z-index: 1;
+    text-align: center;
+    padding: 0 4px;
   }
-  .bat-info-col {
+  .bat-pill-pct {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .bat-kpi-side {
     display: flex;
     flex-direction: column;
     gap: 12px;
     min-width: 0;
+    width: 100%;
   }
-  .bat-status-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .bat-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-  }
-  .bat-status-pill.red { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-  .bat-status-pill.amber { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
-  .bat-status-pill.green { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-  .bat-status-pill.blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
   .bat-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
-  .bat-kpi-box {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 11px 13px;
-    background: #f8fafc;
+  @media (max-width: 540px) {
+    .bat-kpi-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
-  .bat-kpi-lbl {
-    font-size: 11px;
+  .bat-kpi-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .k-lbl {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
     font-weight: 800;
     color: #64748b;
     text-transform: uppercase;
     letter-spacing: 0.3px;
   }
-  .bat-kpi-val {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--dark);
-    margin-top: 3px;
-    font-family: 'JetBrains Mono', monospace;
+  .k-val {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.25;
   }
-  .bat-kpi-sub {
-    font-size: 11px;
-    font-weight: 600;
+  .k-sub {
+    font-size: 11.5px;
+    font-weight: 700;
     color: #64748b;
-    margin-top: 2px;
-  }
-  .bat-legend-box {
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    font-size: 12px;
-    line-height: 1.55;
-  }
-  .bat-legend-title {
-    font-weight: 800;
-    color: var(--dark);
-    margin-bottom: 6px;
-    font-size: 12.5px;
-  }
-  .legend-swatch {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    vertical-align: middle;
-    margin-right: 6px;
   }
 
   /* ---------- HORIZONTAL BATTERY PER PIC (POP UP PLAN PAYMENT PER AREA DC & FC) ---------- */
@@ -2658,7 +2568,7 @@
     background: #ffffff;
     overflow: hidden;
   }
-  .pic-area-head {
+  .pic-area-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2678,16 +2588,19 @@
     align-items: center;
     gap: 8px;
   }
-  .pic-area-meta {
-    font-size: 12px;
-    font-weight: 700;
-    color: #0f172a;
-    font-family: 'JetBrains Mono', monospace;
+  .pic-area-count {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
   }
-  .pic-bat-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  .pic-battery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
     padding: 14px;
   }
   .pic-bat-card {
@@ -2695,21 +2608,42 @@
     border-radius: 12px;
     padding: 12px 14px;
     background: #ffffff;
-    display: grid;
-    grid-template-columns: minmax(170px, 240px) minmax(0, 1fr) auto;
-    gap: 14px;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .pic-bat-card:hover {
     border-color: #94a3b8;
     background: #f8fafc;
   }
-  @media (max-width: 680px) {
-    .pic-bat-card {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-    }
+  .pic-bat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pic-bat-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .pic-bat-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pic-bat-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
   }
   .mini-battery-wrap {
     display: flex;
@@ -2719,26 +2653,19 @@
   .mini-battery-casing {
     position: relative;
     flex: 1;
-    height: 30px;
+    height: 28px;
     background: #f1f5f9;
     border: 2px solid #475569;
     border-radius: 8px;
     padding: 2px;
   }
-  .mini-battery-casing.over-target {
-    border-color: var(--real-green-dark);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
-  }
   .mini-battery-nub {
-    width: 7px;
-    height: 14px;
+    width: 6px;
+    height: 13px;
     background: #475569;
     border-radius: 0 4px 4px 0;
     margin-left: 1px;
     flex-shrink: 0;
-  }
-  .mini-battery-nub.over-target {
-    background: var(--real-green);
   }
   .mini-battery-track {
     position: relative;
@@ -9326,38 +9253,23 @@
     const holder = $('dashFolderFilterBox');
     if (!holder) return;
     const metaMap = {
-      'SEMUA': { dot: '#0284c7', sub: 'Seluruh Platform' },
-      'ALLO BANK': { dot: '#f59e0b', sub: 'Platform Allo Bank' },
-      'KREDIVO': { dot: '#0284c7', sub: 'Platform Kredivo' },
-      'AKULAKU': { dot: '#ef4444', sub: 'Platform Akulaku' }
+      'SEMUA': { dot: '#0284c7' },
+      'ALLO BANK': { dot: '#f59e0b' },
+      'KREDIVO': { dot: '#0284c7' },
+      'AKULAKU': { dot: '#ef4444' }
     };
     const tabsHtml = DASH_FOLDER_PRODUCTS.map(prod => {
       const isAct = DASH_GLOBAL_PROD_FILTER === prod;
-      const m = metaMap[prod] || { dot: '#0284c7', sub: prod };
+      const m = metaMap[prod] || { dot: '#0284c7' };
       return '<button type="button" class="dash-folder-tab' + (isAct ? ' active' : '') + '" data-prod="' + esc(prod) + '" onclick="pilihProdukDashboardGlobal_(\'' + esc(prod) + '\')">' +
-        '<span class="folder-ear"></span>' +
-        '<span class="folder-dot" style="background:' + m.dot + ';color:' + m.dot + '"></span>' +
+        '<span class="folder-dot" style="background:' + m.dot + '"></span>' +
         '<span>' + esc(prod) + '</span>' +
       '</button>';
     }).join('');
 
-    const activeInfo = DASH_GLOBAL_PROD_FILTER === 'SEMUA'
-      ? 'Menampilkan gabungan seluruh platform pembayaran (ALLO BANK, KREDIVO, AKULAKU)'
-      : 'Menampilkan data khusus platform: ' + DASH_GLOBAL_PROD_FILTER;
-
     holder.innerHTML =
       '<div class="dash-folder-shell">' +
-        '<div class="dash-folder-header">' +
-          '<div class="dash-folder-title"><span>🗂️</span><span>Filter Platform Pembayaran</span></div>' +
-          '<div class="dash-folder-subtitle">Klik tab folder untuk memfilter seluruh kotak PAYMENT &amp; PRODUCTIVITY di bawah</div>' +
-        '</div>' +
         '<div class="dash-folder-tabs">' + tabsHtml + '</div>' +
-        '<div class="dash-folder-base">' +
-          '<div class="dash-folder-active-info">' +
-            '<span class="dash-folder-active-badge">FOLDER AKTIF: ' + esc(DASH_GLOBAL_PROD_FILTER) + '</span>' +
-            '<span>' + esc(activeInfo) + '</span>' +
-          '</div>' +
-        '</div>' +
       '</div>';
   }
 
@@ -10007,7 +9919,7 @@
 
     const yAxisHtml =
       '<div class="battery-yaxis-v">' +
-        '<div><span class="y-target-tag">100% Target</span><span class="y-val">' + rp(targetVal) + '</span></div>' +
+        '<div><span class="y-pct">100%</span><span class="y-val">' + rp(targetVal) + '</span></div>' +
         '<div><span class="y-pct">75%</span><span class="y-val">' + rp(Math.round(targetVal * 0.75)) + '</span></div>' +
         '<div><span class="y-pct">50%</span><span class="y-val">' + rp(Math.round(targetVal * 0.50)) + '</span></div>' +
         '<div><span class="y-pct">25%</span><span class="y-val">' + rp(Math.round(targetVal * 0.25)) + '</span></div>' +
@@ -10016,77 +9928,49 @@
 
     const gapSegHtml = clampGapH > 0
       ? ('<div class="seg-gap-v" style="height:' + clampGapH.toFixed(2) + '%">' +
-          (clampGapH >= 12
-            ? ('<span style="font-size:11px;font-weight:800;color:#64748b">Sisa: ' + rp(gapVal) + ' (' + gapPctRaw.toFixed(1) + '%)</span>')
+          (clampGapH >= 15
+            ? ('<span>' + gapPctRaw.toFixed(1) + '%</span>')
             : '') +
         '</div>')
       : '';
 
     const ptpSegHtml = clampPtpH > 0
-      ? ('<div class="seg-ptp-v ptp-pattern-v" style="height:' + clampPtpH.toFixed(2) + '%" title="Active PTP (Kolom BE): ' + esc(rp(ptpVal)) + '">' +
-          (clampPtpH >= 9
+      ? ('<div class="seg-ptp-v ptp-pattern-v" style="height:' + clampPtpH.toFixed(2) + '%" title="PTP: ' + esc(rp(ptpVal)) + '">' +
+          (clampPtpH >= 11
             ? ('<span class="bat-pill-pct" style="background:rgba(255,255,255,.92);color:#1d4ed8">+' + ptpPctRaw.toFixed(1) + '%</span>')
             : '') +
-          '<div class="bat-callout-v" style="top:50%;transform:translateY(-50%)">' +
-            '<span class="bat-callout-line" style="background:#3b82f6"></span>' +
-            '<div class="bat-callout-box" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8">' +
-              'PTP: ' + rp(ptpVal) + ' <span style="opacity:.8">(Est: ' + rp(totalProj) + ')</span>' +
-            '</div>' +
-          '</div>' +
         '</div>')
       : '';
 
     const realSegHtml =
-      '<div class="seg-real-v" style="height:' + clampRealH.toFixed(2) + '%;background:' + statusColor.hex + '" title="Real Payment (Kolom AZ): ' + esc(rp(realPay)) + '">' +
-        (clampRealH >= 10
-          ? ('<span class="bat-pill-pct" style="background:rgba(0,0,0,.22);color:#fff;border:1px solid rgba(255,255,255,.25)">' + realPctRaw.toFixed(1) + '%</span>')
+      '<div class="seg-real-v" style="height:' + clampRealH.toFixed(2) + '%;background:' + statusColor.hex + '" title="Real Payment: ' + esc(rp(realPay)) + '">' +
+        (clampRealH >= 11
+          ? ('<span class="bat-pill-pct" style="background:rgba(0,0,0,.22);color:#fff">' + realPctRaw.toFixed(1) + '%</span>')
           : '') +
-        '<div class="bat-callout-v" style="bottom:' + (clampRealH > 14 ? '32%' : '4px') + '">' +
-          '<span class="bat-callout-line" style="background:' + statusColor.hex + '"></span>' +
-          '<div class="bat-callout-box" style="background:' + statusColor.hex + ';color:#fff">' +
-            'REAL: ' + rp(realPay) + ' (' + realPctRaw.toFixed(1) + '%)' +
-          '</div>' +
-        '</div>' +
       '</div>';
 
     const kpiSideHtml =
       '<div class="bat-kpi-side">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-          '<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:' + statusColor.bgSoft + ';border:1px solid ' + statusColor.border + ';color:' + statusColor.textDark + ';font-size:12px;font-weight:800">' +
-            '<span style="width:10px;height:10px;border-radius:50%;background:' + statusColor.hex + ';display:inline-block"></span>' +
-            '<span>Status Baterai: ' + esc(statusColor.label) + ' — ' + esc(statusColor.desc) + '</span>' +
-          '</div>' +
-          '<span style="font-size:11px;font-weight:700;color:var(--muted)">Klik kartu ini untuk rincian baterai horizontal per PIC (DC &amp; FC) ➔</span>' +
-        '</div>' +
         '<div class="bat-kpi-grid">' +
           '<div class="bat-kpi-card">' +
-            '<div class="k-lbl"><span style="width:8px;height:8px;border-radius:50%;background:#0f172a;display:inline-block"></span>Target (0.50% × Kol. M)</div>' +
+            '<div class="k-lbl"><span style="width:9px;height:9px;border-radius:50%;background:#0f172a;display:inline-block"></span>Target</div>' +
             '<div class="k-val">' + rp(targetVal) + '</div>' +
-            '<div class="k-sub">100% Kapasitas Baterai</div>' +
+            '<div class="k-sub">100%</div>' +
           '</div>' +
           '<div class="bat-kpi-card" style="border-color:' + statusColor.border + ';background:' + statusColor.bgSoft + '">' +
-            '<div class="k-lbl" style="color:' + statusColor.textDark + '"><span style="width:8px;height:8px;border-radius:50%;background:' + statusColor.hex + ';display:inline-block"></span>Real Payment (Kol. AZ)</div>' +
+            '<div class="k-lbl" style="color:' + statusColor.textDark + '"><span style="width:9px;height:9px;border-radius:50%;background:' + statusColor.hex + ';display:inline-block"></span>Real Payment</div>' +
             '<div class="k-val" style="color:' + statusColor.textDark + '">' + rp(realPay) + '</div>' +
-            '<div class="k-sub" style="color:' + statusColor.textDark + ';font-weight:800">' + realPctRaw.toFixed(1) + '% dari Target</div>' +
+            '<div class="k-sub" style="color:' + statusColor.textDark + ';font-weight:800">' + realPctRaw.toFixed(1) + '%</div>' +
           '</div>' +
           '<div class="bat-kpi-card" style="border-color:#bfdbfe;background:#eff6ff">' +
-            '<div class="k-lbl" style="color:#1d4ed8"><span class="ptp-pattern-h" style="width:10px;height:10px;border-radius:2px;display:inline-block"></span>Active PTP (Kol. BE)</div>' +
+            '<div class="k-lbl" style="color:#1d4ed8"><span class="ptp-pattern-h" style="width:10px;height:10px;border-radius:2px;border:1px solid #2563eb;display:inline-block"></span>PTP</div>' +
             '<div class="k-val" style="color:#1d4ed8">' + rp(ptpVal) + '</div>' +
-            '<div class="k-sub" style="color:#2563eb;font-weight:700">+' + ptpPctRaw.toFixed(1) + '% Potensi Tambahan</div>' +
+            '<div class="k-sub" style="color:#2563eb;font-weight:800">+' + ptpPctRaw.toFixed(1) + '%</div>' +
           '</div>' +
           '<div class="bat-kpi-card">' +
-            '<div class="k-lbl">Proyeksi Landing (Real + PTP)</div>' +
-            '<div class="k-val" style="color:#0284c7">' + rp(totalProj) + ' (' + projPctRaw.toFixed(1) + '%)</div>' +
-            '<div class="k-sub">' + (gapVal > 0 ? ('Kurang ' + rp(gapVal) + ' menuju Target') : 'Tembus Target 100%!') + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="bat-legend-box">' +
-          '<div class="bat-legend-title">Aturan Warna Baterai (Real vs Target)</div>' +
-          '<div class="bat-legend-list">' +
-            '<div class="bat-legend-item"><span class="bat-legend-swatch" style="background:#dc2626"></span><span><b>Merah (&lt; 40%):</b> Kritis, perlu akselerasi segera</span></div>' +
-            '<div class="bat-legend-item"><span class="bat-legend-swatch" style="background:#f59e0b"></span><span><b>Oranye (40% – 79%):</b> Progres berjalan, jaga ritme</span></div>' +
-            '<div class="bat-legend-item"><span class="bat-legend-swatch" style="background:#10b981"></span><span><b>Hijau (≥ 80%):</b> Aman / mendekati &amp; tembus target</span></div>' +
-            '<div class="bat-legend-item"><span class="bat-legend-swatch ptp-pattern-h" style="border:1px solid #2563eb"></span><span><b>Arsir Biru:</b> PTP (baru janji, rawan broken)</span></div>' +
+            '<div class="k-lbl"><span style="width:9px;height:9px;border-radius:50%;background:#0284c7;display:inline-block"></span>Plan Payment (Real + PTP)</div>' +
+            '<div class="k-val" style="color:#0284c7">' + rp(totalProj) + '</div>' +
+            '<div class="k-sub">' + projPctRaw.toFixed(1) + '% • Sisa: ' + rp(gapVal) + '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -10095,7 +9979,6 @@
       '<div class="battery-chart-center">' +
         yAxisHtml +
         '<div class="battery-wrapper-v">' +
-          '<div class="battery-target-line-v"></div>' +
           '<div class="battery-nub-v" style="' + (isTargetReached ? 'background:#10b981;box-shadow:0 0 10px rgba(16,185,129,.45)' : '') + '"></div>' +
           '<div class="battery-casing-v">' +
             '<div class="battery-track-v">' +
@@ -10574,17 +10457,6 @@
       });
     });
 
-    const legendHeaderHtml =
-      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-size:11px;font-weight:700;color:#475569">' +
-        '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
-          '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#dc2626;display:inline-block"></span>Merah (&lt;40%): Kritis</span>' +
-          '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#f59e0b;display:inline-block"></span>Oranye (40%–79%): Progres</span>' +
-          '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#10b981;display:inline-block"></span>Hijau (≥80%): Aman</span>' +
-          '<span style="display:inline-flex;align-items:center;gap:5px"><span class="ptp-pattern-h" style="width:10px;height:10px;border-radius:3px;border:1px solid #2563eb;display:inline-block"></span>Arsir Biru: PTP</span>' +
-        '</div>' +
-        '<span style="color:#0284c7;font-weight:800">Jabatan: DC &amp; FC • Target = 0.50% × Kolom M</span>' +
-      '</div>';
-
     const areasHtml = Object.keys(byArea).sort().map(areaName => {
       const rows = byArea[areaName].sort((x, y) => {
         const pctX = x.target > 0 ? (x.real / x.target) : 0;
@@ -10595,7 +10467,6 @@
       const sumReal = rows.reduce((s, x) => s + x.real, 0);
       const sumPtp = rows.reduce((s, x) => s + x.ptp, 0);
       const sumTarget = rows.reduce((s, x) => s + x.target, 0);
-      const sumProj = sumReal + sumPtp;
       const areaPct = sumTarget > 0 ? ((sumReal / sumTarget) * 100) : 0;
 
       const cardsHtml = rows.map(pic => {
@@ -10619,7 +10490,7 @@
               '<span class="dcfc-jab-pill ' + jabCls + '">' + esc(pic.jabatan) + '</span>' +
             '</div>' +
             '<span class="pic-bat-badge" style="background:' + st.bgSoft + ';color:' + st.textDark + ';border:1px solid ' + st.border + '">' +
-              realPct.toFixed(1) + '% Real' +
+              realPct.toFixed(1) + '%' +
             '</span>' +
           '</div>' +
           '<div class="mini-battery-wrap">' +
@@ -10628,11 +10499,11 @@
                 '<div style="width:' + wReal.toFixed(2) + '%;background:' + st.hex + ';display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;transition:width .6s ease" title="Real Payment: ' + esc(rp(pic.real)) + ' (' + realPct.toFixed(1) + '%)">' +
                   (wReal >= 16 ? (realPct.toFixed(0) + '%') : '') +
                 '</div>' +
-                '<div class="ptp-pattern-h" style="width:' + wPtp.toFixed(2) + '%;border-left:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;transition:width .6s ease" title="Active PTP: ' + esc(rp(pic.ptp)) + ' (+' + ptpPct.toFixed(1) + '%)">' +
+                '<div class="ptp-pattern-h" style="width:' + wPtp.toFixed(2) + '%;border-left:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:#1d4ed8;font-size:9px;font-weight:800;transition:width .6s ease" title="PTP: ' + esc(rp(pic.ptp)) + ' (+' + ptpPct.toFixed(1) + '%)">' +
                   (wPtp >= 16 ? ('+' + ptpPct.toFixed(0) + '%') : '') +
                 '</div>' +
                 '<div style="width:' + wGap.toFixed(2) + '%;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#94a3b8;font-size:9px;font-weight:700">' +
-                  (wGap >= 25 ? ('Sisa ' + Math.max(0, 100 - projPct).toFixed(0) + '%') : '') +
+                  (wGap >= 25 ? (Math.max(0, 100 - projPct).toFixed(0) + '%') : '') +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -10640,7 +10511,7 @@
           '</div>' +
           '<div class="pic-bat-metrics">' +
             '<span>Real: <b style="color:' + st.textDark + '">' + rp(pic.real) + '</b></span>' +
-            '<span>+PTP: <b style="color:#2563eb">' + rp(pic.ptp) + '</b></span>' +
+            '<span>PTP: <b style="color:#2563eb">' + rp(pic.ptp) + '</b></span>' +
             '<span>Target: <b style="color:#0f172a">' + rp(pic.target) + '</b></span>' +
           '</div>' +
         '</div>';
@@ -10650,7 +10521,7 @@
         '<div class="pic-area-header">' +
           '<div class="pic-area-title">' +
             '<span>📍 AREA ' + esc(areaName) + '</span>' +
-            '<span class="pic-area-count">' + rows.length + ' PIC (DC/FC)</span>' +
+            '<span class="pic-area-count">' + rows.length + ' PIC</span>' +
           '</div>' +
           '<div style="font-size:12px;font-weight:800;color:#334155">' +
             'Real: <span style="color:#059669">' + rp(sumReal) + ' (' + areaPct.toFixed(1) + '%)</span> • ' +
@@ -10662,7 +10533,7 @@
       '</div>';
     }).join('');
 
-    $('planBody').innerHTML = legendHeaderHtml + areasHtml;
+    $('planBody').innerHTML = areasHtml;
   }
   function tutupPlan() { $('modalPlan').classList.remove('show'); }
 
@@ -19450,11 +19321,9 @@
           '<div class="dash-section-header">' +
             '<span class="sec-icon">💳</span>' +
             '<h2>PAYMENT</h2>' +
-            '<span class="sec-line"></span>' +
-            '<span class="sec-badge">5 Kotak Analisis Payment</span>' +
           '</div>' +
           '<div class="panel"><h3 class="pt">Payment per Produk</h3><div id="chartBox" class="placeholder">Memuat grafik pembayaran...</div></div>' +
-          '<div class="panel clickable" onclick="bukaPlan()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" id="barTitle" style="margin:0">Plan Payment : Rp ...</h3><span class="pic-badge">Baterai PIC (DC/FC) ➔</span></div><div id="barBox" class="placeholder">Memuat plan payment...</div></div>' +
+          '<div class="panel clickable" onclick="bukaPlan()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" id="barTitle" style="margin:0">Plan Payment : Rp ...</h3><span class="pic-badge">Detail ➔</span></div><div id="barBox" class="placeholder">Memuat plan payment...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="progPayTitle" style="margin:0">Progress Payment :</h3><span class="pic-badge" id="progPayBadge">Bulan Berjalan</span></div><div id="progressPaymentBox" class="placeholder">Memuat grafik progress payment...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" style="margin:0">Pencapaian per DC/FC</h3></div><div id="dcFcBox" class="placeholder">Memuat pencapaian per DC/FC...</div></div>' +
           '<div class="panel"><h3 class="pt">Diagram Pencapaian per Periode &amp; Produk</h3><div id="periodeChartBox" class="placeholder">Memuat diagram periode...</div></div>' +
@@ -19463,8 +19332,6 @@
           '<div class="dash-section-header productivity">' +
             '<span class="sec-icon">⚡</span>' +
             '<h2>PRODUCTIVITY</h2>' +
-            '<span class="sec-line"></span>' +
-            '<span class="sec-badge">2 Kotak Analisis Produktivitas</span>' +
           '</div>' +
           '<div class="panel clickable" onclick="bukaProd()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" style="margin:0">Produktivitas Penanganan</h3><span class="pic-badge">Detail ➔</span></div><div id="prodBox" class="placeholder">Memuat produktivitas...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="penangananHariTitle" style="margin:0">Penanganan per Hari per DC</h3><span class="pic-badge" id="penangananHariBadge">Bulan Ini</span></div><div id="penangananHariBox" class="placeholder">Memuat grafik penanganan harian...</div></div>' +
