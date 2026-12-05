@@ -3291,7 +3291,7 @@
     text-align: right;
   }
 
-  /* ---------- GRAFIK PERBANDINGAN 2 BULAN LALU & HISTORIS RESULT ---------- */
+  /* ---------- GRAFIK PERBANDINGAN 2 BULAN LALU (DIAGRAM GARIS AKUMULASI 3 PERIODE) & HISTORIS RESULT ---------- */
   .ph2-legend-bar {
     display: flex;
     align-items: center;
@@ -3306,7 +3306,7 @@
   .ph2-legend-items {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
     font-size: 12px;
     font-weight: 800;
@@ -3323,14 +3323,27 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
   .ph2-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 3px;
+    width: 12px;
+    height: 4px;
+    border-radius: 999px;
     display: inline-block;
     flex-shrink: 0;
+    position: relative;
   }
-  .ph2-dot.m2 { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); }
-  .ph2-dot.m1 { background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); }
+  .ph2-dot::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid #ffffff;
+  }
+  .ph2-dot.m2, .ph2-dot.m2::after { background: #f59e0b; }
+  .ph2-dot.m1, .ph2-dot.m1::after { background: #0284c7; }
+  .ph2-dot.m0, .ph2-dot.m0::after { background: #10b981; }
   .ph2-stage {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -3343,8 +3356,8 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-end;
-    height: 225px;
-    padding: 28px 6px 28px 2px;
+    height: 196px;
+    padding: 22px 6px 14px 2px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     font-weight: 700;
@@ -3352,111 +3365,60 @@
     user-select: none;
     border-right: 1.5px solid var(--line-strong);
   }
-  .ph2-plot {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    height: 225px;
-    padding: 28px 12px 0;
-    border-bottom: 2px solid var(--line-strong);
-    min-width: max-content;
-    background: linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px) 0 28px / 100% 42px repeat-y;
+  .ph2-line-canvas {
+    position: relative;
+    width: 1488px;
+    min-width: 1488px;
+    user-select: none;
   }
-  .ph2-day-col {
+  .ph2-svg {
+    display: block;
+    width: 1488px;
+    height: 196px;
+    border-bottom: 2px solid var(--line-strong);
+  }
+  .ph2-hit-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1488px;
+    height: 196px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    width: 46px;
-    min-width: 46px;
+    z-index: 4;
+  }
+  .ph2-hit-col {
+    width: 48px;
+    min-width: 48px;
     height: 100%;
     cursor: pointer;
-    user-select: none;
-    padding: 0 2px;
-    border-radius: 8px 8px 0 0;
     transition: background 0.15s ease;
   }
-  .ph2-day-col:hover {
+  .ph2-hit-col:hover {
     background: rgba(2, 132, 199, 0.06);
   }
-  .ph2-day-col.active {
-    background: rgba(245, 158, 11, 0.12);
+  .ph2-hit-col.active {
+    background: rgba(245, 158, 11, 0.11);
   }
-  .ph2-pair-area {
-    width: 100%;
-    height: 168px;
+  .ph2-xrow {
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 4px;
+    width: 1488px;
+    min-width: 1488px;
+    padding-top: 6px;
   }
-  .ph2-single-bar-wrap {
+  .ph2-xcell {
+    width: 48px;
+    min-width: 48px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
-    height: 100%;
-    flex: 1;
-    min-width: 18px;
-  }
-  .ph2-val-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 800;
-    line-height: 1.1;
-    padding: 1px 3px;
-    border-radius: 4px;
-    margin-bottom: 3px;
-    white-space: nowrap;
-  }
-  .ph2-val-tag.m2 {
-    color: #b45309;
-    background: #fef3c7;
-    border: 1px solid #fcd34d;
-  }
-  .ph2-val-tag.m1 {
-    color: #0369a1;
-    background: #e0f2fe;
-    border: 1px solid #7dd3fc;
-  }
-  .ph2-bar {
-    width: 16px;
-    border-radius: 4px 4px 0 0;
-    min-height: 4px;
-    background: #e2e8f0;
-    position: relative;
-    transition: all 0.2s ease;
-  }
-  .ph2-bar.m2.has-val {
-    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
-  }
-  .ph2-bar.m1.has-val {
-    background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
-  }
-  .ph2-point-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 2px solid #ffffff;
-    position: absolute;
-    top: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
-  }
-  .ph2-bar.m2.has-val .ph2-point-dot { background: #b45309; }
-  .ph2-bar.m1.has-val .ph2-point-dot { background: #0369a1; }
-  .ph2-day-col.active .ph2-bar.has-val {
-    outline: 2px solid #0f172a;
+    justify-content: center;
+    cursor: pointer;
   }
   .ph2-detail-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
     .ph2-detail-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -3477,9 +3439,10 @@
     gap: 8px;
     padding-bottom: 8px;
     border-bottom: 1px dashed var(--line-strong);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--dark);
+    flex-wrap: wrap;
   }
 
   /* ---------- TABEL HISTORIS RESULT ---------- */
@@ -10669,35 +10632,120 @@
     '</div>';
   }
 
-  // ---------- KOTAK 1 BARU: GRAFIK PERBANDINGAN PENANGANAN 2 BULAN LALU (PER TANGGAL & DETAIL PIC KOLOM G) ----------
+  // ---------- KOTAK 1 BARU: GRAFIK PERBANDINGAN PENANGANAN 2 BULAN LALU (DIAGRAM GARIS AKUMULASI 3 PERIODE & DETAIL PIC AKUMULASI KOLOM G) ----------
   let PENANGANAN_HIST2_HARI_SELECTED = 0;
+
+  function pastikanSeriesAkumulasi_(h2Series, fallbackPerM0, fallbackNamaM0, fallbackDaysM0) {
+    if (!h2Series || !Array.isArray(h2Series.days)) return h2Series;
+    const runState = {
+      m2: { cum: 0, nr: 0, vl: 0, pt: 0, picMap: {} },
+      m1: { cum: 0, nr: 0, vl: 0, pt: 0, picMap: {} },
+      m0: { cum: 0, nr: 0, vl: 0, pt: 0, picMap: {} }
+    };
+
+    const normSlot_ = (slotObj, slotKey, dNum) => {
+      const obj = slotObj || { day: dNum, dateStr: '', total: 0, dailyTotal: 0, noRespon: 0, valid: 0, ptp: 0, pics: [] };
+      // Jika sudah memiliki cumTotal & cumPics dari backend Kode.gs V4, gunakan langsung
+      if (typeof obj.cumTotal === 'number' && Array.isArray(obj.cumPics)) {
+        return obj;
+      }
+      const st = runState[slotKey];
+      const dailyVal = Number(obj.dailyTotal !== undefined ? obj.dailyTotal : obj.total) || 0;
+      st.cum += dailyVal;
+      st.nr += Number(obj.noRespon) || 0;
+      st.vl += Number(obj.valid) || 0;
+      st.pt += Number(obj.ptp) || 0;
+      const dailyPics = Array.isArray(obj.dailyPics || obj.pics) ? (obj.dailyPics || obj.pics) : [];
+      dailyPics.forEach(p => {
+        if (!st.picMap[p.pic]) st.picMap[p.pic] = { pic: p.pic, total: 0, noRespon: 0, valid: 0, ptp: 0 };
+        st.picMap[p.pic].total += Number(p.total) || 0;
+        st.picMap[p.pic].noRespon += Number(p.noRespon) || 0;
+        st.picMap[p.pic].valid += Number(p.valid) || 0;
+        st.picMap[p.pic].ptp += Number(p.ptp) || 0;
+      });
+      const cumPicsList = Object.keys(st.picMap).map(k => ({
+        pic: st.picMap[k].pic,
+        total: st.picMap[k].total,
+        noRespon: st.picMap[k].noRespon,
+        valid: st.picMap[k].valid,
+        ptp: st.picMap[k].ptp
+      })).sort((a, b) => (b.total - a.total) || a.pic.localeCompare(b.pic));
+
+      return {
+        day: dNum,
+        dateStr: obj.dateStr || '',
+        dailyTotal: dailyVal,
+        total: st.cum,
+        cumTotal: st.cum,
+        noRespon: st.nr,
+        valid: st.vl,
+        ptp: st.pt,
+        dailyPics: dailyPics,
+        pics: cumPicsList,
+        cumPics: cumPicsList
+      };
+    };
+
+    const nextDays = h2Series.days.map((dRow, idx) => {
+      const dNum = dRow.day || (idx + 1);
+      const fallbackD0 = Array.isArray(fallbackDaysM0) ? fallbackDaysM0[dNum - 1] : null;
+      return {
+        day: dNum,
+        m2: normSlot_(dRow.m2, 'm2', dNum),
+        m1: normSlot_(dRow.m1, 'm1', dNum),
+        m0: normSlot_(dRow.m0 || fallbackD0, 'm0', dNum)
+      };
+    });
+
+    const lastDay = nextDays[nextDays.length - 1] || {};
+    return Object.assign({}, h2Series, {
+      periodeM0: h2Series.periodeM0 || fallbackPerM0 || 'Bulan Ini',
+      namaBulanM0: h2Series.namaBulanM0 || fallbackNamaM0 || '',
+      totalM2: Number(h2Series.totalM2 !== undefined ? h2Series.totalM2 : (lastDay.m2 && lastDay.m2.total)) || 0,
+      totalM1: Number(h2Series.totalM1 !== undefined ? h2Series.totalM1 : (lastDay.m1 && lastDay.m1.total)) || 0,
+      totalM0: Number(h2Series.totalM0 !== undefined ? h2Series.totalM0 : (lastDay.m0 && lastDay.m0.total)) || 0,
+      days: nextDays
+    });
+  }
 
   function ambilHistoris2BulanTerfilter_(phRoot) {
     const h2Root = phRoot && phRoot.historis2Bulan ? phRoot.historis2Bulan : null;
     if (!h2Root) return null;
     const f = String(DASH_GLOBAL_PROD_FILTER || 'SEMUA').trim().toUpperCase();
-    if (!f || f === 'SEMUA' || !h2Root.byProduct) return h2Root;
+    const fallbackPerM0 = (phRoot && phRoot.periode) || (phRoot && phRoot.historisResult && Array.isArray(phRoot.historisResult.periodes) ? phRoot.historisResult.periodes[2] : '');
+    const fallbackNamaM0 = (phRoot && phRoot.namaBulan) || '';
+
+    if (!f || f === 'SEMUA' || !h2Root.byProduct) {
+      return pastikanSeriesAkumulasi_(h2Root, fallbackPerM0, fallbackNamaM0, phRoot && phRoot.days);
+    }
 
     const byProd = h2Root.byProduct || {};
-    if (byProd[f]) return byProd[f];
+    const phByProd = (phRoot && phRoot.byProduct) || {};
+    if (byProd[f]) {
+      return pastikanSeriesAkumulasi_(byProd[f], fallbackPerM0, fallbackNamaM0, phByProd[f] && phByProd[f].days);
+    }
 
     const matchKeys = Object.keys(byProd).filter(k => cocokFilterProdukDashboard_(k, f));
-    if (matchKeys.length === 1) return byProd[matchKeys[0]];
+    if (matchKeys.length === 1) {
+      const k0 = matchKeys[0];
+      return pastikanSeriesAkumulasi_(byProd[k0], fallbackPerM0, fallbackNamaM0, phByProd[k0] && phByProd[k0].days);
+    }
 
     if (matchKeys.length > 1) {
+      const normSubs = matchKeys.map(k =>
+        pastikanSeriesAkumulasi_(byProd[k], fallbackPerM0, fallbackNamaM0, phByProd[k] && phByProd[k].days)
+      );
       const mergedDays = [];
-      let totM2 = 0;
-      let totM1 = 0;
       const mergeDaySlot_ = (dayNum, slotKey) => {
-        let tot = 0, nr = 0, vl = 0, pt = 0, dateStr = '';
+        let tot = 0, dailyTot = 0, nr = 0, vl = 0, pt = 0, dateStr = '';
         const picMap = {};
-        matchKeys.forEach(k => {
-          const s = byProd[k];
+        normSubs.forEach(s => {
           const dRow = (s && Array.isArray(s.days)) ? s.days[dayNum - 1] : null;
           const obj = dRow && dRow[slotKey] ? dRow[slotKey] : null;
           if (!obj) return;
           if (obj.dateStr) dateStr = obj.dateStr;
           tot += Number(obj.total) || 0;
+          dailyTot += Number(obj.dailyTotal) || 0;
           nr += Number(obj.noRespon) || 0;
           vl += Number(obj.valid) || 0;
           pt += Number(obj.ptp) || 0;
@@ -10710,25 +10758,42 @@
           });
         });
         const picsList = Object.keys(picMap).map(k => picMap[k]).sort((a, b) => (b.total - a.total) || a.pic.localeCompare(b.pic));
-        return { day: dayNum, dateStr: dateStr, total: tot, noRespon: nr, valid: vl, ptp: pt, pics: picsList };
+        return {
+          day: dayNum,
+          dateStr: dateStr,
+          dailyTotal: dailyTot,
+          total: tot,
+          cumTotal: tot,
+          noRespon: nr,
+          valid: vl,
+          ptp: pt,
+          pics: picsList,
+          cumPics: picsList
+        };
       };
 
       for (let d = 1; d <= 31; d++) {
-        const m2Obj = mergeDaySlot_(d, 'm2');
-        const m1Obj = mergeDaySlot_(d, 'm1');
-        totM2 += m2Obj.total;
-        totM1 += m1Obj.total;
-        mergedDays.push({ day: d, m2: m2Obj, m1: m1Obj });
+        mergedDays.push({
+          day: d,
+          m2: mergeDaySlot_(d, 'm2'),
+          m1: mergeDaySlot_(d, 'm1'),
+          m0: mergeDaySlot_(d, 'm0')
+        });
       }
+      const lastMerged = mergedDays[30] || {};
       return {
         periodeM2: h2Root.periodeM2,
         periodeM1: h2Root.periodeM1,
+        periodeM0: h2Root.periodeM0 || fallbackPerM0,
         namaBulanM2: h2Root.namaBulanM2,
         namaBulanM1: h2Root.namaBulanM1,
+        namaBulanM0: h2Root.namaBulanM0 || fallbackNamaM0,
         daysInM2: h2Root.daysInM2,
         daysInM1: h2Root.daysInM1,
-        totalM2: totM2,
-        totalM1: totM1,
+        daysInM0: h2Root.daysInM0 || (phRoot && phRoot.daysInMonth) || 31,
+        totalM2: (lastMerged.m2 && lastMerged.m2.total) || 0,
+        totalM1: (lastMerged.m1 && lastMerged.m1.total) || 0,
+        totalM0: (lastMerged.m0 && lastMerged.m0.total) || 0,
         days: mergedDays
       };
     }
@@ -10738,19 +10803,24 @@
       const baseRow = (h2Root.days && h2Root.days[d - 1]) || {};
       emptyDays.push({
         day: d,
-        m2: { day: d, dateStr: (baseRow.m2 && baseRow.m2.dateStr) || '', total: 0, noRespon: 0, valid: 0, ptp: 0, pics: [] },
-        m1: { day: d, dateStr: (baseRow.m1 && baseRow.m1.dateStr) || '', total: 0, noRespon: 0, valid: 0, ptp: 0, pics: [] }
+        m2: { day: d, dateStr: (baseRow.m2 && baseRow.m2.dateStr) || '', dailyTotal: 0, total: 0, cumTotal: 0, noRespon: 0, valid: 0, ptp: 0, pics: [], cumPics: [] },
+        m1: { day: d, dateStr: (baseRow.m1 && baseRow.m1.dateStr) || '', dailyTotal: 0, total: 0, cumTotal: 0, noRespon: 0, valid: 0, ptp: 0, pics: [], cumPics: [] },
+        m0: { day: d, dateStr: (baseRow.m0 && baseRow.m0.dateStr) || '', dailyTotal: 0, total: 0, cumTotal: 0, noRespon: 0, valid: 0, ptp: 0, pics: [], cumPics: [] }
       });
     }
     return {
       periodeM2: h2Root.periodeM2,
       periodeM1: h2Root.periodeM1,
+      periodeM0: h2Root.periodeM0 || fallbackPerM0,
       namaBulanM2: h2Root.namaBulanM2,
       namaBulanM1: h2Root.namaBulanM1,
+      namaBulanM0: h2Root.namaBulanM0 || fallbackNamaM0,
       daysInM2: h2Root.daysInM2,
       daysInM1: h2Root.daysInM1,
+      daysInM0: h2Root.daysInM0 || 31,
       totalM2: 0,
       totalM1: 0,
+      totalM0: 0,
       days: emptyDays
     };
   }
@@ -10768,20 +10838,21 @@
     if (!box) return;
     const h2 = ambilHistoris2BulanTerfilter_(phRoot);
     if (!h2 || !Array.isArray(h2.days)) {
-      box.textContent = 'Belum ada data perbandingan 2 bulan lalu.';
+      box.textContent = 'Belum ada data perbandingan penanganan.';
       return;
     }
     if ($('penangananHist2Badge')) {
-      const perLabel = (h2.periodeM2 || '') + ' vs ' + (h2.periodeM1 || '');
+      const perLabel = (h2.periodeM2 || '') + ' vs ' + (h2.periodeM1 || '') + ' vs ' + (h2.periodeM0 || '');
       $('penangananHist2Badge').textContent = perLabel + (DASH_GLOBAL_PROD_FILTER !== 'SEMUA' ? (' • ' + DASH_GLOBAL_PROD_FILTER) : '');
     }
     box.className = '';
     box.innerHTML = gambarDiagramHistoris2Bulan_(h2);
   }
 
-  function renderPicCardHistoris2Bulan_(perKey, dayObj, accentColor) {
-    const pics = Array.isArray(dayObj && dayObj.pics) ? dayObj.pics : [];
-    const totDay = Number(dayObj && dayObj.total) || 0;
+  function renderPicCardHistoris2Bulan_(perKey, dayObj, accentColor, selectedDayNum) {
+    const pics = Array.isArray(dayObj && (dayObj.cumPics || dayObj.pics)) ? (dayObj.cumPics || dayObj.pics) : [];
+    const totCum = Number(dayObj && (dayObj.cumTotal !== undefined ? dayObj.cumTotal : dayObj.total)) || 0;
+    const dailyAdd = Number(dayObj && dayObj.dailyTotal) || 0;
     const maxPicTot = pics.reduce((m, p) => Math.max(m, Number(p.total) || 0), 0) || 1;
 
     const rowsHtml = pics.length > 0
@@ -10799,23 +10870,23 @@
             '<div class="ph-pic-name">' + esc(p.pic) + '</div>' +
             '<div style="width:100%">' +
               '<div class="ph-pic-track" style="width:' + rowWidthPct + '%">' +
-                (nr > 0 ? '<div class="ph-pic-seg no-respon" style="width:' + nrPct.toFixed(2) + '%" title="NO RESPON: ' + nr + '">' + nr + '</div>' : '') +
-                (vl > 0 ? '<div class="ph-pic-seg valid" style="width:' + vlPct.toFixed(2) + '%" title="VALID: ' + vl + '">' + vl + '</div>' : '') +
-                (pt > 0 ? '<div class="ph-pic-seg ptp" style="width:' + ptPct.toFixed(2) + '%" title="PTP: ' + pt + '">' + pt + '</div>' : '') +
+                (nr > 0 ? '<div class="ph-pic-seg no-respon" style="width:' + nrPct.toFixed(2) + '%" title="NO RESPON (Akumulasi): ' + nr + '">' + nr + '</div>' : '') +
+                (vl > 0 ? '<div class="ph-pic-seg valid" style="width:' + vlPct.toFixed(2) + '%" title="VALID (Akumulasi): ' + vl + '">' + vl + '</div>' : '') +
+                (pt > 0 ? '<div class="ph-pic-seg ptp" style="width:' + ptPct.toFixed(2) + '%" title="PTP (Akumulasi): ' + pt + '">' + pt + '</div>' : '') +
               '</div>' +
             '</div>' +
-            '<div class="ph-pic-total">' + tot + '</div>' +
+            '<div class="ph-pic-total">' + nf(tot) + '</div>' +
           '</div>';
         }).join('')
-      : '<div class="tg-empty" style="padding:10px">Tidak ada data penanganan pada tanggal ini.</div>';
+      : '<div class="tg-empty" style="padding:10px">Belum ada kunjungan s/d tanggal ' + selectedDayNum + '.</div>';
 
     return '<div class="ph2-period-card">' +
       '<div class="ph2-period-card-head">' +
         '<span style="display:inline-flex;align-items:center;gap:7px">' +
           '<span style="width:10px;height:10px;border-radius:3px;background:' + accentColor + ';display:inline-block"></span>' +
-          '<span>Periode ' + esc(perKey) + ' (' + esc((dayObj && dayObj.dateStr) || '-') + ')</span>' +
+          '<span>Periode ' + esc(perKey) + ' (Tgl 1 s/d ' + selectedDayNum + ')</span>' +
         '</span>' +
-        '<span class="pic-badge">Total: ' + nf(totDay) + '</span>' +
+        '<span class="pic-badge">Akumulasi: ' + nf(totCum) + (dailyAdd > 0 ? (' (+' + nf(dailyAdd) + ')') : '') + '</span>' +
       '</div>' +
       '<div class="ph-pic-list">' + rowsHtml + '</div>' +
     '</div>';
@@ -10824,15 +10895,18 @@
   function gambarDiagramHistoris2Bulan_(h2) {
     const days = Array.isArray(h2 && h2.days) ? h2.days : [];
     if (!days.length) {
-      return '<div class="tg-empty">Belum ada data historis 2 bulan lalu.</div>';
+      return '<div class="tg-empty">Belum ada data historis perbandingan.</div>';
     }
 
     const perM2 = h2.periodeM2 || 'M-2';
     const perM1 = h2.periodeM1 || 'M-1';
+    const perM0 = h2.periodeM0 || 'Bulan Ini';
+
     const maxCount = days.reduce((m, d) => {
       const c2 = Number(d && d.m2 && d.m2.total) || 0;
       const c1 = Number(d && d.m1 && d.m1.total) || 0;
-      return Math.max(m, c2, c1);
+      const c0 = Number(d && d.m0 && d.m0.total) || 0;
+      return Math.max(m, c2, c1, c0);
     }, 0);
     const scaleMax = maxCount > 0 ? maxCount : 1;
 
@@ -10845,42 +10919,95 @@
     ];
 
     const yAxisHtml =
-      '<div class="ph2-yaxis" title="Sumbu Y: Jumlah (Count) Penanganan">' +
+      '<div class="ph2-yaxis" title="Sumbu Y: Akumulasi Count Penanganan">' +
         yTicks.map(v => '<span>' + nf(v) + '</span>').join('') +
       '</div>';
 
-    const colsHtml = days.map(d => {
-      const cnt2 = Number(d && d.m2 && d.m2.total) || 0;
-      const cnt1 = Number(d && d.m1 && d.m1.total) || 0;
-      const hasVal2 = cnt2 > 0;
-      const hasVal1 = cnt1 > 0;
-      const hasAny = hasVal2 || hasVal1;
+    const colW = 48;
+    const svgW = days.length * colW;
+    const svgH = 196;
+    const topPad = 24;
+    const botPad = 14;
+    const plotH = svgH - topPad - botPad;
+
+    const getX = idx => (idx * colW) + (colW / 2);
+    const getY = val => Number((topPad + plotH - ((Math.max(0, Number(val) || 0) / scaleMax) * plotH)).toFixed(1));
+
+    const gridLinesSvg = [0, 0.25, 0.5, 0.75, 1].map(frac => {
+      const gy = (topPad + plotH - (frac * plotH)).toFixed(1);
+      return '<line x1="0" y1="' + gy + '" x2="' + svgW + '" y2="' + gy + '" stroke="rgba(148,163,184,0.22)" stroke-width="1" />';
+    }).join('');
+
+    let selectedGuideSvg = '';
+    if (PENANGANAN_HIST2_HARI_SELECTED >= 1 && PENANGANAN_HIST2_HARI_SELECTED <= days.length) {
+      const selIdx = PENANGANAN_HIST2_HARI_SELECTED - 1;
+      const sx = getX(selIdx);
+      selectedGuideSvg =
+        '<rect x="' + (selIdx * colW) + '" y="0" width="' + colW + '" height="' + svgH + '" fill="rgba(245,158,11,0.12)" />' +
+        '<line x1="' + sx + '" y1="0" x2="' + sx + '" y2="' + svgH + '" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3" />';
+    }
+
+    const buildLineAndPoints_ = (slotKey, strokeColor, fillDotColor, labelBg, labelColor, labelOffsetY) => {
+      const pts = [];
+      let circlesSvg = '';
+      let labelsSvg = '';
+
+      days.forEach((d, idx) => {
+        const obj = d[slotKey] || {};
+        const cumVal = Number(obj.total) || 0;
+        const dailyVal = Number(obj.dailyTotal) || 0;
+        const x = getX(idx);
+        const y = getY(cumVal);
+        pts.push(x + ',' + y);
+
+        const isSelected = PENANGANAN_HIST2_HARI_SELECTED === d.day;
+        const showDot = cumVal > 0 || isSelected;
+        if (showDot) {
+          const r = isSelected ? 5 : (dailyVal > 0 ? 4 : 2.8);
+          circlesSvg += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fillDotColor + '" stroke="#ffffff" stroke-width="1.8" />';
+        }
+
+        if ((dailyVal > 0 && cumVal > 0) || (isSelected && cumVal > 0)) {
+          const yM2 = getY(Number(d.m2 && d.m2.total) || 0);
+          const yM1 = getY(Number(d.m1 && d.m1.total) || 0);
+          const closeM2M1 = Math.abs(yM2 - yM1) < 12;
+          const lx = closeM2M1 ? (slotKey === 'm2' ? x - 7 : (slotKey === 'm1' ? x + 7 : x)) : x;
+          const ly = Math.max(11, Math.min(svgH - 4, y + labelOffsetY));
+          labelsSvg +=
+            '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="' + labelColor + '" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">' +
+              cumVal +
+            '</text>';
+        }
+      });
+
+      const polySvg = '<polyline fill="none" stroke="' + strokeColor + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '" />';
+      return polySvg + circlesSvg + labelsSvg;
+    };
+
+    const seriesM2Svg = buildLineAndPoints_('m2', '#f59e0b', '#d97706', '#fef3c7', '#b45309', -8);
+    const seriesM1Svg = buildLineAndPoints_('m1', '#0284c7', '#0369a1', '#e0f2fe', '#0369a1', -8);
+    const seriesM0Svg = buildLineAndPoints_('m0', '#10b981', '#059669', '#d1fae5', '#047857', 13);
+
+    const hitColsHtml = days.map(d => {
+      const c2 = Number(d.m2 && d.m2.total) || 0;
+      const c1 = Number(d.m1 && d.m1.total) || 0;
+      const c0 = Number(d.m0 && d.m0.total) || 0;
       const isAct = PENANGANAN_HIST2_HARI_SELECTED === d.day;
+      const tip = 'Akumulasi s/d Tanggal ' + d.day + ' • ' + perM2 + ': ' + nf(c2) + ' | ' + perM1 + ': ' + nf(c1) + ' | ' + perM0 + ': ' + nf(c0);
+      return '<div class="ph2-hit-col' + (isAct ? ' active' : '') + '" data-day="' + d.day + '" onclick="pilihHariHistoris2Bulan_(' + d.day + ')" title="' + esc(tip) + '"></div>';
+    }).join('');
 
-      const hPx2 = hasVal2 ? Math.max(10, Math.round((cnt2 / scaleMax) * 136)) : 4;
-      const hPx1 = hasVal1 ? Math.max(10, Math.round((cnt1 / scaleMax) * 136)) : 4;
-
-      const tag2 = hasVal2 ? ('<div class="ph2-val-tag m2">' + cnt2 + '</div>') : '';
-      const tag1 = hasVal1 ? ('<div class="ph2-val-tag m1">' + cnt1 + '</div>') : '';
-
-      const cls = 'ph2-day-col' + (hasAny ? ' has-val' : '') + (isAct ? ' active' : '');
-
-      return '<div class="' + cls + '" data-day="' + d.day + '" onclick="pilihHariHistoris2Bulan_(' + d.day + ')" title="Tanggal ' + d.day + ' • ' + esc(perM2) + ': ' + cnt2 + ' | ' + esc(perM1) + ': ' + cnt1 + '">' +
-        '<div class="ph2-pair-area">' +
-          '<div class="ph2-single-bar-wrap">' +
-            tag2 +
-            '<div class="ph2-bar m2' + (hasVal2 ? ' has-val' : '') + '" style="height:' + hPx2 + 'px">' +
-              (hasVal2 ? '<span class="ph2-point-dot"></span>' : '') +
-            '</div>' +
-          '</div>' +
-          '<div class="ph2-single-bar-wrap">' +
-            tag1 +
-            '<div class="ph2-bar m1' + (hasVal1 ? ' has-val' : '') + '" style="height:' + hPx1 + 'px">' +
-              (hasVal1 ? '<span class="ph2-point-dot"></span>' : '') +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ph-xlab' + (isAct ? ' active' : '') + '" style="' + (isAct ? 'background:#f59e0b;color:#fff;font-weight:800' : (hasAny ? 'background:#e0f2fe;color:#0369a1;font-weight:800' : '')) + '">' + d.day + '</div>' +
+    const xRowHtml = days.map(d => {
+      const d2 = Number(d.m2 && d.m2.dailyTotal) || 0;
+      const d1 = Number(d.m1 && d.m1.dailyTotal) || 0;
+      const d0 = Number(d.m0 && d.m0.dailyTotal) || 0;
+      const hasAny = (d2 + d1 + d0) > 0;
+      const isAct = PENANGANAN_HIST2_HARI_SELECTED === d.day;
+      const styleX = isAct
+        ? 'background:#f59e0b;color:#fff;font-weight:800'
+        : (hasAny ? 'background:#e0f2fe;color:#0369a1;font-weight:800' : '');
+      return '<div class="ph2-xcell" onclick="pilihHariHistoris2Bulan_(' + d.day + ')">' +
+        '<div class="ph-xlab' + (isAct ? ' active' : '') + '" style="' + styleX + '">' + d.day + '</div>' +
       '</div>';
     }).join('');
 
@@ -10888,11 +11015,13 @@
     if (PENANGANAN_HIST2_HARI_SELECTED > 0) {
       const selObj = days.find(d => d.day === PENANGANAN_HIST2_HARI_SELECTED);
       if (selObj) {
-        const totCombined = (Number(selObj.m2 && selObj.m2.total) || 0) + (Number(selObj.m1 && selObj.m1.total) || 0);
+        const totCum3 = (Number(selObj.m2 && selObj.m2.total) || 0) +
+                        (Number(selObj.m1 && selObj.m1.total) || 0) +
+                        (Number(selObj.m0 && selObj.m0.total) || 0);
         detailPicHtml =
           '<div class="ph-pic-box">' +
             '<div class="ph-pic-head">' +
-              '<div style="font-size:13px;font-weight:800;color:var(--dark)">Detail Penanganan per PIC (Kolom G) • Tanggal Sumbu X: ' + selObj.day + ' (Total 2 Bulan: ' + nf(totCombined) + ')</div>' +
+              '<div style="font-size:13px;font-weight:800;color:var(--dark)">Detail Akumulasi Kunjungan per PIC (Kolom G) • Tanggal 1 s/d Tanggal ' + selObj.day + ' (Total Akumulasi 3 Periode: ' + nf(totCum3) + ')</div>' +
               '<div class="ph-pic-legend">' +
                 '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#ef4444;display:inline-block"></span>NO RESPON</span>' +
                 '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#eab308;display:inline-block"></span>VALID</span>' +
@@ -10900,8 +11029,9 @@
               '</div>' +
             '</div>' +
             '<div class="ph2-detail-grid">' +
-              renderPicCardHistoris2Bulan_(perM2, selObj.m2, '#f59e0b') +
-              renderPicCardHistoris2Bulan_(perM1, selObj.m1, '#0284c7') +
+              renderPicCardHistoris2Bulan_(perM2, selObj.m2, '#f59e0b', selObj.day) +
+              renderPicCardHistoris2Bulan_(perM1, selObj.m1, '#0284c7', selObj.day) +
+              renderPicCardHistoris2Bulan_(perM0, selObj.m0, '#10b981', selObj.day) +
             '</div>' +
           '</div>';
       }
@@ -10912,13 +11042,24 @@
         '<div class="ph2-legend-items">' +
           '<span class="ph2-legend-chip"><span class="ph2-dot m2"></span><span>Periode ' + esc(perM2) + ' : <b>' + nf(h2.totalM2 || 0) + '</b></span></span>' +
           '<span class="ph2-legend-chip"><span class="ph2-dot m1"></span><span>Periode ' + esc(perM1) + ' : <b>' + nf(h2.totalM1 || 0) + '</b></span></span>' +
+          '<span class="ph2-legend-chip"><span class="ph2-dot m0"></span><span>Periode ' + esc(perM0) + ' : <b>' + nf(h2.totalM0 || 0) + '</b></span></span>' +
         '</div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:var(--muted)">Klik titik tanggal (Sumbu X) untuk detail data per PIC (Kolom G)</div>' +
+        '<div style="font-size:11.5px;font-weight:700;color:var(--muted)">Diagram Garis Akumulasi • Klik tanggal (Sumbu X) untuk detail seluruh kunjungan s/d tanggal tersebut</div>' +
       '</div>' +
       '<div class="ph2-stage">' +
         yAxisHtml +
         '<div class="ph-scroll">' +
-          '<div class="ph2-plot">' + colsHtml + '</div>' +
+          '<div class="ph2-line-canvas">' +
+            '<svg class="ph2-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" width="' + svgW + '" height="' + svgH + '">' +
+              gridLinesSvg +
+              selectedGuideSvg +
+              seriesM2Svg +
+              seriesM1Svg +
+              seriesM0Svg +
+            '</svg>' +
+            '<div class="ph2-hit-overlay">' + hitColsHtml + '</div>' +
+            '<div class="ph2-xrow">' + xRowHtml + '</div>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       detailPicHtml +
