@@ -1485,12 +1485,26 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 14px;
     text-align: right;
     flex-shrink: 0;
   }
+  .tg-metrics-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+  }
   .tg-os-wrap { text-align: right; }
-  .tg-os-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .tg-metric-item {
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+  .tg-metric-item:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+  .tg-os-lbl { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
   .tg-os-val {
     font-size: 15px;
     font-weight: 800;
@@ -1498,6 +1512,14 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     font-family: 'JetBrains Mono', monospace;
+  }
+  .tg-os-val.tg-lpa-val {
+    color: #059669;
+    font-size: 13.5px;
+  }
+  .tg-os-val.tg-lpd-val {
+    color: #334155;
+    font-size: 13.5px;
   }
   .btn-kartu-tagihan {
     padding: 8px 13px;
@@ -4112,13 +4134,27 @@
     .tg-item { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; }
     .tg-right {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       border-top: 1px dashed var(--line);
       padding-top: 10px;
       text-align: left;
     }
+    .tg-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
     .tg-os-wrap { text-align: left; }
+    .tg-metric-item {
+      padding-left: 8px;
+    }
+    .tg-metric-item:first-child {
+      padding-left: 0;
+    }
     #modalKartuTagihan { padding: 0 !important; }
     #modalKartuTagihan .mbox {
       width: 100vw !important;
@@ -10697,10 +10733,18 @@
       };
     });
 
+    let lastActiveDayM0 = Number(h2Series.lastActiveDayM0) || 0;
+    nextDays.forEach(dRow => {
+      if ((Number(dRow.m0 && dRow.m0.dailyTotal) || 0) > 0 && dRow.day > lastActiveDayM0) {
+        lastActiveDayM0 = dRow.day;
+      }
+    });
+
     const lastDay = nextDays[nextDays.length - 1] || {};
     return Object.assign({}, h2Series, {
       periodeM0: h2Series.periodeM0 || fallbackPerM0 || 'Bulan Ini',
       namaBulanM0: h2Series.namaBulanM0 || fallbackNamaM0 || '',
+      lastActiveDayM0: lastActiveDayM0,
       totalM2: Number(h2Series.totalM2 !== undefined ? h2Series.totalM2 : (lastDay.m2 && lastDay.m2.total)) || 0,
       totalM1: Number(h2Series.totalM1 !== undefined ? h2Series.totalM1 : (lastDay.m1 && lastDay.m1.total)) || 0,
       totalM0: Number(h2Series.totalM0 !== undefined ? h2Series.totalM0 : (lastDay.m0 && lastDay.m0.total)) || 0,
@@ -10772,12 +10816,17 @@
         };
       };
 
+      let mergedLastActiveM0 = 0;
       for (let d = 1; d <= 31; d++) {
+        const m0Slot = mergeDaySlot_(d, 'm0');
+        if ((Number(m0Slot.dailyTotal) || 0) > 0) {
+          mergedLastActiveM0 = d;
+        }
         mergedDays.push({
           day: d,
           m2: mergeDaySlot_(d, 'm2'),
           m1: mergeDaySlot_(d, 'm1'),
-          m0: mergeDaySlot_(d, 'm0')
+          m0: m0Slot
         });
       }
       const lastMerged = mergedDays[30] || {};
@@ -10791,6 +10840,7 @@
         daysInM2: h2Root.daysInM2,
         daysInM1: h2Root.daysInM1,
         daysInM0: h2Root.daysInM0 || (phRoot && phRoot.daysInMonth) || 31,
+        lastActiveDayM0: mergedLastActiveM0,
         totalM2: (lastMerged.m2 && lastMerged.m2.total) || 0,
         totalM1: (lastMerged.m1 && lastMerged.m1.total) || 0,
         totalM0: (lastMerged.m0 && lastMerged.m0.total) || 0,
@@ -10947,12 +10997,35 @@
         '<line x1="' + sx + '" y1="0" x2="' + sx + '" y2="' + svgH + '" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3" />';
     }
 
+    // Khusus untuk grafik Bulan Ini (m0): tampilkan hanya sampai tanggal terakhir yang memiliki data (dailyTotal > 0)
+    let lastActiveDayM0 = Number(h2 && h2.lastActiveDayM0) || 0;
+    days.forEach(d => {
+      const daily0 = Number(d && d.m0 && d.m0.dailyTotal) || 0;
+      if (daily0 > 0 && d.day > lastActiveDayM0) {
+        lastActiveDayM0 = d.day;
+      }
+    });
+    if (lastActiveDayM0 === 0) {
+      let prevTot0 = 0;
+      days.forEach(d => {
+        const curTot0 = Number(d && d.m0 && d.m0.total) || 0;
+        if (curTot0 > prevTot0 && d.day > lastActiveDayM0) {
+          lastActiveDayM0 = d.day;
+        }
+        prevTot0 = curTot0;
+      });
+    }
+
     const buildLineAndPoints_ = (slotKey, strokeColor, fillDotColor, labelBg, labelColor, labelOffsetY) => {
       const pts = [];
       let circlesSvg = '';
       let labelsSvg = '';
 
       days.forEach((d, idx) => {
+        // Untuk grafik Bulan Ini (m0), hentikan garis & titik tepat di tanggal terakhir yang memiliki data
+        if (slotKey === 'm0' && (lastActiveDayM0 <= 0 || d.day > lastActiveDayM0)) {
+          return;
+        }
         const obj = d[slotKey] || {};
         const cumVal = Number(obj.total) || 0;
         const dailyVal = Number(obj.dailyTotal) || 0;
@@ -10980,7 +11053,9 @@
         }
       });
 
-      const polySvg = '<polyline fill="none" stroke="' + strokeColor + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '" />';
+      const polySvg = pts.length > 0
+        ? '<polyline fill="none" stroke="' + strokeColor + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '" />'
+        : '';
       return polySvg + circlesSvg + labelsSvg;
     };
 
@@ -10993,7 +11068,8 @@
       const c1 = Number(d.m1 && d.m1.total) || 0;
       const c0 = Number(d.m0 && d.m0.total) || 0;
       const isAct = PENANGANAN_HIST2_HARI_SELECTED === d.day;
-      const tip = 'Akumulasi s/d Tanggal ' + d.day + ' • ' + perM2 + ': ' + nf(c2) + ' | ' + perM1 + ': ' + nf(c1) + ' | ' + perM0 + ': ' + nf(c0);
+      const m0TipText = (lastActiveDayM0 > 0 && d.day <= lastActiveDayM0) ? nf(c0) : '-';
+      const tip = 'Akumulasi s/d Tanggal ' + d.day + ' • ' + perM2 + ': ' + nf(c2) + ' | ' + perM1 + ': ' + nf(c1) + ' | ' + perM0 + ': ' + m0TipText;
       return '<div class="ph2-hit-col' + (isAct ? ' active' : '') + '" data-day="' + d.day + '" onclick="pilihHariHistoris2Bulan_(' + d.day + ')" title="' + esc(tip) + '"></div>';
     }).join('');
 
@@ -13235,6 +13311,9 @@
     box.innerHTML = list.map(t => {
       const clsRes = t.result === 'BELUM DIKERJAKAN' ? 'res-belum' : 'res';
       const isWaAktif = Boolean(t.waAktif);
+      const lpaVal = rp(t.lastPayment !== undefined ? t.lastPayment : (t.lpa || 0));
+      const rawLpd = String(t.lastPaymentDate || t.lpd || '').trim();
+      const lpdVal = (rawLpd && rawLpd !== '0') ? rawLpd : '-';
       return '<div class="tg-item" onclick="bukaDetailNasabah(' + t._idx + ')">' +
         '<div class="tg-left">' +
           '<div class="tid-row">' +
@@ -13257,9 +13336,19 @@
           '</div>' +
         '</div>' +
         '<div class="tg-right">' +
-          '<div class="tg-os-wrap">' +
-            '<div class="tg-os-lbl">Total Tagihan</div>' +
-            '<div class="tg-os-val">' + rp(t.os || 0) + '</div>' +
+          '<div class="tg-metrics-row">' +
+            '<div class="tg-os-wrap tg-metric-item">' +
+              '<div class="tg-os-lbl">LPA</div>' +
+              '<div class="tg-os-val tg-lpa-val">' + esc(lpaVal) + '</div>' +
+            '</div>' +
+            '<div class="tg-os-wrap tg-metric-item">' +
+              '<div class="tg-os-lbl">LPD</div>' +
+              '<div class="tg-os-val tg-lpd-val">' + esc(lpdVal) + '</div>' +
+            '</div>' +
+            '<div class="tg-os-wrap tg-metric-item">' +
+              '<div class="tg-os-lbl">TOTAL TAGIHAN</div>' +
+              '<div class="tg-os-val">' + rp(t.os || 0) + '</div>' +
+            '</div>' +
           '</div>' +
           '<button type="button" class="btn-kartu-tagihan" onclick="event.stopPropagation();bukaKartuTagihan(' + t._idx + ')">Kartu Tagihan</button>' +
         '</div>' +
