@@ -3291,6 +3291,267 @@
     text-align: right;
   }
 
+  /* ---------- GRAFIK PERBANDINGAN 2 BULAN LALU & HISTORIS RESULT ---------- */
+  .ph2-legend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .ph2-legend-items {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+  .ph2-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .ph2-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .ph2-dot.m2 { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); }
+  .ph2-dot.m1 { background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); }
+  .ph2-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
+    width: 100%;
+  }
+  .ph2-yaxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 225px;
+    padding: 28px 6px 28px 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    user-select: none;
+    border-right: 1.5px solid var(--line-strong);
+  }
+  .ph2-plot {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 225px;
+    padding: 28px 12px 0;
+    border-bottom: 2px solid var(--line-strong);
+    min-width: max-content;
+    background: linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px) 0 28px / 100% 42px repeat-y;
+  }
+  .ph2-day-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 46px;
+    min-width: 46px;
+    height: 100%;
+    cursor: pointer;
+    user-select: none;
+    padding: 0 2px;
+    border-radius: 8px 8px 0 0;
+    transition: background 0.15s ease;
+  }
+  .ph2-day-col:hover {
+    background: rgba(2, 132, 199, 0.06);
+  }
+  .ph2-day-col.active {
+    background: rgba(245, 158, 11, 0.12);
+  }
+  .ph2-pair-area {
+    width: 100%;
+    height: 168px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+  }
+  .ph2-single-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    flex: 1;
+    min-width: 18px;
+  }
+  .ph2-val-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 1px 3px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+  .ph2-val-tag.m2 {
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+  }
+  .ph2-val-tag.m1 {
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+  }
+  .ph2-bar {
+    width: 16px;
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    background: #e2e8f0;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .ph2-bar.m2.has-val {
+    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+  }
+  .ph2-bar.m1.has-val {
+    background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+  }
+  .ph2-point-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  }
+  .ph2-bar.m2.has-val .ph2-point-dot { background: #b45309; }
+  .ph2-bar.m1.has-val .ph2-point-dot { background: #0369a1; }
+  .ph2-day-col.active .ph2-bar.has-val {
+    outline: 2px solid #0f172a;
+  }
+  .ph2-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .ph2-detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ph2-period-card {
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ph2-period-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line-strong);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  /* ---------- TABEL HISTORIS RESULT ---------- */
+  .hres-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .hres-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .hres-table th,
+  .hres-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .hres-table th {
+    background: #f1f5f9;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 2px solid var(--line-strong);
+  }
+  .hres-table th.num,
+  .hres-table td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+  }
+  .hres-table th.col-cur,
+  .hres-table td.col-cur {
+    background: #f0f9ff;
+    color: #0369a1;
+  }
+  .hres-table th.col-cur {
+    background: #e0f2fe;
+    border-bottom-color: #38bdf8;
+  }
+  .hres-table tr:last-child td {
+    border-bottom: none;
+  }
+  .hres-table tr.hres-total-row td {
+    background: #f8fafc;
+    font-weight: 900;
+    border-top: 2px solid var(--line-strong);
+    color: var(--dark);
+  }
+  .hres-table tr.hres-total-row td.col-cur {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .hres-res-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+  .hres-res-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
   .dcfc-chart-panel {
     background: #f8fafc;
     border: 1px solid var(--line);
@@ -10306,14 +10567,18 @@
 
   function terapkanPenangananHarianKeDom_(ph) {
     const phBox = $('penangananHariBox');
-    if (!phBox || !ph || !Array.isArray(ph.days)) return;
+    if (!ph || !Array.isArray(ph.days)) return;
     PENANGANAN_HARIAN_RAW = ph;
-    const activePh = ambilPenangananHarianTerfilter_(ph) || ph;
-    if ($('penangananHariBadge') && ph.namaBulan) {
-      $('penangananHariBadge').textContent = ph.namaBulan + (DASH_GLOBAL_PROD_FILTER !== 'SEMUA' ? (' • ' + DASH_GLOBAL_PROD_FILTER) : '');
+    if (phBox) {
+      const activePh = ambilPenangananHarianTerfilter_(ph) || ph;
+      if ($('penangananHariBadge') && ph.namaBulan) {
+        $('penangananHariBadge').textContent = ph.namaBulan + (DASH_GLOBAL_PROD_FILTER !== 'SEMUA' ? (' • ' + DASH_GLOBAL_PROD_FILTER) : '');
+      }
+      phBox.className = '';
+      phBox.innerHTML = gambarDiagramPenangananHarian_(activePh);
     }
-    phBox.className = '';
-    phBox.innerHTML = gambarDiagramPenangananHarian_(activePh);
+    terapkanPenangananHist2BulanKeDom_(ph);
+    terapkanHistorisResultKeDom_(ph);
   }
 
   function pilihHariPenanganan_(dayNum) {
@@ -10401,6 +10666,384 @@
         '<div class="ph-plot">' + colsHtml + '</div>' +
       '</div>' +
       detailPicHtml +
+    '</div>';
+  }
+
+  // ---------- KOTAK 1 BARU: GRAFIK PERBANDINGAN PENANGANAN 2 BULAN LALU (PER TANGGAL & DETAIL PIC KOLOM G) ----------
+  let PENANGANAN_HIST2_HARI_SELECTED = 0;
+
+  function ambilHistoris2BulanTerfilter_(phRoot) {
+    const h2Root = phRoot && phRoot.historis2Bulan ? phRoot.historis2Bulan : null;
+    if (!h2Root) return null;
+    const f = String(DASH_GLOBAL_PROD_FILTER || 'SEMUA').trim().toUpperCase();
+    if (!f || f === 'SEMUA' || !h2Root.byProduct) return h2Root;
+
+    const byProd = h2Root.byProduct || {};
+    if (byProd[f]) return byProd[f];
+
+    const matchKeys = Object.keys(byProd).filter(k => cocokFilterProdukDashboard_(k, f));
+    if (matchKeys.length === 1) return byProd[matchKeys[0]];
+
+    if (matchKeys.length > 1) {
+      const mergedDays = [];
+      let totM2 = 0;
+      let totM1 = 0;
+      const mergeDaySlot_ = (dayNum, slotKey) => {
+        let tot = 0, nr = 0, vl = 0, pt = 0, dateStr = '';
+        const picMap = {};
+        matchKeys.forEach(k => {
+          const s = byProd[k];
+          const dRow = (s && Array.isArray(s.days)) ? s.days[dayNum - 1] : null;
+          const obj = dRow && dRow[slotKey] ? dRow[slotKey] : null;
+          if (!obj) return;
+          if (obj.dateStr) dateStr = obj.dateStr;
+          tot += Number(obj.total) || 0;
+          nr += Number(obj.noRespon) || 0;
+          vl += Number(obj.valid) || 0;
+          pt += Number(obj.ptp) || 0;
+          (obj.pics || []).forEach(p => {
+            if (!picMap[p.pic]) picMap[p.pic] = { pic: p.pic, total: 0, noRespon: 0, valid: 0, ptp: 0 };
+            picMap[p.pic].total += Number(p.total) || 0;
+            picMap[p.pic].noRespon += Number(p.noRespon) || 0;
+            picMap[p.pic].valid += Number(p.valid) || 0;
+            picMap[p.pic].ptp += Number(p.ptp) || 0;
+          });
+        });
+        const picsList = Object.keys(picMap).map(k => picMap[k]).sort((a, b) => (b.total - a.total) || a.pic.localeCompare(b.pic));
+        return { day: dayNum, dateStr: dateStr, total: tot, noRespon: nr, valid: vl, ptp: pt, pics: picsList };
+      };
+
+      for (let d = 1; d <= 31; d++) {
+        const m2Obj = mergeDaySlot_(d, 'm2');
+        const m1Obj = mergeDaySlot_(d, 'm1');
+        totM2 += m2Obj.total;
+        totM1 += m1Obj.total;
+        mergedDays.push({ day: d, m2: m2Obj, m1: m1Obj });
+      }
+      return {
+        periodeM2: h2Root.periodeM2,
+        periodeM1: h2Root.periodeM1,
+        namaBulanM2: h2Root.namaBulanM2,
+        namaBulanM1: h2Root.namaBulanM1,
+        daysInM2: h2Root.daysInM2,
+        daysInM1: h2Root.daysInM1,
+        totalM2: totM2,
+        totalM1: totM1,
+        days: mergedDays
+      };
+    }
+
+    const emptyDays = [];
+    for (let d = 1; d <= 31; d++) {
+      const baseRow = (h2Root.days && h2Root.days[d - 1]) || {};
+      emptyDays.push({
+        day: d,
+        m2: { day: d, dateStr: (baseRow.m2 && baseRow.m2.dateStr) || '', total: 0, noRespon: 0, valid: 0, ptp: 0, pics: [] },
+        m1: { day: d, dateStr: (baseRow.m1 && baseRow.m1.dateStr) || '', total: 0, noRespon: 0, valid: 0, ptp: 0, pics: [] }
+      });
+    }
+    return {
+      periodeM2: h2Root.periodeM2,
+      periodeM1: h2Root.periodeM1,
+      namaBulanM2: h2Root.namaBulanM2,
+      namaBulanM1: h2Root.namaBulanM1,
+      daysInM2: h2Root.daysInM2,
+      daysInM1: h2Root.daysInM1,
+      totalM2: 0,
+      totalM1: 0,
+      days: emptyDays
+    };
+  }
+
+  function pilihHariHistoris2Bulan_(dayNum) {
+    const d = Number(dayNum) || 0;
+    PENANGANAN_HIST2_HARI_SELECTED = (PENANGANAN_HIST2_HARI_SELECTED === d) ? 0 : d;
+    if (PENANGANAN_HARIAN_RAW) {
+      terapkanPenangananHist2BulanKeDom_(PENANGANAN_HARIAN_RAW);
+    }
+  }
+
+  function terapkanPenangananHist2BulanKeDom_(phRoot) {
+    const box = $('penangananHist2Box');
+    if (!box) return;
+    const h2 = ambilHistoris2BulanTerfilter_(phRoot);
+    if (!h2 || !Array.isArray(h2.days)) {
+      box.textContent = 'Belum ada data perbandingan 2 bulan lalu.';
+      return;
+    }
+    if ($('penangananHist2Badge')) {
+      const perLabel = (h2.periodeM2 || '') + ' vs ' + (h2.periodeM1 || '');
+      $('penangananHist2Badge').textContent = perLabel + (DASH_GLOBAL_PROD_FILTER !== 'SEMUA' ? (' • ' + DASH_GLOBAL_PROD_FILTER) : '');
+    }
+    box.className = '';
+    box.innerHTML = gambarDiagramHistoris2Bulan_(h2);
+  }
+
+  function renderPicCardHistoris2Bulan_(perKey, dayObj, accentColor) {
+    const pics = Array.isArray(dayObj && dayObj.pics) ? dayObj.pics : [];
+    const totDay = Number(dayObj && dayObj.total) || 0;
+    const maxPicTot = pics.reduce((m, p) => Math.max(m, Number(p.total) || 0), 0) || 1;
+
+    const rowsHtml = pics.length > 0
+      ? pics.map(p => {
+          const tot = Number(p.total) || 0;
+          const nr = Number(p.noRespon) || 0;
+          const vl = Number(p.valid) || 0;
+          const pt = Number(p.ptp) || 0;
+          const rowWidthPct = Math.max(18, Math.round((tot / maxPicTot) * 100));
+          const nrPct = tot > 0 ? ((nr / tot) * 100) : 0;
+          const vlPct = tot > 0 ? ((vl / tot) * 100) : 0;
+          const ptPct = tot > 0 ? ((pt / tot) * 100) : 0;
+
+          return '<div class="ph-pic-row">' +
+            '<div class="ph-pic-name">' + esc(p.pic) + '</div>' +
+            '<div style="width:100%">' +
+              '<div class="ph-pic-track" style="width:' + rowWidthPct + '%">' +
+                (nr > 0 ? '<div class="ph-pic-seg no-respon" style="width:' + nrPct.toFixed(2) + '%" title="NO RESPON: ' + nr + '">' + nr + '</div>' : '') +
+                (vl > 0 ? '<div class="ph-pic-seg valid" style="width:' + vlPct.toFixed(2) + '%" title="VALID: ' + vl + '">' + vl + '</div>' : '') +
+                (pt > 0 ? '<div class="ph-pic-seg ptp" style="width:' + ptPct.toFixed(2) + '%" title="PTP: ' + pt + '">' + pt + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="ph-pic-total">' + tot + '</div>' +
+          '</div>';
+        }).join('')
+      : '<div class="tg-empty" style="padding:10px">Tidak ada data penanganan pada tanggal ini.</div>';
+
+    return '<div class="ph2-period-card">' +
+      '<div class="ph2-period-card-head">' +
+        '<span style="display:inline-flex;align-items:center;gap:7px">' +
+          '<span style="width:10px;height:10px;border-radius:3px;background:' + accentColor + ';display:inline-block"></span>' +
+          '<span>Periode ' + esc(perKey) + ' (' + esc((dayObj && dayObj.dateStr) || '-') + ')</span>' +
+        '</span>' +
+        '<span class="pic-badge">Total: ' + nf(totDay) + '</span>' +
+      '</div>' +
+      '<div class="ph-pic-list">' + rowsHtml + '</div>' +
+    '</div>';
+  }
+
+  function gambarDiagramHistoris2Bulan_(h2) {
+    const days = Array.isArray(h2 && h2.days) ? h2.days : [];
+    if (!days.length) {
+      return '<div class="tg-empty">Belum ada data historis 2 bulan lalu.</div>';
+    }
+
+    const perM2 = h2.periodeM2 || 'M-2';
+    const perM1 = h2.periodeM1 || 'M-1';
+    const maxCount = days.reduce((m, d) => {
+      const c2 = Number(d && d.m2 && d.m2.total) || 0;
+      const c1 = Number(d && d.m1 && d.m1.total) || 0;
+      return Math.max(m, c2, c1);
+    }, 0);
+    const scaleMax = maxCount > 0 ? maxCount : 1;
+
+    const yTicks = [
+      scaleMax,
+      Math.round(scaleMax * 0.75),
+      Math.round(scaleMax * 0.5),
+      Math.round(scaleMax * 0.25),
+      0
+    ];
+
+    const yAxisHtml =
+      '<div class="ph2-yaxis" title="Sumbu Y: Jumlah (Count) Penanganan">' +
+        yTicks.map(v => '<span>' + nf(v) + '</span>').join('') +
+      '</div>';
+
+    const colsHtml = days.map(d => {
+      const cnt2 = Number(d && d.m2 && d.m2.total) || 0;
+      const cnt1 = Number(d && d.m1 && d.m1.total) || 0;
+      const hasVal2 = cnt2 > 0;
+      const hasVal1 = cnt1 > 0;
+      const hasAny = hasVal2 || hasVal1;
+      const isAct = PENANGANAN_HIST2_HARI_SELECTED === d.day;
+
+      const hPx2 = hasVal2 ? Math.max(10, Math.round((cnt2 / scaleMax) * 136)) : 4;
+      const hPx1 = hasVal1 ? Math.max(10, Math.round((cnt1 / scaleMax) * 136)) : 4;
+
+      const tag2 = hasVal2 ? ('<div class="ph2-val-tag m2">' + cnt2 + '</div>') : '';
+      const tag1 = hasVal1 ? ('<div class="ph2-val-tag m1">' + cnt1 + '</div>') : '';
+
+      const cls = 'ph2-day-col' + (hasAny ? ' has-val' : '') + (isAct ? ' active' : '');
+
+      return '<div class="' + cls + '" data-day="' + d.day + '" onclick="pilihHariHistoris2Bulan_(' + d.day + ')" title="Tanggal ' + d.day + ' • ' + esc(perM2) + ': ' + cnt2 + ' | ' + esc(perM1) + ': ' + cnt1 + '">' +
+        '<div class="ph2-pair-area">' +
+          '<div class="ph2-single-bar-wrap">' +
+            tag2 +
+            '<div class="ph2-bar m2' + (hasVal2 ? ' has-val' : '') + '" style="height:' + hPx2 + 'px">' +
+              (hasVal2 ? '<span class="ph2-point-dot"></span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="ph2-single-bar-wrap">' +
+            tag1 +
+            '<div class="ph2-bar m1' + (hasVal1 ? ' has-val' : '') + '" style="height:' + hPx1 + 'px">' +
+              (hasVal1 ? '<span class="ph2-point-dot"></span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ph-xlab' + (isAct ? ' active' : '') + '" style="' + (isAct ? 'background:#f59e0b;color:#fff;font-weight:800' : (hasAny ? 'background:#e0f2fe;color:#0369a1;font-weight:800' : '')) + '">' + d.day + '</div>' +
+      '</div>';
+    }).join('');
+
+    let detailPicHtml = '';
+    if (PENANGANAN_HIST2_HARI_SELECTED > 0) {
+      const selObj = days.find(d => d.day === PENANGANAN_HIST2_HARI_SELECTED);
+      if (selObj) {
+        const totCombined = (Number(selObj.m2 && selObj.m2.total) || 0) + (Number(selObj.m1 && selObj.m1.total) || 0);
+        detailPicHtml =
+          '<div class="ph-pic-box">' +
+            '<div class="ph-pic-head">' +
+              '<div style="font-size:13px;font-weight:800;color:var(--dark)">Detail Penanganan per PIC (Kolom G) • Tanggal Sumbu X: ' + selObj.day + ' (Total 2 Bulan: ' + nf(totCombined) + ')</div>' +
+              '<div class="ph-pic-legend">' +
+                '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#ef4444;display:inline-block"></span>NO RESPON</span>' +
+                '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#eab308;display:inline-block"></span>VALID</span>' +
+                '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#10b981;display:inline-block"></span>PTP</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ph2-detail-grid">' +
+              renderPicCardHistoris2Bulan_(perM2, selObj.m2, '#f59e0b') +
+              renderPicCardHistoris2Bulan_(perM1, selObj.m1, '#0284c7') +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    return '<div class="ph-wrap">' +
+      '<div class="ph2-legend-bar">' +
+        '<div class="ph2-legend-items">' +
+          '<span class="ph2-legend-chip"><span class="ph2-dot m2"></span><span>Periode ' + esc(perM2) + ' : <b>' + nf(h2.totalM2 || 0) + '</b></span></span>' +
+          '<span class="ph2-legend-chip"><span class="ph2-dot m1"></span><span>Periode ' + esc(perM1) + ' : <b>' + nf(h2.totalM1 || 0) + '</b></span></span>' +
+        '</div>' +
+        '<div style="font-size:11.5px;font-weight:700;color:var(--muted)">Klik titik tanggal (Sumbu X) untuk detail data per PIC (Kolom G)</div>' +
+      '</div>' +
+      '<div class="ph2-stage">' +
+        yAxisHtml +
+        '<div class="ph-scroll">' +
+          '<div class="ph2-plot">' + colsHtml + '</div>' +
+        '</div>' +
+      '</div>' +
+      detailPicHtml +
+    '</div>';
+  }
+
+  // ---------- KOTAK 2 BARU: TABEL HISTORIS RESULT (KOLOM K PER PERIODE BULANAN, DEDUPLIKASI UNIK KOLOM C) ----------
+  function ambilHistorisResultTerfilter_(phRoot) {
+    const hrRoot = phRoot && phRoot.historisResult ? phRoot.historisResult : null;
+    if (!hrRoot) return null;
+    const periodes = Array.isArray(hrRoot.periodes) ? hrRoot.periodes : [];
+    const rows = Array.isArray(hrRoot.rows) ? hrRoot.rows : ['NO RESPON', 'VALID', 'PTP'];
+    const f = String(DASH_GLOBAL_PROD_FILTER || 'SEMUA').trim().toUpperCase();
+
+    if (!f || f === 'SEMUA' || !hrRoot.byProduct) {
+      return {
+        periodes: periodes,
+        rows: rows,
+        counts: hrRoot.counts || {}
+      };
+    }
+
+    const byProd = hrRoot.byProduct || {};
+    if (byProd[f]) {
+      return {
+        periodes: periodes,
+        rows: rows,
+        counts: byProd[f]
+      };
+    }
+
+    const matchKeys = Object.keys(byProd).filter(k => cocokFilterProdukDashboard_(k, f));
+    const mergedCounts = { 'NO RESPON': {}, 'VALID': {}, 'PTP': {}, 'TOTAL': {} };
+    periodes.forEach(per => {
+      mergedCounts['NO RESPON'][per] = 0;
+      mergedCounts['VALID'][per] = 0;
+      mergedCounts['PTP'][per] = 0;
+      mergedCounts['TOTAL'][per] = 0;
+    });
+
+    matchKeys.forEach(k => {
+      const cObj = byProd[k] || {};
+      periodes.forEach(per => {
+        rows.forEach(rName => {
+          const v = Number(cObj[rName] && cObj[rName][per]) || 0;
+          mergedCounts[rName][per] = (mergedCounts[rName][per] || 0) + v;
+          mergedCounts['TOTAL'][per] = (mergedCounts['TOTAL'][per] || 0) + v;
+        });
+      });
+    });
+
+    return {
+      periodes: periodes,
+      rows: rows,
+      counts: mergedCounts
+    };
+  }
+
+  function terapkanHistorisResultKeDom_(phRoot) {
+    const box = $('historisResultBox');
+    if (!box) return;
+    const hr = ambilHistorisResultTerfilter_(phRoot);
+    if (!hr || !Array.isArray(hr.periodes) || !hr.periodes.length) {
+      box.textContent = 'Belum ada data historis result.';
+      return;
+    }
+    if ($('historisResultBadge')) {
+      const pFirst = hr.periodes[0] || '';
+      const pLast = hr.periodes[hr.periodes.length - 1] || '';
+      $('historisResultBadge').textContent = pFirst + ' s/d ' + pLast + (DASH_GLOBAL_PROD_FILTER !== 'SEMUA' ? (' • ' + DASH_GLOBAL_PROD_FILTER) : '');
+    }
+    box.className = '';
+    box.innerHTML = gambarTabelHistorisResult_(hr);
+  }
+
+  function gambarTabelHistorisResult_(hr) {
+    const periodes = Array.isArray(hr && hr.periodes) ? hr.periodes : [];
+    const rows = Array.isArray(hr && hr.rows) ? hr.rows : ['NO RESPON', 'VALID', 'PTP'];
+    const counts = (hr && hr.counts) || {};
+
+    const colorMap = {
+      'NO RESPON': '#ef4444',
+      'VALID': '#eab308',
+      'PTP': '#10b981'
+    };
+
+    const theadHtml =
+      '<thead><tr>' +
+        '<th>RESULT</th>' +
+        periodes.map((per, idx) => {
+          const isCur = idx === periodes.length - 1;
+          return '<th class="num' + (isCur ? ' col-cur' : '') + '">' + esc(per) + '</th>';
+        }).join('') +
+      '</tr></thead>';
+
+    const tbodyRowsHtml = rows.map(rName => {
+      const dotColor = colorMap[rName] || '#0284c7';
+      const cellsHtml = periodes.map((per, idx) => {
+        const isCur = idx === periodes.length - 1;
+        const val = Number(counts[rName] && counts[rName][per]) || 0;
+        return '<td class="num' + (isCur ? ' col-cur' : '') + '">' + nf(val) + '</td>';
+      }).join('');
+
+      return '<tr>' +
+        '<td><span class="hres-res-badge"><span class="hres-res-dot" style="background:' + dotColor + '"></span><span>' + esc(rName) + '</span></span></td>' +
+        cellsHtml +
+      '</tr>';
+    }).join('');
+
+    const totalRowHtml =
+      '<tr class="hres-total-row">' +
+        '<td>TOTAL</td>' +
+        periodes.map((per, idx) => {
+          const isCur = idx === periodes.length - 1;
+          const totVal = Number(counts['TOTAL'] && counts['TOTAL'][per]) ||
+            rows.reduce((acc, rName) => acc + (Number(counts[rName] && counts[rName][per]) || 0), 0);
+          return '<td class="num' + (isCur ? ' col-cur' : '') + '">' + nf(totVal) + '</td>';
+        }).join('') +
+      '</tr>';
+
+    return '<div class="hres-table-wrap">' +
+      '<table class="hres-table">' +
+        theadHtml +
+        '<tbody>' + tbodyRowsHtml + totalRowHtml + '</tbody>' +
+      '</table>' +
     '</div>';
   }
 
@@ -10818,13 +11461,15 @@
       PROD_P = ['SEMUA'].concat(r.produk || []);
       if (PROD_F >= PROD_P.length) PROD_F = 0;
       renderProdPanel();
-      const phBox = $('penangananHariBox');
-      if (phBox) {
-        if (r.penangananHarian && Array.isArray(r.penangananHarian.days) && r.penangananHarian.days.length > 0) {
-          terapkanPenangananHarianKeDom_(r.penangananHarian);
-        } else if (!PENANGANAN_HARIAN_RAW) {
-          phBox.textContent = 'Belum ada data penanganan bulan ini.';
-        }
+      if (r.penangananHarian && Array.isArray(r.penangananHarian.days) && r.penangananHarian.days.length > 0) {
+        terapkanPenangananHarianKeDom_(r.penangananHarian);
+      } else if (!PENANGANAN_HARIAN_RAW) {
+        const phBox = $('penangananHariBox');
+        const ph2Box = $('penangananHist2Box');
+        const hrBox = $('historisResultBox');
+        if (phBox) phBox.textContent = 'Belum ada data penanganan bulan ini.';
+        if (ph2Box) ph2Box.textContent = 'Belum ada data perbandingan 2 bulan lalu.';
+        if (hrBox) hrBox.textContent = 'Belum ada data historis result.';
       }
       return r;
     }).catch(err => {
@@ -19848,6 +20493,8 @@
         '<div id="dashSectionProductivity" class="dash-section-block' + (!isPayActive ? '' : ' hidden') + '">' +
           '<div class="panel clickable" onclick="bukaProd()"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 class="pt" style="margin:0">Produktivitas Penanganan</h3><span class="pic-badge">Detail ➔</span></div><div id="prodBox" class="placeholder">Memuat produktivitas...</div></div>' +
           '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="penangananHariTitle" style="margin:0">Penanganan per Hari per DC</h3><span class="pic-badge" id="penangananHariBadge">Bulan Ini</span></div><div id="penangananHariBox" class="placeholder">Memuat grafik penanganan harian...</div></div>' +
+          '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="penangananHist2Title" style="margin:0">Grafik Perbandingan Penanganan 2 Bulan Lalu</h3><span class="pic-badge" id="penangananHist2Badge">2 Bulan Lalu</span></div><div id="penangananHist2Box" class="placeholder">Memuat grafik perbandingan 2 bulan lalu...</div></div>' +
+          '<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap"><h3 class="pt" id="historisResultTitle" style="margin:0">HISTORIS RESULT</h3><span class="pic-badge" id="historisResultBadge">3 Periode Bulanan</span></div><div id="historisResultBox" class="placeholder">Memuat tabel historis result...</div></div>' +
         '</div>';
       muatDashboard();
       if (DASH_ACTIVE_SECTION === 'PRODUCTIVITY') {
