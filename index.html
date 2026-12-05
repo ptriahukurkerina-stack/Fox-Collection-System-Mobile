@@ -1107,12 +1107,87 @@
   .tg-kat-bar::-webkit-scrollbar { display: none; }
   .tg-filter-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     margin: 4px 0 14px;
   }
   .tg-filter-grid.with-pic {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tg-search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+  .tg-search-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+  .tg-search-input-wrap input {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-right: 40px !important;
+  }
+  .tg-search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none;
+    transition: all 0.15s ease;
+  }
+  .tg-search-clear:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+  }
+  .tg-search-btn {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+  }
+  .tg-search-btn:hover {
+    filter: brightness(1.05);
+  }
+  .input-auto-grey {
+    background-color: #e2e8f0 !important;
+    color: #475569 !important;
+    border: 1.5px solid #cbd5e1 !important;
+    font-weight: 700 !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #475569 !important;
   }
   .fbox {
     background: var(--surface-soft);
@@ -7659,7 +7734,7 @@
   }
 
 </style>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body>
 
 <!-- ================= GLOBAL LOADING SCREEN ================= -->
@@ -11853,8 +11928,13 @@
     ['historis', '🕒', 'RIWAYAT']
   ];
 
+  let TG_SEARCH_QUERY = '';
+  let TG_ACTIVE_SORT = 'OS'; // 'OS' | 'LAST_PAYMENT' | 'PAYMENT_AMOUNT'
+
   function muatHalamanTagihan() {
     const tampilFilterPic = bolehFilterPicTagihan_();
+    TG_SEARCH_QUERY = '';
+    TG_ACTIVE_SORT = 'OS';
     $('content').innerHTML =
       '<div class="panel">' +
         '<div class="tg-head">' +
@@ -11862,7 +11942,13 @@
           '<div class="tg-kat-bar" id="tgKatBar"></div>' +
         '</div>' +
 
-        '<input type="text" id="cariTagihan" placeholder="Cari nama nasabah, User ID, NIK, telepon, atau email..." oninput="renderTagihan()" style="margin-bottom:10px">' +
+        '<div class="tg-search-bar">' +
+          '<div class="tg-search-input-wrap">' +
+            '<input type="text" id="cariTagihan" placeholder="Cari nama nasabah, User ID, NIK, telepon, atau email..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();eksekusiCariTagihan();}">' +
+            '<button type="button" id="btnClearCariTagihan" class="tg-search-clear" title="Hapus pencarian" onclick="hapusCariTagihan()">✕</button>' +
+          '</div>' +
+          '<button type="button" id="btnCariTagihan" class="tg-search-btn" title="Cari Data" onclick="eksekusiCariTagihan()"><i class="fas fa-search"></i><span>Cari</span></button>' +
+        '</div>' +
 
         '<div class="tg-filter-grid' + (tampilFilterPic ? ' with-pic' : '') + '">' +
           '<div class="fbox" id="fbox_result">' +
@@ -11917,9 +12003,27 @@
 
           '<div class="fbox">' +
             '<div class="fbox-title"><span>URUTAN NOMINAL</span></div>' +
-            '<select id="urutTagihan" onchange="renderTagihan()">' +
+            '<select id="urutTagihan" onchange="ubahUrutanTagihan_(\'OS\')">' +
               '<option value="DESC">Tagihan Terbesar</option>' +
               '<option value="ASC">Tagihan Terkecil</option>' +
+            '</select>' +
+          '</div>' +
+
+          '<div class="fbox">' +
+            '<div class="fbox-title"><span>LAST PAYMENT</span></div>' +
+            '<select id="urutLastPayment" onchange="ubahUrutanTagihan_(\'LAST_PAYMENT\')">' +
+              '<option value="">-- Pilih Urutan --</option>' +
+              '<option value="DESC">Baru ke Lama</option>' +
+              '<option value="ASC">Lama ke Baru</option>' +
+            '</select>' +
+          '</div>' +
+
+          '<div class="fbox">' +
+            '<div class="fbox-title"><span>PAYMENT AMOUNT</span></div>' +
+            '<select id="urutPaymentAmount" onchange="ubahUrutanTagihan_(\'PAYMENT_AMOUNT\')">' +
+              '<option value="">-- Pilih Urutan --</option>' +
+              '<option value="DESC">Besar ke Kecil</option>' +
+              '<option value="ASC">Kecil ke Besar</option>' +
             '</select>' +
           '</div>' +
         '</div>' +
@@ -11933,6 +12037,82 @@
 
     renderKategoriBar_();
     muatTagihan();
+  }
+
+  function eksekusiCariTagihan() {
+    const inp = $('cariTagihan');
+    TG_SEARCH_QUERY = (inp ? inp.value : '').trim().toLowerCase();
+    renderTagihan();
+  }
+
+  function hapusCariTagihan() {
+    const inp = $('cariTagihan');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+    TG_SEARCH_QUERY = '';
+    renderTagihan();
+  }
+
+  function parseTanggalLastPaymentMs_(rawDateStr, rawMs) {
+    if (typeof rawMs === 'number' && !isNaN(rawMs) && rawMs > 0) return rawMs;
+    const s = String(rawDateStr == null ? '' : rawDateStr).trim();
+    if (!s || s === '-' || s === '0') return 0;
+    // Format dd-MM-yyyy atau dd/MM/yyyy
+    const mDmy = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+    if (mDmy) {
+      const dd = parseInt(mDmy[1], 10);
+      const mm = parseInt(mDmy[2], 10);
+      let yy = parseInt(mDmy[3], 10);
+      if (yy < 100) yy += 2000;
+      const hh = mDmy[4] ? parseInt(mDmy[4], 10) : 0;
+      const mi = mDmy[5] ? parseInt(mDmy[5], 10) : 0;
+      const ss = mDmy[6] ? parseInt(mDmy[6], 10) : 0;
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        return new Date(yy, mm - 1, dd, hh, mi, ss).getTime();
+      }
+    }
+    // Format yyyy-MM-dd atau yyyy/MM/dd
+    const mYmd = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+    if (mYmd) {
+      const yy = parseInt(mYmd[1], 10);
+      const mm = parseInt(mYmd[2], 10);
+      const dd = parseInt(mYmd[3], 10);
+      const hh = mYmd[4] ? parseInt(mYmd[4], 10) : 0;
+      const mi = mYmd[5] ? parseInt(mYmd[5], 10) : 0;
+      const ss = mYmd[6] ? parseInt(mYmd[6], 10) : 0;
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        return new Date(yy, mm - 1, dd, hh, mi, ss).getTime();
+      }
+    }
+    const parsed = Date.parse(s);
+    return isNaN(parsed) ? 0 : parsed;
+  }
+
+  function ubahUrutanTagihan_(mode) {
+    const selLastPay = $('urutLastPayment');
+    const selPayAmt = $('urutPaymentAmount');
+    if (mode === 'LAST_PAYMENT') {
+      if (selLastPay && selLastPay.value) {
+        TG_ACTIVE_SORT = 'LAST_PAYMENT';
+      } else if (selPayAmt && selPayAmt.value) {
+        TG_ACTIVE_SORT = 'PAYMENT_AMOUNT';
+      } else {
+        TG_ACTIVE_SORT = 'OS';
+      }
+    } else if (mode === 'PAYMENT_AMOUNT') {
+      if (selPayAmt && selPayAmt.value) {
+        TG_ACTIVE_SORT = 'PAYMENT_AMOUNT';
+      } else if (selLastPay && selLastPay.value) {
+        TG_ACTIVE_SORT = 'LAST_PAYMENT';
+      } else {
+        TG_ACTIVE_SORT = 'OS';
+      }
+    } else {
+      TG_ACTIVE_SORT = 'OS';
+    }
+    renderTagihan();
   }
 
   function renderKategoriBar_() {
@@ -12177,8 +12357,10 @@
     const box = $('tagihanBox');
     if (!box) return;
 
-    const q = ($('cariTagihan') ? $('cariTagihan').value : '').trim().toLowerCase();
+    const q = String(TG_SEARCH_QUERY || '').trim().toLowerCase();
     const urut = $('urutTagihan') ? $('urutTagihan').value : 'DESC';
+    const urutLastPay = $('urutLastPayment') ? $('urutLastPayment').value : '';
+    const urutPayAmt = $('urutPaymentAmount') ? $('urutPaymentAmount').value : '';
 
     const list = TAGIHAN.filter(t => {
       if (TG_KAT_AKTIF !== 'SEMUA' && t.kategori !== TG_KAT_AKTIF) return false;
@@ -12204,7 +12386,56 @@
       return true;
     });
 
-    list.sort((a, b) => urut === 'ASC' ? (a.os - b.os) : (b.os - a.os));
+    const cmpLastPayment_ = (a, b, dir) => {
+      const msA = parseTanggalLastPaymentMs_(a.lastPaymentDate, a.lastPaymentDateMs);
+      const msB = parseTanggalLastPaymentMs_(b.lastPaymentDate, b.lastPaymentDateMs);
+      if (!msA && !msB) return 0;
+      if (!msA) return 1;
+      if (!msB) return -1;
+      return dir === 'ASC' ? (msA - msB) : (msB - msA);
+    };
+
+    const cmpPaymentAmount_ = (a, b, dir) => {
+      const valA = Number(a.lastPayment) || 0;
+      const valB = Number(b.lastPayment) || 0;
+      return dir === 'ASC' ? (valA - valB) : (valB - valA);
+    };
+
+    const cmpOs_ = (a, b, dir) => {
+      const osA = Number(a.os) || 0;
+      const osB = Number(b.os) || 0;
+      return dir === 'ASC' ? (osA - osB) : (osB - osA);
+    };
+
+    list.sort((a, b) => {
+      if (TG_ACTIVE_SORT === 'LAST_PAYMENT' && urutLastPay) {
+        const c1 = cmpLastPayment_(a, b, urutLastPay);
+        if (c1 !== 0) return c1;
+        if (urutPayAmt) {
+          const c2 = cmpPaymentAmount_(a, b, urutPayAmt);
+          if (c2 !== 0) return c2;
+        }
+        return cmpOs_(a, b, urut);
+      }
+      if (TG_ACTIVE_SORT === 'PAYMENT_AMOUNT' && urutPayAmt) {
+        const c1 = cmpPaymentAmount_(a, b, urutPayAmt);
+        if (c1 !== 0) return c1;
+        if (urutLastPay) {
+          const c2 = cmpLastPayment_(a, b, urutLastPay);
+          if (c2 !== 0) return c2;
+        }
+        return cmpOs_(a, b, urut);
+      }
+      if (urutLastPay) {
+        const c1 = cmpLastPayment_(a, b, urutLastPay);
+        if (c1 !== 0) return c1;
+      }
+      if (urutPayAmt) {
+        const c2 = cmpPaymentAmount_(a, b, urutPayAmt);
+        if (c2 !== 0) return c2;
+      }
+      return cmpOs_(a, b, urut);
+    });
 
     if ($('tgInfo')) {
       $('tgInfo').textContent = list.length + ' dari ' + TAGIHAN.length + ' nasabah ditampilkan';
@@ -12458,25 +12689,32 @@
 
     const waktuOtomatis = formatWaktuSekarang_();
     const bts = batasTanggalPtp_();
+    const produkOtomatis = String(
+      item.produk || (item.kategori && item.kategori !== '(TANPA KATEGORI)' ? item.kategori : '') || ''
+    ).trim();
 
     $('mhTitle').textContent = '➕ Catat Penanganan — ' + (item.nama || '-');
     $('mhBody').innerHTML =
       '<div class="hist-form-grid">' +
         '<div>' +
           '<label>Waktu Pencatatan</label>' +
-          '<input type="text" id="hpTanggalInput" value="' + esc(waktuOtomatis) + '" disabled>' +
+          '<input type="text" id="hpTanggalInput" class="input-auto-grey" style="background:#e2e8f0;color:#475569;border-color:#cbd5e1;font-weight:700;cursor:not-allowed" value="' + esc(waktuOtomatis) + '" disabled readonly>' +
         '</div>' +
         '<div>' +
           '<label>NIK Nasabah</label>' +
-          '<input type="text" id="hpNik" value="' + esc(item.nik || '') + '" disabled>' +
+          '<input type="text" id="hpNik" class="input-auto-grey" style="background:#e2e8f0;color:#475569;border-color:#cbd5e1;font-weight:700;cursor:not-allowed" value="' + esc(item.nik || '') + '" disabled readonly>' +
         '</div>' +
         '<div>' +
           '<label>Nama Nasabah</label>' +
-          '<input type="text" id="hpNama" value="' + esc(item.nama || '') + '" disabled>' +
+          '<input type="text" id="hpNama" class="input-auto-grey" style="background:#e2e8f0;color:#475569;border-color:#cbd5e1;font-weight:700;cursor:not-allowed" value="' + esc(item.nama || '') + '" disabled readonly>' +
         '</div>' +
         '<div>' +
           '<label>Petugas (PIC)</label>' +
-          '<input type="text" id="hpPic" value="' + esc(item.pic || S.nama || '') + '" disabled>' +
+          '<input type="text" id="hpPic" class="input-auto-grey" style="background:#e2e8f0;color:#475569;border-color:#cbd5e1;font-weight:700;cursor:not-allowed" value="' + esc(item.pic || S.nama || '') + '" disabled readonly>' +
+        '</div>' +
+        '<div style="grid-column: 1 / -1">' +
+          '<label>Produk</label>' +
+          '<input type="text" id="hpProduk" class="input-auto-grey" style="background:#e2e8f0;color:#475569;border-color:#cbd5e1;font-weight:700;cursor:not-allowed" value="' + esc(produkOtomatis) + '" disabled readonly>' +
         '</div>' +
       '</div>' +
 
@@ -12518,16 +12756,13 @@
 
       '<div class="foto-kunjungan-box">' +
         '<input type="file" id="inpFotoKamera" accept="image/*" capture="environment" class="hidden" onchange="pilihFotoKunjungan_(this)">' +
-        '<input type="file" id="inpFotoGaleri" accept="image/*" class="hidden" onchange="pilihFotoKunjungan_(this)">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-          '<button type="button" class="outline full" style="flex:2;min-width:180px" id="btnLampirkanFotoKunjungan" onclick="bukaKameraKunjunganLangsung()">📷 Buka Kamera Langsung</button>' +
-          '<button type="button" class="outline" style="flex:1;min-width:130px" onclick="bukaInputKameraHpKunjungan_(false)">📁 Pilih / Kamera HP</button>' +
+          '<button type="button" class="outline full" style="width:100%" id="btnLampirkanFotoKunjungan" onclick="bukaKameraKunjunganLangsung()">📷 Buka Kamera Langsung</button>' +
         '</div>' +
         '<div id="wrapLiveKameraKunjungan" class="kunjungan-cam-wrap hidden">' +
           '<video id="vidKameraKunjungan" autoplay playsinline muted></video>' +
           '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' +
             '<button type="button" class="full btn-ok" style="flex:2;min-width:160px" onclick="jepretFotoKunjunganLive_()">📸 Ambil Gambar Sekarang</button>' +
-            '<button type="button" class="outline" style="background:#1e293b;color:#fff;border-color:#475569" onclick="bukaInputKameraHpKunjungan_(true)">🔄 Kamera HP</button>' +
             '<button type="button" class="ghost" style="color:#fff" onclick="hentikanKameraKunjungan_()">Batal</button>' +
           '</div>' +
         '</div>' +
@@ -12555,6 +12790,9 @@
     const tglPtp = $('hpTglPtp').value.trim();
     const jumlahPtp = $('hpJumlahPtp').value.trim();
     const kronologi = $('hpKronologi').value.trim();
+    const produk = ($('hpProduk') ? $('hpProduk').value.trim() : '') ||
+                   HIST_NASABAH_AKTIF.produk ||
+                   (HIST_NASABAH_AKTIF.kategori && HIST_NASABAH_AKTIF.kategori !== '(TANPA KATEGORI)' ? HIST_NASABAH_AKTIF.kategori : '') || '';
 
     if (!action) return pesan('msgModalHistoris', 'Pilih tindakan terlebih dahulu.', 'err');
     if (!result) return pesan('msgModalHistoris', 'Pilih hasil penanganan terlebih dahulu.', 'err');
@@ -12570,6 +12808,7 @@
       nik: HIST_NASABAH_AKTIF.nik || '',
       nama: HIST_NASABAH_AKTIF.nama || '',
       pic: HIST_NASABAH_AKTIF.pic || S.nama || '',
+      produk: produk,
       action: action,
       result: result,
       tglPtp: tglPtp,
