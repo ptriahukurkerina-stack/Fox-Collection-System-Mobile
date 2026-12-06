@@ -8640,12 +8640,43 @@
     if (el) el.classList.toggle('show', LOAD_CNT > 0);
   }
 
+  const INFLIGHT_RPC_MAP_ = {};
+  const READONLY_RPC_SET_ = {
+    getDataDashboard: true,
+    getDataProductivity: true,
+    getDataTagihan: true,
+    getDashboardData: true,
+    getDataPlanClosing: true,
+    getFotoUser: true,
+    getSubmenuCategories: true,
+    getData: true,
+    getInitialData: true,
+    getKartuTagihanByUserId: true
+  };
+
+  function buildRpcDedupKey_(fn, args) {
+    if (!READONLY_RPC_SET_[fn]) return '';
+    try {
+      return fn + '::' + JSON.stringify(args || []);
+    } catch (e) {
+      return '';
+    }
+  }
+
   function apiSilent_(fn, ...args) {
-    return new Promise((ok, no) => {
+    const dedupKey = buildRpcDedupKey_(fn, args);
+    if (dedupKey && INFLIGHT_RPC_MAP_[dedupKey]) {
+      return INFLIGHT_RPC_MAP_[dedupKey];
+    }
+    const p = new Promise((ok, no) => {
       const r = google.script.run.withSuccessHandler(ok).withFailureHandler(no);
       if (typeof r[fn] !== 'function') return no(new Error('Fungsi ' + fn + ' tidak ditemukan'));
       r[fn](...args);
+    }).finally(() => {
+      if (dedupKey) delete INFLIGHT_RPC_MAP_[dedupKey];
     });
+    if (dedupKey) INFLIGHT_RPC_MAP_[dedupKey] = p;
+    return p;
   }
 
   // ============================================================================
@@ -9350,8 +9381,12 @@
   }
 
   function api(fn, ...args) {
+    const dedupKey = buildRpcDedupKey_(fn, args);
+    if (dedupKey && INFLIGHT_RPC_MAP_[dedupKey]) {
+      return INFLIGHT_RPC_MAP_[dedupKey];
+    }
     showGlobalLoader_(true);
-    return new Promise((ok, no) => {
+    const p = new Promise((ok, no) => {
       const doneOk = res => { showGlobalLoader_(false); ok(res); };
       const doneNo = err => { showGlobalLoader_(false); no(err); };
       const r = google.script.run.withSuccessHandler(doneOk).withFailureHandler(doneNo);
@@ -9359,7 +9394,11 @@
         return doneNo(new Error("Fungsi server '" + fn + "' tidak ditemukan."));
       }
       r[fn](...args);
+    }).finally(() => {
+      if (dedupKey) delete INFLIGHT_RPC_MAP_[dedupKey];
     });
+    if (dedupKey) INFLIGHT_RPC_MAP_[dedupKey] = p;
+    return p;
   }
   function pesan(id, teks, tipe) { const e=$(id); if(!e) return; e.textContent=teks; e.className='msg'+(tipe?' '+tipe:''); }
   function loading(btn, on, teks) { const b=$(btn); if(!b) return; b.disabled=on; b.textContent=on?'Memproses...':teks; }
@@ -9874,7 +9913,7 @@
       }
       setTimeout(() => {
         if (!PROD) {
-          muatProd().catch(() => {});
+          muatProd(false, true).catch(() => {});
         }
       }, 450);
     }).catch(e => {
@@ -11665,13 +11704,14 @@
   const WARNA_BD = { 'BELUM DIKERJAKAN':'#ef4444', 'NO RESPON':'#f59e0b', 'VALID':'#10b981', 'PTP':'#0284c7' };
   const nf = n => Math.round(n).toLocaleString('id-ID');
 
-  function muatProd(forceRefresh) {
+  function muatProd(forceRefresh, optSilent) {
     if (!forceRefresh && PROD) {
       renderProdPanel();
       if (PENANGANAN_HARIAN_RAW) terapkanPenangananHarianKeDom_(PENANGANAN_HARIAN_RAW);
     }
     if (PROD_LOADING_PROMISE && !forceRefresh) return PROD_LOADING_PROMISE;
-    PROD_LOADING_PROMISE = api('getDataProductivity', S.token, Boolean(forceRefresh)).then(r => {
+    const rpcCall = optSilent ? apiSilent_ : api;
+    PROD_LOADING_PROMISE = rpcCall('getDataProductivity', S.token, Boolean(forceRefresh)).then(r => {
       PROD_LOADING_PROMISE = null;
       if (!r.sukses) throw new Error(r.pesan || 'Gagal memuat data.');
       PROD = r;
@@ -13111,7 +13151,17 @@
       box.textContent = (r && r.pesan) || 'Gagal memuat data.';
       return;
     }
-    TAGIHAN = (r.items || []).map((it, idx) => Object.assign({ _idx: idx }, it));
+    TAGIHAN = (r.items || []).map((it, idx) => {
+      const emailLow = String(it.email || '').trim().toLowerCase();
+      const searchText = ((it.userId || '') + ' ' + (it.nama || '') + ' ' + (it.telp || '') + ' ' + (it.nik || '') + ' ' + emailLow).toLowerCase();
+      const lastPayMs = parseTanggalLastPaymentMs_(it.lastPaymentDate, it.lastPaymentDateMs);
+      return Object.assign({
+        _idx: idx,
+        _emailLow: emailLow,
+        _searchText: searchText,
+        _lastPayMs: lastPayMs
+      }, it);
+    });
     const bhTagihanSet = {};
     TAGIHAN.forEach(it => {
       const k = String(it && it.kategori ? it.kategori : '').trim().toUpperCase();
@@ -13237,11 +13287,11 @@
         if (!TG_SEL.pic[pVal]) return false;
       }
       if (q) {
-        const emailVal = String(t.email || '').trim().toLowerCase();
+        const emailVal = t._emailLow !== undefined ? t._emailLow : String(t.email || '').trim().toLowerCase();
         if (q.indexOf('@') >= 0) {
           if (emailVal.indexOf(q) < 0) return false;
         } else {
-          const gab = (t.userId + ' ' + t.nama + ' ' + t.telp + ' ' + t.nik + ' ' + emailVal).toLowerCase();
+          const gab = t._searchText !== undefined ? t._searchText : (t.userId + ' ' + t.nama + ' ' + t.telp + ' ' + t.nik + ' ' + emailVal).toLowerCase();
           if (gab.indexOf(q) < 0) return false;
         }
       }
@@ -13249,8 +13299,8 @@
     });
 
     const cmpLastPayment_ = (a, b, dir) => {
-      const msA = parseTanggalLastPaymentMs_(a.lastPaymentDate, a.lastPaymentDateMs);
-      const msB = parseTanggalLastPaymentMs_(b.lastPaymentDate, b.lastPaymentDateMs);
+      const msA = a._lastPayMs !== undefined ? a._lastPayMs : parseTanggalLastPaymentMs_(a.lastPaymentDate, a.lastPaymentDateMs);
+      const msB = b._lastPayMs !== undefined ? b._lastPayMs : parseTanggalLastPaymentMs_(b.lastPaymentDate, b.lastPaymentDateMs);
       if (!msA && !msB) return 0;
       if (!msA) return 1;
       if (!msB) return -1;
@@ -17593,13 +17643,6 @@
     if (box) box.innerHTML = '<div class="placeholder"><span class="spin-sm"></span> Memuat data email...</div>';
     if (typeof TAGIHAN !== 'undefined' && Array.isArray(TAGIHAN) && TAGIHAN.length > 0) {
       ebSyncLookupFromTagihan_(TAGIHAN);
-    } else if (S && S.token) {
-      api('getDataTagihan', S.token).then(res => {
-        if (res && res.ok && Array.isArray(res.data)) {
-          ebSyncLookupFromTagihan_(res.data);
-          if (EB_RAW_ROWS.length > 0) renderKontenEmailBlast();
-        }
-      }).catch(() => {});
     }
     api('getData')
       .then(rows => {
