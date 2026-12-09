@@ -4284,7 +4284,7 @@
   /* ---------- MENU ROTASI AKUN ---------- */
   .rot-filter-bar {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
     gap: 10px;
     align-items: stretch;
   }
@@ -7994,7 +7994,7 @@
   }
 
 </style>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body>
 
 <!-- ================= GLOBAL LOADING SCREEN ================= -->
@@ -12802,8 +12802,8 @@
   let TG_KATEGORI_LIST = ['SEMUA'];
   let TG_KAT_AKTIF = 'SEMUA';
 
-  let TG_OPTS = { result: [], area: [], kecamatan: [], cuci: [], whatsapp: [], pic: [] };
-  let TG_SEL  = { result: {}, area: {}, kecamatan: {}, cuci: {}, whatsapp: {}, pic: {} };
+  let TG_OPTS = { jenisAkun: [], result: [], area: [], kecamatan: [], cuci: [], whatsapp: [], pic: [] };
+  let TG_SEL  = { jenisAkun: {}, result: {}, area: {}, kecamatan: {}, cuci: {}, whatsapp: {}, pic: {} };
   let TG_NASABAH_AKTIF = null;
   let TG_TAB_NASABAH = 'nasabah';
   let TG_IS_REFRESHING = false;
@@ -12853,6 +12853,14 @@
         '</div>' +
 
         '<div class="tg-filter-grid' + (tampilFilterPic ? ' with-pic' : '') + '">' +
+          '<div class="fbox" id="fbox_jenisAkun">' +
+            '<div class="fbox-title"><span>JENIS AKUN</span></div>' +
+            '<button type="button" class="enum-btn" onclick="toggleEnumDrop(\'jenisAkun\')">' +
+              '<span class="txt" id="lblEnum_jenisAkun">Memuat...</span><span>▾</span>' +
+            '</button>' +
+            '<div class="enum-drop" id="dropEnum_jenisAkun"></div>' +
+          '</div>' +
+
           '<div class="fbox" id="fbox_result">' +
             '<div class="fbox-title"><span>STATUS HASIL</span></div>' +
             '<button type="button" class="enum-btn" onclick="toggleEnumDrop(\'result\')">' +
@@ -13103,7 +13111,7 @@
   }
 
   function toggleEnumDrop(key) {
-    ['result', 'area', 'kecamatan', 'cuci', 'whatsapp', 'pic'].forEach(k => {
+    ['jenisAkun', 'result', 'area', 'kecamatan', 'cuci', 'whatsapp', 'pic'].forEach(k => {
       const el = $('dropEnum_' + k);
       if (!el) return;
       if (k === key) el.classList.toggle('open');
@@ -13112,7 +13120,7 @@
   }
 
   function tutupSemuaEnumDrop() {
-    ['result', 'area', 'kecamatan', 'cuci', 'whatsapp', 'pic'].forEach(k => {
+    ['jenisAkun', 'result', 'area', 'kecamatan', 'cuci', 'whatsapp', 'pic'].forEach(k => {
       const el = $('dropEnum_' + k);
       if (el) el.classList.remove('open');
     });
@@ -13217,7 +13225,21 @@
       }
     });
 
+    const jenisAkunMap = {};
+    TAGIHAN.forEach(it => {
+      const rawJa = String(it.jenisAkun || '').trim();
+      const jaNorm = (!rawJa || rawJa === '0' || rawJa === '-') ? 'TIDAK ADA JENIS AKUN' : rawJa.toUpperCase();
+      it.jenisAkun = jaNorm;
+      jenisAkunMap[jaNorm] = true;
+    });
+    const listJenisAkunItems = Object.keys(jenisAkunMap).filter(k => k !== 'TIDAK ADA JENIS AKUN').sort()
+      .concat(jenisAkunMap['TIDAK ADA JENIS AKUN'] ? ['TIDAK ADA JENIS AKUN'] : []);
+    const finalJenisAkunList = (Array.isArray(r.jenisAkunList) && r.jenisAkunList.length > 0)
+      ? r.jenisAkunList.slice()
+      : (listJenisAkunItems.length ? listJenisAkunItems : ['TIDAK ADA JENIS AKUN']);
+
     renderKategoriBar_();
+    initEnumFilter_('jenisAkun', finalJenisAkunList);
     initEnumFilter_('result', r.resultList || ['BELUM DIKERJAKAN']);
     initEnumFilter_('area', r.areaList || ['TIDAK ADA AREA']);
     syncKecamatanByArea_(true);
@@ -13276,6 +13298,8 @@
 
     const list = TAGIHAN.filter(t => {
       if (TG_KAT_AKTIF !== 'SEMUA' && t.kategori !== TG_KAT_AKTIF) return false;
+      const jaVal = t.jenisAkun || 'TIDAK ADA JENIS AKUN';
+      if (TG_OPTS.jenisAkun && TG_OPTS.jenisAkun.length > 0 && !TG_SEL.jenisAkun[jaVal]) return false;
       if (!TG_SEL.result[t.result]) return false;
       if (!TG_SEL.area[t.area]) return false;
       if (!TG_SEL.kecamatan[t.kecamatan]) return false;
@@ -15771,6 +15795,7 @@
 
   // ================== MENU ROTASI AKUN PENAGIHAN ==================
   let rotAllRowsData = [];
+  let rotActiveKota = 'ALL';
   let rotActiveProduct = 'ALL';
   let rotActiveBA = 'ALL';
   let rotActiveBD = 'ALL';
@@ -15790,6 +15815,14 @@
       // 1. KOTAK SELURUH FILTER + TOMBOL HISTORIS DI UJUNG
       '<div class="panel">' +
         '<div class="rot-filter-bar">' +
+          '<div class="fbox">' +
+            '<div class="fbox-title"><span>KOTA</span></div>' +
+            '<select id="selectKota" onchange="filterByKotaDropdown(this.value)">' +
+              '<option value="ALL">Semua Kota</option>' +
+              '<option value="EMPTY">(Kosong)</option>' +
+            '</select>' +
+          '</div>' +
+
           '<div class="fbox">' +
             '<div class="fbox-title"><span>PRODUK</span></div>' +
             '<select id="selectProduct" onchange="filterByProductDropdown(this.value)">' +
@@ -15924,11 +15957,12 @@
   function onRotasiDataLoaded(data) {
     if (!data) return;
     rotAllRowsData = data.rows || [];
-    rotAllPicsAwalList = data.picsAwal || [];
+    rotAllPicsAwalList = (data.picsAwal || []).filter(p => String(p || '').trim().toUpperCase() !== 'FOX-ROBOT');
     rotAllTargetPicsList = data.targetPics || [];
     rotPicsByArea = Array.isArray(data.picsByArea) ? data.picsByArea : [];
     rotHistoryLogs = data.history || [];
 
+    renderKotaDropdownOptions(data.kotaList || []);
     renderProductDropdownOptions(data.products || []);
     renderBADropdownOptions(data.baList || []);
     renderBDDropdownOptions(data.bdList || []);
@@ -15941,6 +15975,22 @@
     renderRotasiDropdownMenu('picAwal');
     renderRotasiDropdownMenu('targetPic');
     renderRotasiHistoryLogs(rotHistoryLogs);
+    renderRotasiTable();
+  }
+
+  function renderKotaDropdownOptions(kotaList) {
+    const select = $('selectKota');
+    if (!select) return;
+    select.innerHTML =
+      '<option value="ALL">Semua Kota</option>' +
+      '<option value="EMPTY">(Kosong)</option>' +
+      kotaList.map(kota => '<option value="' + esc(kota) + '">' + esc(kota) + '</option>').join('');
+    if (rotActiveKota !== 'ALL' && rotActiveKota !== 'EMPTY' && kotaList.indexOf(rotActiveKota) < 0) rotActiveKota = 'ALL';
+    select.value = rotActiveKota;
+  }
+
+  function filterByKotaDropdown(val) {
+    rotActiveKota = val;
     renderRotasiTable();
   }
 
@@ -16018,6 +16068,7 @@
         const pics = Array.isArray(grp && grp.pics) ? grp.pics : [];
         if (!pics.length) return '';
         const itemsHtml = pics.map(item => {
+          if (type === 'picAwal' && String(item || '').trim().toUpperCase() === 'FOX-ROBOT') return '';
           const idx = list.indexOf(item);
           if (idx < 0) return '';
           const isChecked = selectedSet.has(item);
@@ -16034,6 +16085,7 @@
       }).join('');
     } else {
       menu.innerHTML = '<div class="rot-pic-grid">' + list.map((item, idx) => {
+        if (type === 'picAwal' && String(item || '').trim().toUpperCase() === 'FOX-ROBOT') return '';
         const isChecked = selectedSet.has(item);
         return '<label class="enum-item">' +
           '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' onchange="handleRotasiDropdownItemChange(\'' + type + '\',' + idx + ',this)">' +
@@ -16125,6 +16177,13 @@
     const searchQuery = (searchEl ? searchEl.value : '').toLowerCase().trim();
 
     return rotAllRowsData.filter(row => {
+      let matchKota = true;
+      if (rotActiveKota === 'EMPTY') {
+        matchKota = !row.kotaAG;
+      } else if (rotActiveKota !== 'ALL') {
+        matchKota = (row.kotaAG === rotActiveKota);
+      }
+
       const matchProduct = (rotActiveProduct === 'ALL') || (row.produkBH === rotActiveProduct);
       const matchPic = rotSelectedPicsAwal.size === 0 || rotSelectedPicsAwal.has(row.picAT);
 
@@ -16146,7 +16205,7 @@
       const colDStr = String(row.colD || '').toLowerCase();
       const matchSearch = !searchQuery || colAStr.includes(searchQuery) || colDStr.includes(searchQuery);
 
-      return matchProduct && matchPic && matchBA && matchBD && matchSearch;
+      return matchKota && matchProduct && matchPic && matchBA && matchBD && matchSearch;
     });
   }
 
